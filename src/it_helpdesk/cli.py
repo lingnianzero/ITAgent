@@ -1,0 +1,180 @@
+import asyncio
+import json
+import platform
+import shutil
+from pathlib import Path
+
+import typer
+
+from it_helpdesk.config import Settings
+from it_helpdesk.contracts import DomainError, TicketPayload
+from it_helpdesk.llm import ask, smoke
+from it_helpdesk.mcp_client import MCPTools
+from it_helpdesk.retrieval import KnowledgeService, build_index
+from it_helpdesk.services import BusinessService, validate_user
+from it_helpdesk.storage import TaskStore
+from it_helpdesk.workflow import Application
+
+app = typer.Typer(help="合成企业 IT 服务台：CLI、MCP 与可恢复工单。")
+
+
+def output(value):
+    typer.echo(json.dumps(value, ensure_ascii=False, indent=2))
+
+
+def run(coro):
+    try:
+        return asyncio.run(coro)
+    except DomainError as exc:
+        output({"ok": False, "error_code": exc.code, "retryable": exc.retryable})
+        raise typer.Exit(1) from exc
+    except Exception as exc:
+        # Never print provider exception bodies, keys, paths or SQL.
+        output(
+            {
+                "ok": False,
+                "error_type": type(exc).__name__,
+                "status": "failed_or_unknown",
+                "hint": "若写动作已派发，请保留 task_id 并 resume；不要另建动作。",
+            }
+        )
+        raise typer.Exit(1) from exc
+
+
+@app.command()
+def doctor():
+    settings = Settings()
+    output(
+        {
+            "python": platform.python_version(),
+            "kernel": platform.release(),
+            "uv_on_path": bool(shutil.which("uv")),
+            "project_uv": Path(".bootstrap/bin/uv").exists(),
+            "demo_mode": settings.app_demo_mode,
+            "embedding_backend": settings.embedding_backend,
+            "model_configured": settings.model_configured,
+            "config_present": {
+                "base_url": bool(settings.llm_base_url),
+                "api_key": bool(settings.llm_api_key.get_secret_value()),
+                "model": bool(settings.llm_model),
+            },
+            "index_built": (settings.app_data_dir / "current-index.json").exists(),
+        }
+    )
+
+
+@app.command("llm-smoke")
+def llm_smoke(streaming: bool = False, max_calls: int = typer.Option(6, min=1, max=10)):
+    settings = Settings()
+    report = run(smoke(settings, streaming=streaming, max_calls=max_calls))
+    settings.initialize()
+    (settings.app_data_dir / "llm-capabilities.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2)
+    )
+    output(report)
+    if report["status"] != "passed":
+        raise typer.Exit(2)
+
+
+@app.command("seed-demo")
+def seed_demo():
+    settings = Settings()
+    settings.initialize()
+    for user in ("alice", "bob"):
+        BusinessService(settings.app_data_dir, user)
+    TaskStore(settings.app_data_dir)
+    output({"ok": True, "is_mock": True, "users": ["alice", "bob"], "tickets_created": 0})
+
+
+@app.command("build-index")
+def build_index_command():
+    output(build_index(Settings()))
+
+
+@app.command("retrieve-debug")
+def retrieve_debug(
+    query: str,
+    os_name: str | None = None,
+    client_version: str | None = None,
+    limit: int = typer.Option(5, min=1, max=10),
+):
+    output(
+        KnowledgeService(Settings()).search(query, {"os": os_name, "client_version": client_version}, limit)
+    )
+
+
+@app.command("mcp-smoke")
+def mcp_smoke(user: str = "alice"):
+    async def probe():
+        async with MCPTools(Settings(), user) as tools:
+            devices, status = await asyncio.gather(
+                tools.call("get_my_devices", {}), tools.call("get_service_status", {"service_name": "vpn"})
+            )
+            evidence = await tools.call("search_knowledge", {"query": "VPN E102", "limit": 3})
+            if not all(r["ok"] for r in (devices, status, evidence)):
+                raise DomainError("MCP_SMOKE_FAILED")
+            return {
+                "ok": True,
+                "tools": list(tools.schemas),
+                "devices": devices,
+                "status": status,
+                "evidence_count": len(evidence["data"]["evidence"]),
+            }
+
+    output(run(probe()))
+
+
+@app.command("ask")
+def ask_command(
+    question: str, backend: str = "fake", user: str = "alice", max_calls: int = typer.Option(8, min=1, max=20)
+):
+    async def perform():
+        settings = Settings()
+        async with MCPTools(settings, user) as tools:
+            return await ask(settings, tools, question, backend=backend, max_calls=max_calls)
+
+    output(run(perform()))
+
+
+@app.command("ticket-create")
+def ticket_create(
+    title: str,
+    description: str,
+    authorize: bool = False,
+    user: str = "alice",
+    task_id: str | None = None,
+    prepare_only: bool = False,
+    fault: str | None = typer.Option(None, hidden=True),
+):
+    validate_user(user)
+    application = Application(Settings(), user)
+    try:
+        task = application.prepare_ticket(
+            TicketPayload(title=title, description=description), authorize, task_id
+        )
+    except DomainError as exc:
+        output({"ok": False, "error_code": exc.code})
+        raise typer.Exit(1) from exc
+    # Printed before any dispatch, so even process death leaves a reviewable recovery handle.
+    output({"prepared": True, **task})
+    if not prepare_only:
+        output(run(application.run(task["task_id"], fault=fault)))
+
+
+@app.command()
+def resume(task_id: str, user: str = "alice", replay: bool = False):
+    output(run(Application(Settings(), validate_user(user)).run(task_id, replay=replay)))
+
+
+@app.command()
+def tasks(user: str = "alice"):
+    output(TaskStore(Settings().app_data_dir).list_tasks(validate_user(user)))
+
+
+@app.command()
+def tickets(user: str = "alice"):
+    output(BusinessService(Settings().app_data_dir, user).list_tickets())
+
+
+if __name__ == "__main__":
+    app()

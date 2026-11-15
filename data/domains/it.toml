@@ -1,0 +1,17 @@
+[domain]
+id = "it_helpdesk"
+display_name = "合成企业 IT 服务台"
+entity_types = ["ERROR_CODE", "PRODUCT", "PROCEDURE"]
+[graph]
+bridge_predicates = []
+[graph.group_labels]
+CONTROL = "处理建议"
+[retrieval]
+graph_candidates = 50
+vector_candidates = 50
+graph_quota = 5
+vector_quota = 5
+max_evidence = 10
+max_context_chars = 10000
+[answer_policy]
+rules = ["evidence_only", "disclose_insufficient_evidence"]

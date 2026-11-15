@@ -1,0 +1,8 @@
+{
+  "question": "番茄叶霉病如何防治？",
+  "keywords": ["番茄叶霉病"],
+  "relation_groups": ["CONTROL"],
+  "predicates": ["防治"],
+  "direction": "incoming",
+  "corpus_query": "番茄 叶霉病 防治"
+}

@@ -1,0 +1,3 @@
+{"chunk_id":"mock_tomato_001","title":"模拟：番茄脐腐病原因检索","text":"【模拟资料，仅用于接口测试】本片段用于验证番茄脐腐病原因这一查询能检索到语料，返回测试标记 DEMO_CAUSE。该标记不是病因，不提供真实农业结论。","source":"tests/fixtures/mock_corpus.jsonl:1（模拟）","domain":"番茄栽培","is_mock":true}
+{"chunk_id":"mock_tomato_002","title":"模拟：番茄叶霉病防治检索","text":"【模拟资料，仅用于接口测试】本片段用于验证番茄叶霉病防治这一查询能检索到语料，返回测试标记 DEMO_CONTROL。该标记不是防治措施，不提供真实农业建议。","source":"tests/fixtures/mock_corpus.jsonl:2（模拟）","domain":"番茄栽培","is_mock":true}
+{"chunk_id":"mock_tomato_003","title":"模拟语料测试标记 CORPUS_ONLY_Z9","text":"【模拟资料，仅用于接口测试】CORPUS_ONLY_Z9 用于验证没有匹配图谱实体时仍可调用语料接口。本段内容是联调占位数据。","source":"tests/fixtures/mock_corpus.jsonl:3（模拟）","domain":"番茄栽培","is_mock":true}

@@ -1,0 +1,7 @@
+{
+  "question": "番茄卷叶如何补救？",
+  "keywords": ["番茄卷叶"],
+  "predicates": ["补救方法"],
+  "direction": "outgoing",
+  "max_hops": 2
+}

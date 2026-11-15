@@ -1,0 +1,8 @@
+{
+  "question": "番茄脐腐病是什么原因？",
+  "keywords": ["脐腐病"],
+  "relation_groups": ["CAUSE"],
+  "direction": "outgoing",
+  "max_hops": 1,
+  "corpus_query": "番茄 脐腐病 原因"
+}

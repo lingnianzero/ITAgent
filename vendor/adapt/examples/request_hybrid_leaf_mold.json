@@ -1,0 +1,20 @@
+{
+  "schema_version": "3.0",
+  "question": "番茄叶片发霉应该怎样控制？",
+  "entities": [
+    {
+      "mention": "番茄叶片发霉",
+      "entity_type": "SYMPTOM",
+      "canonical_name": "叶霉病",
+      "confidence": 0.86
+    }
+  ],
+  "intent": "CONTROL",
+  "graph_query": {
+    "relation_groups": ["CONTROL"],
+    "predicates": [],
+    "direction": "incoming",
+    "max_hops": 1
+  },
+  "semantic_query": "番茄 叶霉病 大棚 防治"
+}

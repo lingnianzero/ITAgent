@@ -1,0 +1,20 @@
+{
+  "schema_version": "3.0",
+  "question": "浇水不均会不会造成番茄裂口？",
+  "entities": [
+    {
+      "mention": "番茄裂口",
+      "entity_type": "SYMPTOM",
+      "canonical_name": "裂果",
+      "confidence": 0.88
+    }
+  ],
+  "intent": "CAUSE",
+  "graph_query": {
+    "relation_groups": ["CAUSE"],
+    "predicates": [],
+    "direction": "both",
+    "max_hops": 1
+  },
+  "semantic_query": "番茄 裂果 水分波动 浇水不均"
+}

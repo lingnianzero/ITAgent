@@ -1,0 +1,34 @@
+from pathlib import Path
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env", extra="ignore", env_file_encoding="utf-8", validate_assignment=True
+    )
+    llm_base_url: str = ""
+    llm_api_key: SecretStr = SecretStr("")
+    llm_model: str = ""
+    llm_timeout_seconds: float = Field(default=60, gt=0, le=300)
+    llm_max_output_tokens: int = Field(default=2048, ge=64, le=16384)
+    llm_max_concurrency: int = Field(default=2, ge=1, le=8)
+    app_data_dir: Path = Path("var")
+    app_demo_mode: bool = True
+    embedding_backend: str = "fake"
+    langsmith_tracing: bool = False
+
+    @property
+    def model_configured(self) -> bool:
+        return bool(self.llm_base_url and self.llm_api_key.get_secret_value() and self.llm_model)
+
+    def initialize(self) -> None:
+        if not self.app_demo_mode:
+            raise ValueError("Only the synthetic demo environment is implemented")
+        self.app_data_dir.mkdir(parents=True, exist_ok=True)
+
+
+def project_root() -> Path:
+    # Source checkout is the supported distribution: includes versioned synthetic data.
+    return Path(__file__).resolve().parents[2]

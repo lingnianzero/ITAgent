@@ -1,0 +1,51 @@
+[domain]
+id = "番茄栽培"
+display_name = "番茄栽培"
+entity_types = [
+  "DISEASE", "SYMPTOM", "PEST", "CHEMICAL", "NUTRIENT", "CULTIVAR",
+  "ENVIRONMENT", "CULTIVATION", "PLANT_PART", "ORGANISM", "OTHER",
+]
+
+[graph]
+alias_predicates = ["别名", "俗称", "又名"]
+name_prefixes = ["番茄"]
+root_entities = ["番茄", "西红柿"]
+bridge_predicates = [
+  "成因", "病因", "缺乏营养元素", "使用药剂", "防治药物", "防治药剂",
+  "施用肥料", "处理方式", "病原体", "别名", "俗称", "又名",
+]
+max_expansion_degree = 40
+
+[graph.aliases]
+"西红柿" = ["番茄"]
+
+[graph.group_labels]
+DISEASE = "病虫害"
+SYMPTOM = "症状表现"
+CAUSE = "成因与诱因"
+PESTICIDE = "药剂与用量"
+CONTROL = "防治措施"
+CULTIVATION = "栽培与环境"
+VARIETY = "品种与性状"
+FRUIT = "果实与品质"
+PHYSIO = "生理与作用"
+TAXONOMY = "分类与归属"
+OTHER = "其他关系"
+BIBLIO = "文献信息"
+
+[retrieval]
+graph_candidates = 8
+vector_candidates = 8
+graph_quota = 8
+vector_quota = 8
+max_evidence = 16
+max_context_chars = 8000
+rrf_k = 60
+
+[answer_policy]
+rules = [
+  "evidence_only",
+  "disclose_insufficient_evidence",
+  "do_not_treat_mock_as_evidence",
+  "do_not_invent_numeric_conditions",
+]

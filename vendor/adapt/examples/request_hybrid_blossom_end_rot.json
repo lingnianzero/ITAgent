@@ -1,0 +1,20 @@
+{
+  "schema_version": "3.0",
+  "question": "番茄果实底部发黑是什么原因？",
+  "entities": [
+    {
+      "mention": "番茄果实底部发黑",
+      "entity_type": "SYMPTOM",
+      "canonical_name": "脐腐病",
+      "confidence": 0.82
+    }
+  ],
+  "intent": "CAUSE",
+  "graph_query": {
+    "relation_groups": ["CAUSE"],
+    "predicates": [],
+    "direction": "outgoing",
+    "max_hops": 1
+  },
+  "semantic_query": "番茄 脐腐病 果实底部发黑 原因"
+}
