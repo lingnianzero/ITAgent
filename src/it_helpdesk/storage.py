@@ -35,24 +35,51 @@ def new_id(prefix: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex}"
 
 
+def initialize_business_database(directory: Path) -> None:
+    """Ensure shared business tables exist, independently of any user."""
+    with connect(directory / "business.sqlite") as db:
+        db.executescript("""
+        CREATE TABLE IF NOT EXISTS tickets(
+            ticket_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, payload TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'open', version INTEGER NOT NULL DEFAULT 1);
+        CREATE TABLE IF NOT EXISTS ledger(
+            idempotency_key TEXT PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE,
+            user_id TEXT NOT NULL, payload_hash TEXT NOT NULL, result TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS ticket_events(
+            event_id INTEGER PRIMARY KEY, ticket_id TEXT NOT NULL REFERENCES tickets(ticket_id),
+            kind TEXT NOT NULL, data TEXT NOT NULL, version INTEGER NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+        PRAGMA user_version=1;
+        """)
+
+
+def initialize_application_database(directory: Path) -> None:
+    """Ensure task and action tables exist without inserting records."""
+    with connect(directory / "application.sqlite") as db:
+        db.executescript("""
+        CREATE TABLE IF NOT EXISTS tasks(
+            task_id TEXT PRIMARY KEY, user_id TEXT NOT NULL,
+            thread_id TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS actions(
+            operation_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(task_id),
+            slot TEXT NOT NULL, idempotency_key TEXT NOT NULL UNIQUE,
+            payload TEXT NOT NULL, payload_hash TEXT NOT NULL, authorized_hash TEXT NOT NULL,
+            state TEXT NOT NULL CHECK(state IN ('prepared','dispatched','succeeded','failed','unknown')),
+            result TEXT, UNIQUE(task_id, slot));
+        PRAGMA user_version=1;
+        """)
+
+
+def initialize_databases(directory: Path) -> None:
+    initialize_business_database(directory)
+    initialize_application_database(directory)
+
+
 class TaskStore:
     """Application intents. The business ledger lives in a separate database."""
 
     def __init__(self, directory: Path):
         self.path = directory / "application.sqlite"
-        with connect(self.path) as db:
-            db.executescript("""
-            CREATE TABLE IF NOT EXISTS tasks(
-                task_id TEXT PRIMARY KEY, user_id TEXT NOT NULL,
-                thread_id TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-            CREATE TABLE IF NOT EXISTS actions(
-                operation_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(task_id),
-                slot TEXT NOT NULL, idempotency_key TEXT NOT NULL UNIQUE,
-                payload TEXT NOT NULL, payload_hash TEXT NOT NULL, authorized_hash TEXT NOT NULL,
-                state TEXT NOT NULL CHECK(state IN ('prepared','dispatched','succeeded','failed','unknown')),
-                result TEXT, UNIQUE(task_id, slot));
-            PRAGMA user_version=1;
-            """)
 
     def new_task(self, user: str) -> dict:
         task = {"task_id": new_id("task"), "user_id": user, "thread_id": new_id("thread")}

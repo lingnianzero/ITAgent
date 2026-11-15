@@ -18,20 +18,6 @@ class BusinessService:
     def __init__(self, directory: Path, user: str):
         self.user = validate_user(user)
         self.path = directory / "business.sqlite"
-        with connect(self.path) as db:
-            db.executescript("""
-            CREATE TABLE IF NOT EXISTS tickets(
-                ticket_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, payload TEXT NOT NULL,
-                status TEXT NOT NULL DEFAULT 'open', version INTEGER NOT NULL DEFAULT 1);
-            CREATE TABLE IF NOT EXISTS ledger(
-                idempotency_key TEXT PRIMARY KEY, operation_id TEXT NOT NULL UNIQUE,
-                user_id TEXT NOT NULL, payload_hash TEXT NOT NULL, result TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS ticket_events(
-                event_id INTEGER PRIMARY KEY, ticket_id TEXT NOT NULL REFERENCES tickets(ticket_id),
-                kind TEXT NOT NULL, data TEXT NOT NULL, version INTEGER NOT NULL,
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-            PRAGMA user_version=1;
-            """)
 
     def devices(self) -> list[dict]:
         return [

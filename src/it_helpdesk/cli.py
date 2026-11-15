@@ -2,6 +2,7 @@ import asyncio
 import json
 import platform
 import shutil
+import sys
 from pathlib import Path
 
 import typer
@@ -12,7 +13,7 @@ from it_helpdesk.llm import ask, smoke
 from it_helpdesk.mcp_client import MCPTools
 from it_helpdesk.retrieval import KnowledgeService, build_index
 from it_helpdesk.services import BusinessService, validate_user
-from it_helpdesk.storage import TaskStore
+from it_helpdesk.storage import TaskStore, initialize_databases
 from it_helpdesk.workflow import Application
 
 app = typer.Typer(help="合成企业 IT 服务台：CLI、MCP 与可恢复工单。")
@@ -49,7 +50,8 @@ def doctor():
             "python": platform.python_version(),
             "kernel": platform.release(),
             "uv_on_path": bool(shutil.which("uv")),
-            "project_uv": Path(".bootstrap/bin/uv").exists(),
+            "project_environment": Path(sys.prefix).resolve()
+            == (Path(__file__).resolve().parents[2] / ".venv").resolve(),
             "demo_mode": settings.app_demo_mode,
             "embedding_backend": settings.embedding_backend,
             "model_configured": settings.model_configured,
@@ -76,14 +78,21 @@ def llm_smoke(streaming: bool = False, max_calls: int = typer.Option(6, min=1, m
         raise typer.Exit(2)
 
 
-@app.command("seed-demo")
-def seed_demo():
+@app.command("seed-demo", hidden=True)
+@app.command("init-db", help="初始化演示数据库表结构，不插入业务记录。")
+def init_db():
     settings = Settings()
     settings.initialize()
-    for user in ("alice", "bob"):
-        BusinessService(settings.app_data_dir, user)
-    TaskStore(settings.app_data_dir)
-    output({"ok": True, "is_mock": True, "users": ["alice", "bob"], "tickets_created": 0})
+    initialize_databases(settings.app_data_dir)
+    output(
+        {
+            "ok": True,
+            "is_mock": True,
+            "databases": ["business.sqlite", "application.sqlite"],
+            "tables": ["tickets", "ledger", "ticket_events", "tasks", "actions"],
+            "records_inserted": 0,
+        }
+    )
 
 
 @app.command("build-index")
@@ -168,12 +177,18 @@ def resume(task_id: str, user: str = "alice", replay: bool = False):
 
 @app.command()
 def tasks(user: str = "alice"):
-    output(TaskStore(Settings().app_data_dir).list_tasks(validate_user(user)))
+    settings = Settings()
+    settings.initialize()
+    initialize_databases(settings.app_data_dir)
+    output(TaskStore(settings.app_data_dir).list_tasks(validate_user(user)))
 
 
 @app.command()
 def tickets(user: str = "alice"):
-    output(BusinessService(Settings().app_data_dir, user).list_tickets())
+    settings = Settings()
+    settings.initialize()
+    initialize_databases(settings.app_data_dir)
+    output(BusinessService(settings.app_data_dir, user).list_tickets())
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from it_helpdesk.config import Settings
 from it_helpdesk.contracts import DomainError, Envelope, TicketPayload, digest
 from it_helpdesk.retrieval import KnowledgeService
 from it_helpdesk.services import BusinessService, validate_user
-from it_helpdesk.storage import TaskStore
+from it_helpdesk.storage import TaskStore, initialize_databases
 
 
 def main():
@@ -38,6 +38,7 @@ def main():
             return Envelope(ok=False, error_code="INTERNAL_ERROR", operation_id=operation_id).model_dump()
 
     if args.kind == "business":
+        initialize_databases(settings.app_data_dir)
         business = BusinessService(settings.app_data_dir, user)
         tasks = TaskStore(settings.app_data_dir)
 

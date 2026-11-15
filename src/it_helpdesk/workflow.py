@@ -14,7 +14,7 @@ from it_helpdesk.contracts import DomainError, TicketPayload
 from it_helpdesk.mcp_client import MCPTools
 from it_helpdesk.observability import Trace
 from it_helpdesk.services import validate_user
-from it_helpdesk.storage import TaskStore, new_id
+from it_helpdesk.storage import TaskStore, initialize_databases, new_id
 
 
 class WriteState(TypedDict, total=False):
@@ -43,6 +43,7 @@ class Application:
     def __init__(self, settings: Settings, user: str):
         self.settings, self.user = settings, validate_user(user)
         settings.initialize()
+        initialize_databases(settings.app_data_dir)
         self.store = TaskStore(settings.app_data_dir)
 
     def prepare_ticket(self, payload: TicketPayload, authorized: bool, task_id: str | None = None) -> dict:

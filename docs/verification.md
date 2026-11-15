@@ -39,3 +39,15 @@ llm-smoke 已实际执行，缺配置时返回 pending、退出码 2；没有发
 ## 最终统一验证结果
 
 `bash scripts/verify.sh` 退出码 0：Ruff 检查通过，26 个文件格式检查通过；项目测试 **31 passed**；Adapt **Ran 81 tests, OK (skipped=1)**。项目测试全部使用离线/模拟模型，无真实模型费用。
+
+## 工具环境整理后的回归（2026-11-15）
+
+将 uv、uvx、GitHub CLI 迁移到 ~/.local/bin，逐个核对迁移前后文件 SHA-256 一致后删除临时 .bootstrap。GitHub 凭据助手路径同步更新；项目依赖仍由 .venv 管理。
+
+`uv run --no-sync helpdesk doctor` 显示 `uv_on_path: true`、`project_environment: true`，没有虚拟环境不匹配警告。`bash scripts/verify.sh` 退出码 0：Ruff 检查通过，27 个文件格式检查通过，项目 **31 passed**，Adapt **81 项中 80 通过、1 跳过**。旧交互终端若仍激活 .bootstrap，须自行执行 deactivate 和 hash -r。
+
+## 数据库初始化重构回归（2026-11-15）
+
+新增 init-db，保留 seed-demo 兼容别名。数据库初始化不再通过创建不同用户的服务对象触发；应用入口显式初始化。新增测试验证服务对象构造不创建数据库、初始化五张空表、重复执行两个命令均保留已有工单与事件。
+
+Ruff 检查和格式检查通过。受限沙箱内 MCP 初始化出现超时；在与之前验收一致的正常执行环境重跑，项目测试 **33 passed in 28.91s**，覆盖真实 MCP 和故障恢复。未修改 Adapt 算法或依赖，未调用外部模型。

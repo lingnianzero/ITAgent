@@ -17,6 +17,8 @@ flowchart TD
 
 任务与线程各有独立 UUID；新 CLI 进程使用 task_id 验证用户归属后获取原线程恢复。当前一个任务最多有一个建单动作，后续新动作需扩展槽与数据契约。应用从模型、MCP 和 UI 解耦；目前写执行已通过 Application，CLI 的只读 Agent 尚未迁移进完整任务图。
 
+数据库表结构由 storage.initialize_databases 显式初始化，与用户身份无关；BusinessService 和 TaskStore 构造函数不再建表。init-db 命令和应用启动入口调用初始化函数，每个数据库初始化一次，不按 alice/bob 重复执行。seed-demo 保留为兼容别名。
+
 写入状态：prepared → dispatched → succeeded / failed；断连或取消后记录 unknown。进程突然终止可能留下 dispatched，恢复时同样按原键重试。响应丢失时不生成新键。
 
 MCP 业务进程绑定用户；知识进程只读。子进程环境变量采用白名单，不传 LLM key；服务器使用 _env_file=None，避免读取项目 .env。stdout 只承载 MCP 协议，日志在 stderr。

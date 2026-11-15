@@ -4,8 +4,8 @@
 
 ## 已实现并离线实测
 
-- WSL2 / Python 3.12.3 / 项目内 uv / pyproject 与 uv.lock；Adapt 独立源码快照、来源提交和文件摘要。
-- doctor、llm-smoke、seed-demo、build-index、retrieve-debug、mcp-smoke、ask、ticket-create、resume、tasks、tickets。
+- WSL2 / Python 3.12.3 / 用户级 uv / pyproject 与 uv.lock；项目只使用 .venv；Adapt 独立源码快照、来源提交和文件摘要。
+- doctor、llm-smoke、init-db、build-index、retrieve-debug、mcp-smoke、ask、ticket-create、resume、tasks、tickets。
 - 官方 MCP SDK 两个实际 stdio 子进程：知识检索和业务查询/授权建单；身份由应用绑定，服务器校验归属。
 - 12 条合成事实、IT 领域配置、完整章节 chunk、图谱 sidecar、精确向量索引、版本适用性过滤、撤回资料过滤与原子发布索引。
 - SQLite 工单/事件/幂等账本同事务；同键不同 payload 冲突；评论和状态变更的 service 级版本控制。

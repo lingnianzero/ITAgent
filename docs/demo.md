@@ -1,7 +1,7 @@
 # 当前可演示范围
 
 1. doctor 显示环境与模型配置布尔状态，不打印 key。
-2. seed-demo、build-index、mcp-smoke 显示真实 MCP 工具发现与调用。
+2. init-db、build-index、mcp-smoke 显示真实 MCP 工具发现与调用。
 3. retrieve-debug 对比 E102 / Windows 11 / 2.0 与 1.0 的证据条件。
 4. ticket-create 不带 --authorize 被拒绝；带 --authorize 后显示任务和真实持久化工单。
 5. 新开 CLI 进程，resume 原 task_id，再 --replay，tickets 仍只有同一次逻辑动作的工单。

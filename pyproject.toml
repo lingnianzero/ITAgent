@@ -26,6 +26,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["vendor", ".bootstrap"]
+extend-exclude = ["vendor"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]

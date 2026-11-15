@@ -6,16 +6,22 @@
 
 Python 3.11 或 3.12，uv。仓库内附带独立 Adapt 快照，不需要 Windows 原路径。
 
+工具与项目环境分开管理：uv、uvx 和可选的 GitHub CLI 安装在用户级 `~/.local/bin/`；项目只使用 uv 管理的 `.venv/` 保存 Python 依赖。无需激活虚拟环境，直接执行 `uv run` 即可。新机器请先按 [uv 官方说明](https://docs.astral.sh/uv/getting-started/installation/) 安装 uv，GitHub CLI 不参与软件运行。
+
+若旧终端仍显示 `(.bootstrap)`，先运行 `deactivate`，再运行 `hash -r` 刷新命令路径。当前机器工具已迁移至 `~/.local/bin/`；若终端找不到命令，执行 `export PATH="$HOME/.local/bin:$PATH"`，或重新打开登录终端。
+
 ```bash
 uv sync --locked --group dev
 uv run helpdesk doctor
-uv run helpdesk seed-demo
+uv run helpdesk init-db
 uv run helpdesk build-index
 uv run helpdesk mcp-smoke
 uv run helpdesk ask "VPN E102，Windows 11，客户端 2.0" --backend fake
 ```
 
-本次环境的 uv 位于 `.bootstrap/bin/uv`。若 PATH 没有 uv，将上述 `uv` 替换为 `.bootstrap/bin/uv`。依赖首次安装需要网络；普通运行和测试不需要外部模型。默认 Fake Encoder 只验证契约，不能据此判断语义检索质量。`ask --backend fake` 是确定性证据展示，不是自主 Agent。
+依赖首次安装需要网络；普通运行和测试不需要外部模型。默认 Fake Encoder 只验证契约，不能据此判断语义检索质量。`ask --backend fake` 是确定性证据展示，不是自主 Agent。`doctor` 的 `project_environment: true` 表示当前使用项目 `.venv`。
+
+`init-db` 只初始化两个 SQLite 数据库的五张表，不创建用户或插入业务记录，可重复执行且保留已有记录。旧命令 `seed-demo` 保留为兼容别名。服务对象构造不再隐式建表，应用启动入口显式初始化数据库。
 
 ## 建单与恢复
 

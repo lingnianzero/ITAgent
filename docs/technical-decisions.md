@@ -5,7 +5,7 @@
 ## 依赖与官方资料
 
 - Python 3.12.3，兼容 Adapt 的 >=3.11,<3.13；无需额外安装 3.11。
-- uv 0.13.8 安装于 .bootstrap，不修改系统 Python。锁文件保留解析后的全部版本。
+- uv 0.13.8、uvx 与 GitHub CLI 安装于用户级 ~/.local/bin；项目只保留 .venv，不修改系统 Python。锁文件保留解析后的全部版本。早期临时 .bootstrap 已迁移清理，GitHub 凭据助手同步更新为用户级 gh 路径。
 - LangGraph 1.2.22 + langgraph-checkpoint-sqlite 3.1.3：使用 StateGraph、AsyncSqliteSaver、thread_id、ainvoke(None) 和 durability="sync"；真实重启测试验证。
 - langchain-openai 1.8.0 / OpenAI SDK 3.51.0：ChatOpenAI 原生 bind_tools 与 JSON Schema；SDK 模拟 HTTP 测试和真实兼容性测试分别记录。
 - 官方 MCP SDK 1.30.0 的内置 FastMCP；没有安装独立 fastmcp 包。官方 v1.x 文档已声明它是维护线、v2 为当前稳定线。本阶段明确锁定经跨进程验证的 v1 API，不宣称它是最新主版本；升级 v2 需单独迁移与回归。
