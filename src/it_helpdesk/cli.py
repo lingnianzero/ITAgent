@@ -100,6 +100,22 @@ def build_index_command():
     output(build_index(Settings()))
 
 
+@app.command("inspect-chunks")
+def inspect_chunks(parent_id: str | None = None, limit: int = typer.Option(10, min=1, max=100)):
+    """查看当前索引的知识块及章节来源，可按父文档筛选。"""
+    knowledge = KnowledgeService(Settings())
+    records = list(knowledge.vector.index.records)
+    matches = [r for r in records if parent_id is None or r["metadata"]["parent_id"] == parent_id]
+    output(
+        {
+            "index_version": knowledge.directory.name,
+            "total_chunks": len(records),
+            "matched_chunks": len(matches),
+            "chunks": matches[:limit],
+        }
+    )
+
+
 @app.command("retrieve-debug")
 def retrieve_debug(
     query: str,

@@ -1,11 +1,13 @@
 [domain]
 id = "it_helpdesk"
 display_name = "合成企业 IT 服务台"
-entity_types = ["ERROR_CODE", "PRODUCT", "PROCEDURE"]
+entity_types = ["ERROR_CODE", "PRODUCT", "PROCEDURE", "COMPONENT"]
 [graph]
-bridge_predicates = []
+bridge_predicates = ["关联组件", "依赖"]
 [graph.group_labels]
-CONTROL = "处理建议"
+COMPONENT = "组件关联"
+DEPENDENCY = "服务依赖"
+IMPACT = "影响范围"
 [retrieval]
 graph_candidates = 50
 vector_candidates = 50

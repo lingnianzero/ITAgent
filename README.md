@@ -2,6 +2,8 @@
 
 基于合成企业资料的本地工程原型。当前已落地 CLI、真实 stdio MCP、Adapt 检索桥接、SQLite 工单幂等账本和 LangGraph 重启恢复骨架。**目前不是完整 v1.0；真实模型与真实语义检索仍待验证。**
 
+当前功能、验证结果、后续计划与风险见 [当前开发进度报告](当前开发进度报告.md)。
+
 ## 快速运行（WSL2）
 
 Python 3.11 或 3.12，uv。仓库内附带独立 Adapt 快照，不需要 Windows 原路径。
@@ -56,9 +58,14 @@ uv run helpdesk ask "VPN E102，需要补充哪些信息？" --backend live --ma
 
 ```bash
 uv run helpdesk retrieve-debug "e102" --os-name "Windows 11" --client-version "2.0"
+uv run helpdesk inspect-chunks --parent-id handbook-vpn-2026 --limit 20
 ```
 
-12 条合成事实覆盖 VPN 版本差异、整体故障、账号、软件、撤回资料及注入示例。数据改变后必须重建索引。当前自然语言入口使用明确标记的确定性实体链接器；模型 schema-3.0 规划器待实现。
+语料库现在只维护 `data/corpus/manuals/` 中的 16 份 Markdown 手册，不再编写 sections/flows/search JSON。约定一级标题为文档，二级标题为完整业务单元，三级以下为内部步骤；程序根据标题自动生成流程成员、搜索描述与知识块，命中子块后补取该二级单元的上下文。公共前言和安全限制继承，各单元系统/版本独立校验。格式见 [手册约定](data/corpus/README.md)。
+
+独立图谱 `data/graph/relations.jsonl` 仍提供10条组件/依赖/影响关系，不从手册复制。构建额外生成 `business-units.json`，可检查自动派生的单元及成员；旧索引必须重新 `build-index`，正在运行的知识 MCP 服务须重启。
+
+原文仍按字符及结构切成小块，补取受 limit 和字符预算约束，不足时明确披露缺失范围。`complete=true` 只表示取齐约定标题范围，不证明原手册业务语义无遗漏。详见 [检索设计](docs/rag-design.md) 和 [场景覆盖](docs/data-coverage.md)。
 
 可选 `EMBEDDING_BACKEND=bge-cpu` 已显式设置 CPU / FP32 / batch 1，但重依赖尚未安装验证，不提供未经验证的安装承诺；默认不会下载模型。远程 embedding 尚未实现。不要直接沿用 vendor 的 CUDA 安装配置。
 

@@ -1,13 +1,16 @@
 # 实施状态
 
-更新：2026-11-15。当前为 v0.1 / v0.2 的可运行基础实现；两个版本均未标记完整验收。
+更新：2026-11-16。当前为 v0.1 / v0.2 的可运行基础实现；两个版本均未标记完整验收。
 
 ## 已实现并离线实测
 
 - WSL2 / Python 3.12.3 / 用户级 uv / pyproject 与 uv.lock；项目只使用 .venv；Adapt 独立源码快照、来源提交和文件摘要。
-- doctor、llm-smoke、init-db、build-index、retrieve-debug、mcp-smoke、ask、ticket-create、resume、tasks、tickets。
+- doctor、llm-smoke、init-db、build-index、inspect-chunks、retrieve-debug、mcp-smoke、ask、ticket-create、resume、tasks、tickets。
 - 官方 MCP SDK 两个实际 stdio 子进程：知识检索和业务查询/授权建单；身份由应用绑定，服务器校验归属。
-- 12 条合成事实、IT 领域配置、完整章节 chunk、图谱 sidecar、精确向量索引、版本适用性过滤、撤回资料过滤与原子发布索引。
+- 语料搜索表示与返回正文分离：16 份 Markdown 手册由程序按标题生成搜索描述，正文扩展为完整步骤与注意事项；模板版本及独立文本哈希用于追溯。默认 Fake 不证明质量提升。
+- 新增 ingestion.py：章节范围继承、Markdown 标题/段落切分、列表/表格/代码保留、相邻块与来源行定位；inspect-chunks 可按父文档查看。块规则纳入清单，旧索引要求重建。
+- 业务单元分组和受控补取：从 H1/H2/H3 标题层级自动派生单元成员，不再手写源流程声明；命中子块后补取原文，按完整流程顺序装配，同步返回完整性/缺口/预算原因。跨版本/撤回成员拒绝，引用保留实际原文 ID，默认 limit 仍计入补取块。
+- 独立语料库（12 份短资料＋4 份长手册、按标题解析为29个业务单元、默认42块）与独立图谱源（10 条服务目录关系），分别构建文字向量和图谱，不再复制同一批事实。支持来源追溯、两跳路径全边适用性过滤、三个输入的 hash 校验、旧索引不兼容提示及原子发布；当前项目111项测试通过，详见 verification.md，真实 embedding 效果仍未验证。
 - SQLite 工单/事件/幂等账本同事务；同键不同 payload 冲突；评论和状态变更的 service 级版本控制。
 - 应用动作/授权摘要先持久化；LangGraph SQLite checkpoint；真实进程终止后使用原动作恢复，返回原工单编号。
 - 同任务跨进程非阻塞锁；模型请求预算、有限重试、取消传播；本地 allowlist trace。
@@ -34,3 +37,7 @@
 这是合成单机原型，无生产身份/真实企业系统接入。版本状态依据完整指南验收，不因部分测试通过而标记版本完成。Adapt 原仓库未发现许可证文件；公开分发前需明确代码与附带旧回归数据的权利。
 
 具体验证命令和结果见 verification.md。
+
+当前语料输入已迁移至 data/corpus/manuals/*.md，旧 manuals.jsonl 不再使用。新增 manual_parser.py 和 business-units.json，解析器与模板版本纳入索引校验；完整流程依赖标题约定，不是自动语义证明。
+
+项目根目录的《当前开发进度报告.md》汇总当前能力、优先级和风险；阶段状态以真实验收缺口为准。

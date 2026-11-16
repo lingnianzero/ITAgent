@@ -1,5 +1,6 @@
 """Small, inspectable Adapt bridge. No changes to the original retrieval algorithms."""
 
+import csv
 import hashlib
 import json
 import os
@@ -10,17 +11,25 @@ from pathlib import Path
 
 from domain_config import DomainSpec
 from embedding_encoder import BgeM3Config, BgeM3EmbeddingEncoder, FakeEmbeddingEncoder
-from generic_graph import GenericGraphAdapter
+from generic_graph import GenericGraphAdapter, GraphEdge
 from knowledge_adapter import KnowledgeRecord, KnowledgeVectorRetriever, build_knowledge_index
 from pipeline import RetrievalPipeline
 from semantic_request import SemanticRetrievalRequest
 
 from it_helpdesk.config import Settings, project_root
+from it_helpdesk.evidence import ExpansionPolicy, adoption_counts, assemble_evidence
+from it_helpdesk.ingestion import (
+    CORPUS_TEMPLATE_VERSION,
+    DEFAULT_CHUNK_POLICY,
+    SPLITTER_VERSION,
+    manual_records,
+)
+from it_helpdesk.manual_parser import PARSER_VERSION, read_manuals
 
 
 class ManualAdapter:
     source_kind = "manual"
-    template_version = "it-section-v1"
+    template_version = CORPUS_TEMPLATE_VERSION
 
     def load(self, path, *, domain, on_error="raise"):
         records = [
@@ -37,54 +46,118 @@ def encoder_for(settings: Settings):
     raise ValueError("Supported embedding backends: fake, bge-cpu (optional dependencies required)")
 
 
-def facts_path() -> Path:
-    return project_root() / "data/facts/helpdesk.jsonl"
+BUILD_SCHEMA = "independent-sources-v1"
 
 
-def source_hash() -> str:
-    return hashlib.sha256(facts_path().read_bytes()).hexdigest()
+def source_paths() -> dict[str, Path]:
+    root = project_root()
+    return {
+        "corpus": root / "data/corpus/manuals",
+        "graph": root / "data/graph/relations.jsonl",
+        "domain": root / "data/domains/it.toml",
+    }
+
+
+def source_hashes() -> dict[str, str]:
+    def fingerprint(path):
+        if not path.is_dir():
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+        entries = [
+            (str(file.relative_to(path)), hashlib.sha256(file.read_bytes()).hexdigest())
+            for file in sorted(path.rglob("*.md"))
+        ]
+        return hashlib.sha256(json.dumps(entries, ensure_ascii=False).encode()).hexdigest()
+
+    return {name: fingerprint(path) for name, path in source_paths().items()}
+
+
+def read_source(path: Path) -> list[dict]:
+    if path.is_dir():
+        return read_manuals(path)
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    ids = [r["fact_id"] for r in records]
+    if not records or len(ids) != len(set(ids)):
+        raise ValueError("Source must contain records with unique fact_id values")
+    for record in records:
+        for field in ("fact_id", "source_id", "product", "published_at", "status"):
+            if not isinstance(record[field], str) or not record[field].strip():
+                raise ValueError(f"Invalid source field: {field}")
+        if record["status"] not in {"active", "withdrawn"} or not isinstance(record["is_mock"], bool):
+            raise ValueError("Invalid status or mock flag")
+        for field in ("os", "client_version"):
+            if record[field] is not None and not isinstance(record[field], str):
+                raise ValueError(f"Invalid applicability: {field}")
+    return records
+
+
+def compile_corpus(facts: list[dict], directory: Path) -> int:
+    """Compile scoped Markdown chunks; graph relations never enter this collection."""
+    records = [
+        record for line, fact in enumerate(facts, 1) for record in manual_records(fact, source_line=line)
+    ]
+    ids = [record.id for record in records]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate chunk IDs")
+    (directory / "chunks.jsonl").write_text(
+        "".join(json.dumps(asdict(record), ensure_ascii=False) + "\n" for record in records), encoding="utf-8"
+    )
+    units = {}
+    for record in records:
+        meta = record.metadata
+        units.setdefault(
+            meta["flow_id"],
+            {
+                "flow_id": meta["flow_id"],
+                "title": meta["flow_title"],
+                "parent_id": meta["parent_id"],
+                "section_ids": meta["flow_section_ids"],
+                "evidence_ids": meta["flow_evidence_ids"],
+                "derived_by": meta["flow_grouping"],
+                "source_heading_line": meta["source_heading_line"],
+                "scope": {key: meta[key] for key in ("product", "os", "client_version", "status")},
+            },
+        )
+    (directory / "business-units.json").write_text(
+        json.dumps(list(units.values()), ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return len(records)
+
+
+def compile_graph(relations: list[dict], directory: Path) -> None:
+    """Only independently maintained relation records enter the graph."""
+    sidecar = {}
+    with (directory / "graph.tsv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(["subject", "predicate", "object", "group"])
+        for line, relation in enumerate(relations, 2):
+            values = [relation[k] for k in ("subject", "predicate", "object", "group")]
+            if any(not isinstance(v, str) or not v.strip() or any(c in v for c in "\t\r\n") for v in values):
+                raise ValueError("Graph terms must be nonempty single-line strings")
+            if not isinstance(relation["source"], str) or not relation["source"].startswith("synthetic://"):
+                raise ValueError("Graph sources must identify a synthetic source")
+            edge = GraphEdge(*values, (line,), "it_helpdesk")
+            if edge.edge_id in sidecar:
+                raise ValueError("Duplicate graph triple; merge provenance explicitly before indexing")
+            writer.writerow(values)
+            sidecar[edge.edge_id] = {
+                **relation,
+                "source_collection": "graph",
+                "fact_ids": [relation["fact_id"]],
+                "source_location": f"data/graph/relations.jsonl:{line - 1}",
+            }
+    (directory / "sidecar.json").write_text(json.dumps(sidecar, ensure_ascii=False), encoding="utf-8")
 
 
 def build_index(settings: Settings) -> dict:
     settings.initialize()
     directory = settings.app_data_dir / "indexes" / uuid.uuid4().hex
     directory.mkdir(parents=True)
-    facts = [json.loads(line) for line in facts_path().read_text().splitlines()]
-    records, graph, sidecar = [], ["subject\tpredicate\tobject\tgroup"], {}
-    for fact in facts:
-        fid = fact["fact_id"]
-        content = (
-            f"# {fact['title']}\n适用系统：{fact['os'] or '通用'}；客户端版本："
-            f"{fact['client_version'] or '通用'}；状态：{fact['status']}\n{fact['text']}"
-        )
-        meta = {
-            **fact,
-            "chunk_id": f"{fid}:section",
-            "parent_id": fact["source_id"],
-            "section": "处理说明",
-            "fact_ids": [fid],
-            "splitter_version": "it-section-v1",
-            "content_hash": hashlib.sha256(content.encode()).hexdigest(),
-        }
-        record = KnowledgeRecord(
-            id=f"manual:{fid}",
-            source_kind="manual",
-            retrieval_text=content,
-            content=content,
-            source=f"synthetic://{fact['source_id']}#处理说明",
-            domain="it_helpdesk",
-            is_mock=True,
-            metadata=meta,
-            payload=fact,
-        )
-        records.append(asdict(record))
-        graph.append(f"{fact['entity']}\t处理建议\t{fid}\tCONTROL")
-        sidecar[fid] = meta
-    (directory / "chunks.jsonl").write_text(
-        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
-    )
-    (directory / "graph.tsv").write_text("\n".join(graph) + "\n")
-    (directory / "sidecar.json").write_text(json.dumps(sidecar, ensure_ascii=False))
+    hashes = source_hashes()
+    paths = source_paths()
+    corpus = read_source(paths["corpus"])
+    relations = read_source(paths["graph"])
+    chunk_count = compile_corpus(corpus, directory)
+    compile_graph(relations, directory)
     build_knowledge_index(
         directory / "vector",
         encoder=encoder_for(settings),
@@ -93,12 +166,20 @@ def build_index(settings: Settings) -> dict:
         domain="it_helpdesk",
     )
     manifest = {
-        "source_hash": source_hash(),
+        "build_schema": BUILD_SCHEMA,
+        "source_hashes": hashes,
         "backend": settings.embedding_backend,
-        "count": len(facts),
-        "splitter_version": "it-section-v1",
+        "corpus_count": len(corpus),
+        "chunk_count": chunk_count,
+        "chunk_policy": DEFAULT_CHUNK_POLICY.to_dict(),
+        "graph_count": len(relations),
+        "splitter_version": SPLITTER_VERSION,
+        "corpus_template_version": CORPUS_TEMPLATE_VERSION,
+        "parser_version": PARSER_VERSION,
     }
     (directory / "it-manifest.json").write_text(json.dumps(manifest))
+    if source_hashes() != hashes:
+        raise ValueError("Sources changed during build; retry build-index")
     # Validate complete candidate before publishing; every request keeps its index instance/version.
     KnowledgeService(settings, directory=directory)
     pointer = settings.app_data_dir / f".index-{uuid.uuid4().hex}.tmp"
@@ -138,7 +219,9 @@ class FilteredGraph:
     def retrieve(self, request):
         result = self.base.retrieve(request)
         result["facts"] = [
-            f for f in result["facts"] if applicable(self.sidecar.get(f["object"], {}), self.filters)
+            f
+            for f in result["facts"]
+            if all(applicable(self.sidecar.get(edge_id, {}), self.filters) for edge_id in f["path_edge_ids"])
         ]
         return result
 
@@ -152,7 +235,12 @@ class KnowledgeService:
         self.directory = directory
         self.manifest = json.loads((directory / "it-manifest.json").read_text())
         if (
-            self.manifest["source_hash"] != source_hash()
+            self.manifest.get("build_schema") != BUILD_SCHEMA
+            or self.manifest.get("corpus_template_version") != CORPUS_TEMPLATE_VERSION
+            or self.manifest.get("parser_version") != PARSER_VERSION
+            or self.manifest.get("splitter_version") != SPLITTER_VERSION
+            or self.manifest.get("chunk_policy") != DEFAULT_CHUNK_POLICY.to_dict()
+            or self.manifest.get("source_hashes") != source_hashes()
             or self.manifest["backend"] != settings.embedding_backend
         ):
             raise ValueError("Index incompatible with current source/encoder; run build-index")
@@ -170,7 +258,7 @@ class KnowledgeService:
     def search(
         self, query: str, filters: dict | None = None, limit: int = 5, plan: dict | None = None
     ) -> dict:
-        if source_hash() != self.manifest["source_hash"]:
+        if source_hashes() != self.manifest["source_hashes"]:
             raise ValueError("Source changed; rebuild index")
         filters = filters or {}
         if set(filters) - {"os", "client_version", "product"} or not 1 <= limit <= 10:
@@ -189,7 +277,9 @@ class KnowledgeService:
                         {
                             "mention": match.group(),
                             "canonical_name": entity,
-                            "entity_type": "ERROR_CODE",
+                            "entity_type": "ERROR_CODE"
+                            if re.fullmatch(r"[A-Za-z]\d+", entity)
+                            else "COMPONENT",
                             "confidence": 1.0,
                         }
                     )
@@ -228,16 +318,48 @@ class KnowledgeService:
         # Adapt graph triples are structural. Restore the actual source text, conditions and mock flag.
         for evidence in result.get("evidence", []):
             if evidence["source_kind"] == "graph":
-                meta = self.sidecar[evidence["metadata"]["object"]]
+                path = [self.sidecar[edge_id] for edge_id in evidence["metadata"]["path_edge_ids"]]
+                meta = self.sidecar[evidence["evidence_id"]]
                 evidence["metadata"].update(meta)
-                evidence["content"] += "\n" + meta["text"]
-                evidence["source"] = f"synthetic://{meta['source_id']}#处理说明"
-                evidence["is_mock"] = True
-        result["evidence"] = result.get("evidence", [])[:limit]
-        # Reassemble context from precisely the evidence exposed by this tool, after restoring metadata.
-        result["context"] = "\n\n".join(
-            f"[{e['evidence_id']}] {e['content']}\n适用条件：{json.dumps(e['metadata'], ensure_ascii=False)}"
-            for e in result["evidence"]
+                evidence["metadata"]["fact_ids"] = [part["fact_id"] for part in path]
+                evidence["metadata"]["path_relations"] = path
+                evidence["content"] = "；".join(
+                    f"{part['subject']} → {part['predicate']} → {part['object']}" for part in path
+                )
+                evidence["source"] = meta["source"]
+                evidence["is_mock"] = any(part["is_mock"] for part in path)
+        selected, context, flows, expansion_warnings = assemble_evidence(
+            result.get("evidence", []),
+            list(self.vector.index.records),
+            filters,
+            limit=limit,
+            max_chars=self.spec.retrieval.max_context_chars,
+            policy=ExpansionPolicy(),
+        )
+        candidate_count = len(result.get("evidence", []))
+        result["evidence"] = selected
+        result["context"] = context
+        result["flows"] = flows
+        result["warnings"] = list(dict.fromkeys([*result["warnings"], *expansion_warnings]))
+        counts = adoption_counts(selected)
+        for route in ("graph", "vector"):
+            result["diagnostics"][route]["adopted_count"] = counts[route]
+        for kind, source_counts in result["diagnostics"]["vector"].get("source_counts", {}).items():
+            source_counts["adopted_count"] = sum(e["source_kind"] == kind for e in selected)
+        result["diagnostics"]["flow_expansion"] = {
+            "units": len(flows),
+            "complete_units": sum(f["complete"] for f in flows),
+            "expanded_chunks": sum(
+                e["metadata"].get("retrieval_method") == "flow_expansion" for e in selected
+            ),
+            "policy": {"max_flow_chunks": 12, "max_flow_chars": 6500},
+        }
+        result["diagnostics"]["total"].update(
+            adopted_count=len(selected),
+            context_chars=len(context),
+            limited=result["diagnostics"]["total"]["limited"]
+            or bool(expansion_warnings)
+            or len(selected) < candidate_count,
         )
         result["status"] = "mock_only" if result["evidence"] else "no_evidence"
         result["bridge"] = {

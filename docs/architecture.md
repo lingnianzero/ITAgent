@@ -13,6 +13,13 @@ flowchart TD
   BIZ --> SERVICE[业务 Service]
   SERVICE --> DB[Business SQLite: 工单 + 事件 + 幂等账本]
   KNOW --> ADAPT[Adapt graph + exact vector]
+  ADAPT --> EXPAND[业务流程原文补取 / 范围和预算核验]
+  EXPAND --> EVIDENCE[源块证据 + 完整性和缺口]
+  CORPUS[完整 Markdown 手册] --> INGEST[标题层级解析 / 业务单元派生 / 分块]
+  INGEST --> VECTOR[文字向量索引]
+  TOPOLOGY[独立服务目录关系 JSONL] --> KG[关系图谱 + 来源映射]
+  VECTOR --> ADAPT
+  KG --> ADAPT
 ```
 
 任务与线程各有独立 UUID；新 CLI 进程使用 task_id 验证用户归属后获取原线程恢复。当前一个任务最多有一个建单动作，后续新动作需扩展槽与数据契约。应用从模型、MCP 和 UI 解耦；目前写执行已通过 Application，CLI 的只读 Agent 尚未迁移进完整任务图。
