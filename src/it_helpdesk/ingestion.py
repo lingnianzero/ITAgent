@@ -2,14 +2,15 @@
 
 import hashlib
 import re
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from typing import Literal
 
 from knowledge_adapter import KnowledgeRecord
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-CORPUS_TEMPLATE_VERSION = "manual-search-content-v5"
-SPLITTER_VERSION = "markdown-sections-v1"
+CORPUS_TEMPLATE_VERSION = "manual-body-content-v6"
+SPLITTER_VERSION = "markdown-sections-token-v2"
 
 
 class SearchProfile(BaseModel):
@@ -160,6 +161,7 @@ class Piece:
     end_line: int
     # Text between an ancestor heading and its subheadings is inherited, never silently dropped.
     ancestor_context: tuple[str, ...] = ()
+    continuation_of: str | None = None
 
 
 def markdown_blocks(text: str) -> list[Piece]:
@@ -244,8 +246,84 @@ def split_markdown(text: str, policy: ChunkPolicy = DEFAULT_CHUNK_POLICY) -> lis
     return pieces
 
 
+def split_to_token_budget(
+    piece: Piece, render: Callable[[Piece], str], count: Callable[[str], int], limit: int
+) -> list[Piece]:
+    """Refine only overflowing pieces; count complete inputs, never truncate source text."""
+    if count(render(piece)) <= limit:
+        return [piece]
+    if (
+        count(render(Piece("", piece.heading_path, piece.start_line, piece.end_line, piece.ancestor_context)))
+        >= limit
+    ):
+        raise ValueError("Embedding background exceeds token budget; simplify inherited context")
+    # Prefer heading/paragraph boundaries, retaining ancestor context and actual line locations.
+    blocks = markdown_blocks(piece.body)
+    if len(blocks) > 1 or (blocks and blocks[0].heading_path):
+        result = []
+        for block in blocks:
+            child = Piece(
+                block.body,
+                piece.heading_path + block.heading_path,
+                piece.start_line + block.start_line - 1,
+                piece.start_line + block.end_line - 1,
+                piece.ancestor_context + block.ancestor_context,
+            )
+            result.extend(split_to_token_budget(child, render, count, limit))
+        return result
+    lines = piece.body.splitlines(keepends=True)
+    # Repeat table headers on row splits; never separate a row's cells or a fenced code block.
+    table = (
+        len(lines) >= 3
+        and lines[0].lstrip().startswith("|")
+        and bool(re.match(r"^\s*\|?[ :|-]+\|[ :|-]*", lines[1]))
+    )
+    if table:
+        header = "".join(lines[:2])
+        children = []
+        for i, row in enumerate(lines[2:], 2):
+            child = Piece(
+                header + row,
+                piece.heading_path,
+                piece.start_line + i,
+                piece.start_line + i,
+                piece.ancestor_context,
+            )
+            if count(render(child)) > limit:
+                raise ValueError("Table header and row exceed token budget; restructure source table")
+            children.append(child)
+        return children
+    if re.match(r"^\s*(`{3,}|~{3,})", piece.body):
+        raise ValueError("Fenced code exceeds token budget; restructure source code block")
+    # First complete lines/steps, then sentences; only indivisible long sentences use character spans.
+    boundaries = [m.end() for m in re.finditer(r"\n", piece.body)]
+    if not any(0 < i < len(piece.body) for i in boundaries):
+        boundaries = [m.end() for m in re.finditer(r"[。！？；.!?;]", piece.body)]
+    choices = [i for i in boundaries if 0 < i < len(piece.body)]
+    cut = min(choices, key=lambda i: abs(i - len(piece.body) / 2)) if choices else len(piece.body) // 2
+    if cut == 0:
+        raise ValueError("Cannot fit source text within embedding token budget")
+    children = []
+    for start, end in ((0, cut), (cut, len(piece.body))):
+        text = piece.body[start:end]
+        if not text.strip():
+            continue
+        first = piece.start_line + piece.body[:start].count("\n")
+        last = first + text.rstrip("\n").count("\n")
+        step = re.match(r"^\s*(\d+[.)、])\s*", piece.body)
+        continuation = piece.continuation_of or (step[1] if start > 0 and step else None)
+        child = Piece(text, piece.heading_path, first, last, piece.ancestor_context, continuation)
+        children.extend(split_to_token_budget(child, render, count, limit))
+    return children
+
+
 def manual_records(
-    fact: dict, *, source_line: int, policy: ChunkPolicy = DEFAULT_CHUNK_POLICY
+    fact: dict,
+    *,
+    source_line: int,
+    policy: ChunkPolicy = DEFAULT_CHUNK_POLICY,
+    token_count: Callable[[str], int] | None = None,
+    max_tokens: int | None = None,
 ) -> list[KnowledgeRecord]:
     try:
         manual = Manual.model_validate(fact)
@@ -296,6 +374,38 @@ def manual_records(
             f"适用系统：{os_name or '通用'}；客户端版本：{version or '通用'}；状态：{status}"
         )
         pieces = split_markdown(section.text, policy)
+
+        def render(piece):
+            heading = " / ".join([section.title, *piece.heading_path])
+            ancestor = "\n\n".join(piece.ancestor_context)
+            return (
+                f"标题：{manual.title}\n{conditions}\n章节：{heading}\n"
+                + (context + "\n" if context else "")
+                + ("上级章节说明：\n" + ancestor + "\n" if ancestor else "")
+                + (f"原步骤 {piece.continuation_of} 续段\n" if piece.continuation_of else "")
+                + "本块原文：\n"
+                + piece.body
+            )
+
+        origins = {}
+        refined = []
+        for original in pieces:
+            if token_count is not None:
+                if max_tokens is None or max_tokens < 1:
+                    raise ValueError("A positive token limit is required")
+                children = split_to_token_budget(original, render, token_count, max_tokens)
+            else:
+                children = [original]
+            for position, child in enumerate(children, 1):
+                origins[id(child)] = {
+                    "original_piece_id": sha("/".join(original.heading_path) + "\n" + original.body),
+                    "original_piece_lines": [original.start_line, original.end_line],
+                    "token_refined": len(children) > 1,
+                    "token_part_index": position,
+                    "token_part_count": len(children),
+                }
+            refined.extend(children)
+        pieces = refined
         seen = {}
         for index, piece in enumerate(pieces):
             # Content-based suffix survives insertion of unrelated sections. Duplicate pieces get a counter.
@@ -311,23 +421,13 @@ def manual_records(
             ancestor = "\n\n".join(piece.ancestor_context)
             if len(ancestor) + len(context) > policy.max_context_chars:
                 raise ValueError("Ancestor context too large; move shared conditions into metadata")
-            retrieval = (
-                f"标题：{manual.title}\n{conditions}\n章节：{heading}\n"
-                f"检索摘要：{section.search.summary}\n常见提问：\n"
-                + "\n".join(f"- {q}" for q in section.search.questions)
-                + "\n检索词："
-                + "；".join(section.search.keywords)
-            )
-            if len(retrieval) > policy.max_search_chars - 200:
+            # Keep schema validation for imported search profiles, but encode the complete source body.
+            if len(section.search.summary) > policy.max_search_chars:
                 raise ValueError("Search profile too long; shorten summary/questions/keywords")
-            # Different chunks of a section must not all encode the same document-level description.
-            if len(pieces) > 1:
-                retrieval += "\n本块原文：\n" + piece.body
-            if len(retrieval) > policy.max_search_chars:
-                # Full source remains in content; bounded excerpt is explicitly marked, never an LLM summary.
-                label = "\n[检索文本节选；完整内容见正文]"
-                retrieval = retrieval[: policy.max_search_chars - len(label)] + label
+            retrieval = render(piece)
             body = (f"## {heading}\n" if not legacy or len(pieces) > 1 else "") + piece.body
+            if piece.continuation_of:
+                body = f"原步骤 {piece.continuation_of} 续段\n" + body
             content = (
                 f"# {manual.title}\n{conditions}\n发布日期：{manual.published_at}\n"
                 f"资料性质：{'合成演示资料' if manual.is_mock else '未标记为模拟'}\n"
@@ -380,6 +480,13 @@ def manual_records(
                 "part_index": index + 1,
                 "part_count": len(pieces),
                 "body_chars": len(piece.body),
+                **origins[id(piece)],
+                "step_continuation_of": piece.continuation_of,
+                "embedding_tokens": token_count(retrieval) if token_count else None,
+                "embedding_max_tokens": max_tokens if token_count else None,
+                "source_span_note": (
+                    "Table fragments may repeat headers; sentence continuations retain line ranges"
+                ),
                 "oversize_atomic": len(piece.body) > policy.target_chars,
                 "splitter_version": SPLITTER_VERSION,
                 "corpus_template_version": CORPUS_TEMPLATE_VERSION,

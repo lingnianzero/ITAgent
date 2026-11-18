@@ -1,0 +1,12 @@
+{"id": "dev-registration", "split": "dev", "query": "新换的办公电脑连不上公司内网，提示 E102，该查哪里？", "filters": {"product": "vpn", "os": "Windows 11", "client_version": "2.0"}, "expected_flow_ids": ["vpn-e102-win2:section", "handbook-vpn:win2-registration"]}
+{"id": "dev-legacy", "split": "dev", "query": "还在用 1.0 版，E102 是不是也要刷新设备？", "filters": {"product": "vpn", "os": "Windows 11", "client_version": "1.0"}, "expected_flow_ids": ["vpn-e102-win1:section", "handbook-vpn:legacy-config"]}
+{"id": "dev-mac", "split": "dev", "query": "苹果电脑 VPN 弹 E102，证书不让访问。", "filters": {"product": "vpn", "os": "macOS", "client_version": "2.0"}, "expected_flow_ids": ["vpn-e102-mac2:section", "handbook-vpn:mac-certificate"]}
+{"id": "dev-mfa", "split": "dev", "query": "手机换了，登录时收不到第二步认证，怎么办？", "filters": {"product": "account"}, "expected_flow_ids": ["handbook-account:mfa"]}
+{"id": "dev-license", "split": "dev", "query": "软件申请通过了，启动却说没有可用授权席位。", "filters": {"product": "software"}, "expected_flow_ids": ["handbook-software:license"]}
+{"id": "dev-session", "split": "dev", "query": "网页登录一直在登录页和首页来回跳转。", "filters": {"product": "account"}, "expected_flow_ids": ["handbook-account:browser-session"]}
+{"id": "hold-lock", "split": "holdout", "query": "密码输错好多次，现在账号进不去了。", "filters": {"product": "account"}, "expected_flow_ids": ["account-lock:section", "handbook-account:locked"]}
+{"id": "hold-permission", "split": "holdout", "query": "能登录账号，但打开部门文件夹就说没权限。", "filters": {"product": "account"}, "expected_flow_ids": ["handbook-account:access-denied"]}
+{"id": "hold-mac-software", "split": "holdout", "query": "Mac 上安装包说处理器不兼容，我该换哪个版本？", "filters": {"product": "software", "os": "macOS"}, "expected_flow_ids": ["handbook-software:mac-compatibility"]}
+{"id": "hold-network", "split": "holdout", "query": "VPN 报 E201，家里的网络能上网页但连不到公司。", "filters": {"product": "vpn"}, "expected_flow_ids": ["vpn-e201:section", "handbook-vpn:network-diagnostics"]}
+{"id": "hold-rollback", "split": "holdout", "query": "升级软件失败了，原来的工作数据还要保留，能退回旧版吗？", "filters": {"product": "software"}, "expected_flow_ids": ["handbook-software:rollback"]}
+{"id": "hold-registration", "split": "holdout", "query": "Win11 新版 2.0 换机器后报 E102，该重新导入旧配置吗？", "filters": {"product": "vpn", "os": "Windows 11", "client_version": "2.0"}, "expected_flow_ids": ["vpn-e102-win2:section", "handbook-vpn:win2-registration"]}

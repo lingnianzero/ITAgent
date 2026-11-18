@@ -9,9 +9,11 @@ import typer
 
 from it_helpdesk.config import Settings
 from it_helpdesk.contracts import DomainError, TicketPayload
+from it_helpdesk.embedding import MODEL_REVISION, prepare_model
 from it_helpdesk.llm import ask, smoke
 from it_helpdesk.mcp_client import MCPTools
 from it_helpdesk.retrieval import KnowledgeService, build_index
+from it_helpdesk.retrieval_eval import evaluate
 from it_helpdesk.services import BusinessService, validate_user
 from it_helpdesk.storage import TaskStore, initialize_databases
 from it_helpdesk.workflow import Application
@@ -98,6 +100,33 @@ def init_db():
 @app.command("build-index")
 def build_index_command():
     output(build_index(Settings()))
+
+
+@app.command("embedding-prepare")
+def embedding_prepare(revision: str = MODEL_REVISION):
+    """显式下载中文 BGE small CPU 模型，输出固定快照路径。"""
+    settings = Settings()
+    try:
+        output(prepare_model(settings.app_data_dir / "models", revision))
+    except (OSError, ValueError, RuntimeError, ImportError) as exc:
+        output({"status": "pending", "error_type": type(exc).__name__, "hint": "见 docs/embedding.md"})
+        raise typer.Exit(2) from exc
+
+
+@app.command("retrieval-eval")
+def retrieval_eval(
+    cases: Path = Path("data/evaluation/retrieval.jsonl"),
+    report: Path = Path("var/retrieval-evaluation.json"),
+    allow_fake: bool = False,
+    without_product: bool = False,
+):
+    """评测独立手写问题的向量排序；不调用生成模型。"""
+    result = evaluate(Settings(), cases, allow_fake=allow_fake, without_product=without_product)
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    output(result)
+    if result["status"] not in {"passed", "contract_only"}:
+        raise typer.Exit(2)
 
 
 @app.command("inspect-chunks")

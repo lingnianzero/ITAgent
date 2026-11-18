@@ -107,3 +107,68 @@ Ruff 检查和格式检查通过。受限沙箱内 MCP 初始化出现超时；�
 ## 开发进度报告与提交前复核（2026-11-16）
 
 根目录新增《当前开发进度报告.md》，汇总已实现、待验证、计划与风险。再次执行bash scripts/verify.sh：Ruff检查及53个文件格式检查通过；项目111 passed in 29.43s；Adapt Ran 81 tests, OK (skipped=1)。待提交源码和文档的常见密钥模式扫描未发现命中，var/.env/.venv保持忽略。未请求真实模型。
+
+
+## 2026-11-17：真实 BGE-small CPU 验收
+
+网络恢复后，执行锁定的 `embedding` 可选依赖安装，下载
+`BAAI/bge-small-zh-v1.5` 的固定提交 `7999e1d3359715c523056ef9478215996d62a620`。
+实际运行 PyTorch 2.7.1+cpu / Transformers 4.51.3，模型使用 CPU FP32、batch 1、2 线程。
+
+- 完成 42 × 512 索引重建，42 份编码输入无截断，构建 13.236 秒。
+- `helpdesk retrieval-eval`：开发集 Top-3 命中 5/6、保留集 6/6，范围违规 0；
+  已记录 `dev-license` 正确单元排第4的失败，未按保留集调参。
+- `helpdesk mcp-smoke` 通过；另经真实 stdio MCP 查询确认返回真实 encoder 标识，
+  Windows 11 / 2.0 E102 流程在 limit=10 下完整补取 6/6 块。
+- 显式设置 `ITAGENT_TEST_EMBEDDING_MODEL` 后运行 `bash scripts/verify.sh`：
+  Ruff 与格式检查通过，项目 **123 passed in 45.99s**；Adapt **81项中80通过、1跳过**。
+  跳过项是 vendor 的 BGE-M3 测试，不是本次 BGE-small 验收测试。
+- 本次真实模型测试还验证 CPU 设备、512维 float32 单位向量、生成器输入、超长文本截断、
+  空输入与错误输入处理，以及 max_length 改变后拒绝复用旧索引。
+
+版本化结果见 [retrieval-baseline.json](retrieval-baseline.json)，包括问题集、知识源和模型内容哈希。
+这些结果只证明本轮小样本向量检索和接入链路；真实生成模型、未知问题拒答、答案支持性、
+双路收益和负载性能均未由本次验收覆盖。
+
+
+## 2026-11-18：正文编码与 token 细分回归
+
+- `build-index`：真实 BGE-small 编码52块，最长498 token，文档截断0，构建11.441秒。
+- 固定12题同模型/知识源/问题集对照：许可证正确单元4→2；开发集Top-3 5/6→6/6，
+  Hit@1保持5/6，固定保留集Hit@1/3保持6/6，范围违规0。两份版本化报告均保留。
+- 真实 stdio MCP 查询许可证问题（limit=10）成功返回许可证单元完整3/3块，包含“提示数量不足”原文。
+- 显式启用本地真实模型运行 `scripts/verify.sh`：Ruff/格式通过，**129 passed in 46.22s**；
+  Adapt 81项中80通过、1跳过（BGE-M3）。
+- 新测试覆盖完整正文实际参与向量、模板问题变化不改变正文向量输入、token限额、
+  原编号和句内续段、源行、表头重复、超长代码/表格行/背景明确拒绝，既有恢复/过滤/补取回归通过。
+
+两项旧断言随新契约调整：短块现在必须编码正文；模板生成问题不再影响编码文本。
+测试仍核验实际存储向量与 retrieval_text 编码一致、原文证据与引用不变，没有删除验证。
+这是已查看过的固定小样本回归，不证明生产质量，也未分离正文表示和细分各自的贡献。
+
+
+## 2026-11-18：混合产品语料，无产品过滤
+
+- 执行 `helpdesk retrieval-eval --without-product --report var/retrieval-mixed-evaluation.json`，
+  同一索引/模型/问题集运行无product与原过滤对照；只移除product，系统/版本保持。
+- 开发集Top-1 5/6、Top-3 6/6、MRR 0.9167；固定保留集Top-1/3均6/6、MRR 1.0。
+  所有12题正确单元排名与对照相同，lost_hits_at_3=0，首位产品匹配12/12。
+- 前3个业务单元候选累计6条其他产品记录（开发2、固定保留4）；未影响当前Top-3命中。
+  未提供product时其他类别候选不算范围违规；本次系统/版本/有效性违规0。
+- 实际stdio MCP逐题不传product、limit=10：12/12返回正确单元原文证据，范围违规0。
+  该检查只要求出现正确单元，不声称所有返回业务流程完整。
+- 显式启用真实本地模型运行 `scripts/verify.sh`：Ruff/格式通过，**131 passed in 50.54s**；
+  Adapt 80通过、1跳过（BGE-M3）。
+- 新契约测试确认移除product且保留系统/版本、原标签不用于过滤、对照条件不改写原文件、
+  CLI写出报告以及Fake只能标记contract_only；真实模型验收增加无产品模式。
+
+结果见 [retrieval-mixed-baseline.json](retrieval-mixed-baseline.json)。当前无需改变检索算法；
+这是固定小样本回归，不证明自动分类、环境抽取、澄清、未知拒答或实际问答效果。
+
+
+## 2026-11-18：GitHub发布前复验
+
+显式指定已下载的本地BGE-small模型后执行 scripts/verify.sh：Ruff及格式通过，
+项目 **131 passed in 49.07s**；Adapt **81项中80通过、1跳过**。
+本轮复验未重新发起付费生成模型请求；真实模型结果沿用本日13次请求的检查记录。
+发布前检查未发现纳入版本管理的文件包含当前配置的API Key；本地密钥、运行数据及编辑器代理配置保持忽略。

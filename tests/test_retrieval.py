@@ -222,7 +222,7 @@ def test_invalid_independent_graph_source_cannot_replace_index(settings, knowled
     assert (settings.app_data_dir / "current-index.json").read_bytes() == before
 
 
-def test_search_profile_encodes_queries_but_returns_complete_manual(knowledge):
+def test_full_body_is_encoded_and_original_evidence_is_returned(knowledge):
     import hashlib
 
     import numpy as np
@@ -231,8 +231,8 @@ def test_search_profile_encodes_queries_but_returns_complete_manual(knowledge):
     records = knowledge.vector.index.records
     assert all(r["retrieval_text"] != r["content"] for r in records)
     manual = next(r for r in records if r["id"] == "manual:vpn-e102-win2")
-    assert "手册规定哪些条件、步骤和结果分支" in manual["retrieval_text"]
-    assert "1. 在客户端关于页面" not in manual["retrieval_text"]
+    assert manual["metadata"]["text"] in manual["retrieval_text"]
+    assert "1. 在客户端关于页面" in manual["retrieval_text"]
     assert "### 操作步骤" in manual["content"]
     assert "### 失败后的处理" in manual["content"]
     assert "不得关闭证书校验" in manual["content"]
@@ -255,7 +255,7 @@ def test_search_profile_encodes_queries_but_returns_complete_manual(knowledge):
     assert "常见提问：" not in result["context"]
 
 
-def test_search_only_edit_changes_vector_input_but_preserves_answer_content(settings, tmp_path):
+def test_generated_search_questions_do_not_change_body_vector_input(settings, tmp_path):
     import copy
 
     from it_helpdesk.retrieval import compile_corpus, read_source, source_paths
@@ -272,8 +272,8 @@ def test_search_only_edit_changes_vector_input_but_preserves_answer_content(sett
     second = json.loads((b / "chunks.jsonl").read_text().splitlines()[0])
     assert first["content"] == second["content"]
     assert first["metadata"]["content_hash"] == second["metadata"]["content_hash"]
-    assert first["retrieval_text"] != second["retrieval_text"]
-    assert first["metadata"]["retrieval_text_hash"] != second["metadata"]["retrieval_text_hash"]
+    assert first["retrieval_text"] == second["retrieval_text"]
+    assert first["metadata"]["retrieval_text_hash"] == second["metadata"]["retrieval_text_hash"]
 
 
 @pytest.mark.parametrize(

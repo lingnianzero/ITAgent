@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     app_data_dir: Path = Path("var")
     app_demo_mode: bool = True
     embedding_backend: str = "fake"
+    embedding_model_path: Path | None = None
+    embedding_max_length: int = Field(default=512, ge=32, le=512)
+    embedding_cpu_threads: int = Field(default=2, ge=1, le=16)
+    embedding_query_timeout_seconds: float = Field(default=120, gt=0, le=600)
     langsmith_tracing: bool = False
 
     @property

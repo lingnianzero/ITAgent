@@ -14,9 +14,13 @@ manual_parser.py 约定 H1 是文档，H2 是完整业务单元，H3+ 是内部�
 
 ## 检索表示、分块及来源
 
-搜索表示由文档标题、当前单元标题、内部标题、系统/版本/状态和主题确定性组织，不调用 LLM、不要求人工编写搜索问题。问题使用模板标明“手册规定哪些条件、步骤和结果分支”；它是搜索描述，不是业务证据或真实用户提问。多块单元加入局部原文帮助区分子块。content 保存原文、标题上下文、继承限制和出处；搜索描述与正文保持分离。
+每块的 retrieval_text 由文档标题、章节路径、系统/版本/状态、继承的前提与安全限制，以及该块完整正文组成。不再把标题生成的摘要、模板问题和关键词作为向量输入；这些旧 search 字段仍接受 schema 校验并保存在 payload，以保持输入契约。content 保留可引用正文、出处及分段提示，metadata 保存索引诊断，二者与检索文本分别管理。
 
-在每个 H2 范围内，小于1000字符的单元保持完整；超长单元按 Markdown 标题和段落打包，连续步骤、表格和代码块保持原子性。1000 为原文软字符目标，不是 token 上限；原子块超过6000字符拒绝构建。共享上下文上限2000字符，搜索表示上限1400字符，不能通过截断步骤来凑预算。代码结构和上级说明的继承逻辑见 ingestion.py，仍不声称是通用 Markdown 解析器。
+第一阶段保持原来的 Markdown 结构/字符分块（1000字符软目标、6000字符原子上限）。BGE-small 构建时再用同一模型的实际 tokenizer 检查完整编码输入，包含特殊 token，限额为配置的 max_length（默认512）。仅对超限原块继续按标题、段落、整行步骤和句子细分；无自然边界的长句最后按字符范围细分并重新计数。新块保留章节路径、原步骤编号和业务单元归属；同一步骤续段显式标记，不重新编号。表格跨行拆分重复表头；单行表格、围栏代码或继承背景本身无法安全容纳时明确拒绝构建，要求调整源结构，不截断原文。
+
+原分块同源关系记录在 original_piece_id/original_piece_lines，token_part_index/count 描述细分顺序；embedding_tokens/max_tokens 记录真实预算。source_lines 仍定位源行，句内续段可以共享同一源行；表格子块的源行定位数据行，重复表头可回到 original_piece_lines 定位。细分后统一重算前后块和 flow_evidence_ids，因此业务单元范围保持不变。Fake 后端无真实 tokenizer，只用于契约测试，不报告经过 token 预算验收。BGE-small 文档编码器遇到超限输入会直接失败，查询输入仍可截断并统计。
+
+2026-11-18 的真实构建将原42块中的3块细分为13块，总计52块，另外39块ID保持；最长输入498 token，零文档截断。加入正文的同时还加入继承的安全条件，因此超限数量与此前只统计“正文＋标题”的1块不同。流程补取仍按完整业务单元装配，并受原有证据条数和字符预算约束；块数增多可能使默认limit更容易不足，必须保留缺口提示。
 
 metadata 保存实际源文件行号 source_lines、source_location，H2 所在 source_heading_line，以及相对单元正文的 section_lines。引用仍有源文档/单元/行范围定位。长块保留 parent_id、section_id、heading_path、fact_ids、前后块 ID、flow_id 和 flow_evidence_ids。flow_grouping=heading_hierarchy 明确分组来源。metadata/payload 不复制全文或其他平台章节。
 
@@ -24,7 +28,7 @@ metadata 保存实际源文件行号 source_lines、source_location，H2 所在 
 
 ## 构建与兼容性
 
-source_hashes.corpus 汇总所有 .md 相对路径及内容哈希，新增、删除、重命名和正文改动都会失效；graph、domain 独立记录哈希。业务解析规则 parser_version=markdown-business-units-v1、文字模板 manual-search-content-v5、切分规则 markdown-sections-v1 与参数均纳入兼容性检查。
+source_hashes.corpus 汇总所有 .md 相对路径及内容哈希，新增、删除、重命名和正文改动都会失效；graph、domain 独立记录哈希。业务解析规则 parser_version=markdown-business-units-v1、文字模板 manual-body-content-v6、切分规则 markdown-sections-token-v2 与参数均纳入兼容性检查。
 
 build-index 全量生成 chunks.jsonl、business-units.json、graph.tsv/sidecar.json 和 Adapt vector/ 三文件。corpus_count 是输入文件数，chunk_count 是实际向量记录数，graph_count 是独立关系条数。旧版 JSONL 流程清单和旧索引不再作为默认入口，必须重建。候选目录加载校验成功才原子切换 current-index.json；失败不替换旧指针，不改工单数据库。运行中的知识 MCP 服务应重启加载新版本。
 
@@ -44,6 +48,18 @@ uv run helpdesk inspect-chunks --parent-id handbook-vpn-2026 --limit 20
 uv run helpdesk retrieve-debug E102 --os-name "Windows 11" --client-version "2.0" --limit 10
 ```
 
-当前只接收明确标记的合成手册，尚未验证生产资料接入。默认 Fake Encoder 无真实语义，精确搜索文本的测试不能说明自然语言召回质量。旧手写搜索描述已改为结构派生，真实检索效果需要重新评测。模型检索规划、真实 encoder、token预算、父文档多样性重排、BM25/reranker、无答案阈值和引用支持核验仍待实现或验证。
+当前只接收明确标记的合成手册，尚未验证生产资料接入。默认 Fake Encoder 无真实语义，精确搜索文本的测试不能说明自然语言召回质量。真实 BGE-small CPU 的正文检索与编码 token 预算已实测，结果见 retrieval-body-baseline.json。模型检索规划、父文档多样性重排、BM25/reranker、无答案阈值和引用支持核验仍待实现或验证。
 
 没有自动语义理解流程依赖；文档编写约定要求作者把完整业务放入同一H2。必要信息散落在其他H2或外部链接时，应调整文档/人工确认，而非默认为已经补齐。当前也不支持任意HTML/PDF/Setext标题或未标注的平台条件，遇到不符合约定的结构明确失败或说明限制。
+
+
+## 不预先指定产品类别
+
+查询 filters 中的 product 本来就是可选项；未提供时，在所有 active 产品资料中共同检索，
+仍执行用户明确提供的系统/版本条件。本轮保持检索算法不变，不添加类别识别或硬路由。
+新增 `retrieval-eval --without-product`，同索引对照原产品过滤排名，并报告跨类别候选。
+2026-11-18 的12题固定回归中，正确单元排名均未退步，Top-1产品匹配12/12；
+开发/保留集Top-3均6/6。前三业务单元合计6条其他产品候选，未挤掉正确Top-3结果。
+真实stdio MCP以无product条件查询12题，limit=10时均返回至少一条标注的正确单元原文证据，
+系统/版本/有效性违规0。没有验证所有单元都完整，也没有验证缺失系统/版本时自动澄清。
+逐题结果见 retrieval-mixed-baseline.json，边界见 data/evaluation/README.md。

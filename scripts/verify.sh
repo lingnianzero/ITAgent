@@ -5,7 +5,7 @@ if ! command -v uv >/dev/null 2>&1; then
   echo "Install uv first: https://docs.astral.sh/uv/" >&2
   exit 1
 fi
-uv sync --locked --group dev
+uv sync --locked --inexact --group dev
 uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
 uv run --no-sync pytest -q

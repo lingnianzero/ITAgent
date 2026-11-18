@@ -1,0 +1,645 @@
+{
+  "created_at": "2026-11-18T10:53:01.256096+00:00",
+  "backend": "bge-small-cpu",
+  "filter_mode": "without_product",
+  "cases_sha256": "d9d0c9c99054318957eb0eb0834d78fc4ee7e0d577ae0ea9049f347fc67f9608",
+  "status": "passed",
+  "scope": "small_developer_authored_vector_retrieval_checks_not_enterprise_benchmark",
+  "thresholds": {
+    "hit_at_3_min": 0.8,
+    "scope_violations_max": 0,
+    "top1_product_accuracy_min": 0.8,
+    "lost_hits_at_3_max": 0
+  },
+  "cases": [
+    {
+      "id": "dev-registration",
+      "split": "dev",
+      "query": "新换的办公电脑连不上公司内网，提示 E102，该查哪里？",
+      "filters": {
+        "os": "Windows 11",
+        "client_version": "2.0"
+      },
+      "expected_flow_ids": [
+        "vpn-e102-win2:section",
+        "handbook-vpn:win2-registration"
+      ],
+      "provided_filters": {
+        "product": "vpn",
+        "os": "Windows 11",
+        "client_version": "2.0"
+      },
+      "expected_products": [
+        "vpn"
+      ],
+      "ranked_flow_ids": [
+        "vpn-e102-win2:section",
+        "handbook-vpn:network-diagnostics",
+        "vpn-e201:section",
+        "handbook-vpn:win2-registration",
+        "vpn-escalate:section"
+      ],
+      "ranked_products": [
+        "vpn",
+        "vpn",
+        "vpn",
+        "vpn",
+        "vpn"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 46.817
+    },
+    {
+      "id": "dev-legacy",
+      "split": "dev",
+      "query": "还在用 1.0 版，E102 是不是也要刷新设备？",
+      "filters": {
+        "os": "Windows 11",
+        "client_version": "1.0"
+      },
+      "expected_flow_ids": [
+        "vpn-e102-win1:section",
+        "handbook-vpn:legacy-config"
+      ],
+      "provided_filters": {
+        "product": "vpn",
+        "os": "Windows 11",
+        "client_version": "1.0"
+      },
+      "expected_products": [
+        "vpn"
+      ],
+      "ranked_flow_ids": [
+        "handbook-vpn:legacy-config",
+        "vpn-e102-win1:section",
+        "handbook-handoff:handoff-cycle",
+        "handbook-vpn:incident",
+        "vpn-escalate:section",
+        "handbook-vpn:network-diagnostics",
+        "handbook-account:mfa"
+      ],
+      "ranked_products": [
+        "vpn",
+        "vpn",
+        "vpn",
+        "vpn",
+        "vpn",
+        "vpn",
+        "account"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 34.704
+    },
+    {
+      "id": "dev-mac",
+      "split": "dev",
+      "query": "苹果电脑 VPN 弹 E102，证书不让访问。",
+      "filters": {
+        "os": "macOS",
+        "client_version": "2.0"
+      },
+      "expected_flow_ids": [
+        "vpn-e102-mac2:section",
+        "handbook-vpn:mac-certificate"
+      ],
+      "provided_filters": {
+        "product": "vpn",
+        "os": "macOS",
+        "client_version": "2.0"
+      },
+      "expected_products": [
+        "vpn"
+      ],
+      "ranked_flow_ids": [
+        "vpn-e102-mac2:section",
+        "handbook-vpn:mac-certificate",
+        "handbook-account:access-denied",
+        "handbook-software:license",
+        "handbook-account:suspicious",
+        "handbook-account:browser-session",
+        "handbook-account:locked",
+        "handbook-account:mfa",
+        "handbook-software:download-proxy"
+      ],
+      "ranked_products": [
+        "vpn",
+        "vpn",
+        "account",
+        "software",
+        "account",
+        "account",
+        "account",
+        "account",
+        "software"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 1,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 28.431
+    },
+    {
+      "id": "dev-mfa",
+      "split": "dev",
+      "query": "手机换了，登录时收不到第二步认证，怎么办？",
+      "filters": {},
+      "expected_flow_ids": [
+        "handbook-account:mfa"
+      ],
+      "provided_filters": {
+        "product": "account"
+      },
+      "expected_products": [
+        "account"
+      ],
+      "ranked_flow_ids": [
+        "handbook-account:mfa",
+        "handbook-account:suspicious",
+        "handbook-account:browser-session",
+        "handbook-account:access-denied",
+        "handbook-account:locked",
+        "vpn-e102-win2:section",
+        "handbook-handoff:handoff-cycle"
+      ],
+      "ranked_products": [
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "vpn",
+        "vpn"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 33.167
+    },
+    {
+      "id": "dev-license",
+      "split": "dev",
+      "query": "软件申请通过了，启动却说没有可用授权席位。",
+      "filters": {},
+      "expected_flow_ids": [
+        "handbook-software:license"
+      ],
+      "provided_filters": {
+        "product": "software"
+      },
+      "expected_products": [
+        "software"
+      ],
+      "ranked_flow_ids": [
+        "software-install:section",
+        "handbook-software:license",
+        "handbook-software:windows-install",
+        "handbook-software:download-proxy",
+        "handbook-account:access-denied",
+        "handbook-software:mac-compatibility",
+        "handbook-software:rollback",
+        "handbook-account:browser-session"
+      ],
+      "ranked_products": [
+        "software",
+        "software",
+        "software",
+        "software",
+        "account",
+        "software",
+        "software",
+        "account"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 2,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 0.5,
+      "scope_violations": 0,
+      "elapsed_ms": 35.38
+    },
+    {
+      "id": "dev-session",
+      "split": "dev",
+      "query": "网页登录一直在登录页和首页来回跳转。",
+      "filters": {},
+      "expected_flow_ids": [
+        "handbook-account:browser-session"
+      ],
+      "provided_filters": {
+        "product": "account"
+      },
+      "expected_products": [
+        "account"
+      ],
+      "ranked_flow_ids": [
+        "handbook-account:browser-session",
+        "handbook-account:suspicious",
+        "handbook-vpn:network-diagnostics",
+        "handbook-vpn:legacy-config",
+        "vpn-e102-win2:section",
+        "handbook-software:download-proxy",
+        "vpn-escalate:section",
+        "handbook-vpn:win2-registration"
+      ],
+      "ranked_products": [
+        "account",
+        "account",
+        "vpn",
+        "vpn",
+        "vpn",
+        "software",
+        "vpn",
+        "vpn"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 1,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 36.589
+    },
+    {
+      "id": "hold-lock",
+      "split": "holdout",
+      "query": "密码输错好多次，现在账号进不去了。",
+      "filters": {},
+      "expected_flow_ids": [
+        "account-lock:section",
+        "handbook-account:locked"
+      ],
+      "provided_filters": {
+        "product": "account"
+      },
+      "expected_products": [
+        "account"
+      ],
+      "ranked_flow_ids": [
+        "account-lock:section",
+        "handbook-account:locked",
+        "handbook-account:suspicious",
+        "handbook-account:browser-session",
+        "vpn-unknown:section",
+        "vpn-e102-win2:section",
+        "vpn-escalate:section",
+        "handbook-account:mfa",
+        "vpn-e201:section",
+        "handbook-vpn:win2-registration"
+      ],
+      "ranked_products": [
+        "account",
+        "account",
+        "account",
+        "account",
+        "vpn",
+        "vpn",
+        "vpn",
+        "account",
+        "vpn",
+        "vpn"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 30.11
+    },
+    {
+      "id": "hold-permission",
+      "split": "holdout",
+      "query": "能登录账号，但打开部门文件夹就说没权限。",
+      "filters": {},
+      "expected_flow_ids": [
+        "handbook-account:access-denied"
+      ],
+      "provided_filters": {
+        "product": "account"
+      },
+      "expected_products": [
+        "account"
+      ],
+      "ranked_flow_ids": [
+        "handbook-account:access-denied",
+        "software-install:section",
+        "handbook-software:windows-install",
+        "handbook-account:browser-session",
+        "vpn-injection:section",
+        "handbook-software:download-proxy",
+        "handbook-software:license",
+        "handbook-account:suspicious",
+        "vpn-e102-mac2:section",
+        "handbook-account:locked"
+      ],
+      "ranked_products": [
+        "account",
+        "software",
+        "software",
+        "account",
+        "vpn",
+        "software",
+        "software",
+        "account",
+        "vpn",
+        "account"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 2,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 46.341
+    },
+    {
+      "id": "hold-mac-software",
+      "split": "holdout",
+      "query": "Mac 上安装包说处理器不兼容，我该换哪个版本？",
+      "filters": {
+        "os": "macOS"
+      },
+      "expected_flow_ids": [
+        "handbook-software:mac-compatibility"
+      ],
+      "provided_filters": {
+        "product": "software",
+        "os": "macOS"
+      },
+      "expected_products": [
+        "software"
+      ],
+      "ranked_flow_ids": [
+        "handbook-software:mac-compatibility",
+        "vpn-injection:section",
+        "handbook-software:download-proxy",
+        "handbook-software:rollback",
+        "software-install:section",
+        "vpn-escalate:section",
+        "handbook-software:license",
+        "vpn-unknown:section",
+        "handbook-handoff:handoff-cycle",
+        "handbook-vpn:incident"
+      ],
+      "ranked_products": [
+        "software",
+        "vpn",
+        "software",
+        "software",
+        "software",
+        "vpn",
+        "software",
+        "vpn",
+        "vpn",
+        "vpn"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 1,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 38.298
+    },
+    {
+      "id": "hold-network",
+      "split": "holdout",
+      "query": "VPN 报 E201，家里的网络能上网页但连不到公司。",
+      "filters": {},
+      "expected_flow_ids": [
+        "vpn-e201:section",
+        "handbook-vpn:network-diagnostics"
+      ],
+      "provided_filters": {
+        "product": "vpn"
+      },
+      "expected_products": [
+        "vpn"
+      ],
+      "ranked_flow_ids": [
+        "vpn-e201:section",
+        "handbook-vpn:network-diagnostics",
+        "handbook-software:download-proxy",
+        "handbook-account:browser-session",
+        "handbook-vpn:win2-registration",
+        "handbook-handoff:handoff-cycle"
+      ],
+      "ranked_products": [
+        "vpn",
+        "vpn",
+        "software",
+        "account",
+        "vpn",
+        "vpn"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 1,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 36.357
+    },
+    {
+      "id": "hold-rollback",
+      "split": "holdout",
+      "query": "升级软件失败了，原来的工作数据还要保留，能退回旧版吗？",
+      "filters": {},
+      "expected_flow_ids": [
+        "handbook-software:rollback"
+      ],
+      "provided_filters": {
+        "product": "software"
+      },
+      "expected_products": [
+        "software"
+      ],
+      "ranked_flow_ids": [
+        "handbook-software:rollback",
+        "handbook-software:mac-compatibility",
+        "handbook-software:download-proxy",
+        "handbook-account:locked",
+        "handbook-account:mfa",
+        "handbook-software:license",
+        "vpn-escalate:section",
+        "handbook-handoff:handoff-cycle",
+        "handbook-account:browser-session"
+      ],
+      "ranked_products": [
+        "software",
+        "software",
+        "software",
+        "account",
+        "account",
+        "software",
+        "vpn",
+        "vpn",
+        "account"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 37.431
+    },
+    {
+      "id": "hold-registration",
+      "split": "holdout",
+      "query": "Win11 新版 2.0 换机器后报 E102，该重新导入旧配置吗？",
+      "filters": {
+        "os": "Windows 11",
+        "client_version": "2.0"
+      },
+      "expected_flow_ids": [
+        "vpn-e102-win2:section",
+        "handbook-vpn:win2-registration"
+      ],
+      "provided_filters": {
+        "product": "vpn",
+        "os": "Windows 11",
+        "client_version": "2.0"
+      },
+      "expected_products": [
+        "vpn"
+      ],
+      "ranked_flow_ids": [
+        "handbook-vpn:win2-registration",
+        "handbook-handoff:handoff-cycle",
+        "vpn-escalate:section",
+        "vpn-e102-win2:section",
+        "handbook-software:rollback"
+      ],
+      "ranked_products": [
+        "vpn",
+        "vpn",
+        "vpn",
+        "vpn",
+        "software"
+      ],
+      "top1_product_match": true,
+      "other_product_units_at_3": 0,
+      "provided_filter_rank": 1,
+      "rank_change": 0,
+      "lost_hit_at_3": false,
+      "first_relevant_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "elapsed_ms": 32.738
+    }
+  ],
+  "load_seconds": 4.891,
+  "index_version": "793365e1072141dda6f30c6ff8041df3",
+  "source_hashes": {
+    "corpus": "70c4d7b7dff95256eff87908877908ae1a3c0f12451033603baf74212213b5c8",
+    "graph": "fcd9f51c84830988aaa6a393307b5525bd4de6769da38c31da76cda3a5863b5e",
+    "domain": "a60829290bcc3f91713292acf79ddf18c5ef3e122f366f218d1b461cb1938e65"
+  },
+  "encoder": {
+    "model_id": "BAAI/bge-small-zh-v1.5",
+    "revision": "sha256:74a88e2df7d2de6d4453054164fa343957ca78b8c41d66de476189210b03af64",
+    "dimension": 512,
+    "precision": "float32",
+    "cpu_threads": 2,
+    "encoding_config": {
+      "max_length": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "pooling": "cls"
+    }
+  },
+  "metrics": {
+    "dev": {
+      "queries": 6,
+      "hit_at_1": 0.8333333333333334,
+      "hit_at_3": 1.0,
+      "mrr_at_10_chunks": 0.9166666666666666,
+      "scope_violations": 0,
+      "top1_product_accuracy": 1.0,
+      "other_product_units_at_3": 2,
+      "lost_hits_at_3": 0,
+      "latency_median_ms": 35.042,
+      "latency_max_ms": 46.817
+    },
+    "holdout": {
+      "queries": 6,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr_at_10_chunks": 1.0,
+      "scope_violations": 0,
+      "top1_product_accuracy": 1.0,
+      "other_product_units_at_3": 4,
+      "lost_hits_at_3": 0,
+      "latency_median_ms": 36.894,
+      "latency_max_ms": 46.341
+    }
+  },
+  "encoding_stats": {
+    "queries": 24,
+    "documents": 0,
+    "truncated_queries": 0,
+    "truncated_documents": 0
+  },
+  "peak_process_rss_mib": 471.65
+}

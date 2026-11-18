@@ -23,25 +23,46 @@ class MCPTools:
         self.sessions = {}
         self.schemas = {}
 
+    def child_environment(self) -> dict[str, str]:
+        env = {k: os.environ[k] for k in ("PATH", "HOME", "LANG", "SYSTEMROOT") if k in os.environ}
+        env.update(
+            {
+                "APP_DATA_DIR": str(self.settings.app_data_dir.resolve()),
+                "APP_DEMO_MODE": "true",
+                "EMBEDDING_BACKEND": self.settings.embedding_backend,
+                "EMBEDDING_MODEL_PATH": (
+                    str(self.settings.embedding_model_path.resolve())
+                    if self.settings.embedding_model_path is not None
+                    else ""
+                ),
+                "EMBEDDING_MAX_LENGTH": str(self.settings.embedding_max_length),
+                "EMBEDDING_CPU_THREADS": str(self.settings.embedding_cpu_threads),
+                "EMBEDDING_QUERY_TIMEOUT_SECONDS": str(self.settings.embedding_query_timeout_seconds),
+                "LANGSMITH_TRACING": "false",
+            }
+        )
+        # Optional paths must be absent rather than empty (Path('') means current directory).
+        if self.settings.embedding_model_path is None:
+            env.pop("EMBEDDING_MODEL_PATH")
+        return env
+
     async def __aenter__(self):
         try:
             for kind in ["business", "knowledge"] if self.knowledge else ["business"]:
-                env = {k: os.environ[k] for k in ("PATH", "HOME", "LANG", "SYSTEMROOT") if k in os.environ}
-                env.update(
-                    {
-                        "APP_DATA_DIR": str(self.settings.app_data_dir.resolve()),
-                        "APP_DEMO_MODE": "true",
-                        "EMBEDDING_BACKEND": self.settings.embedding_backend,
-                        "LANGSMITH_TRACING": "false",
-                    }
-                )
+                env = self.child_environment()
                 args = ["-m", "it_helpdesk.mcp_server", kind, "--user", self.user]
                 if kind == "business" and self.fault == "after-commit":
                     args += ["--fault", self.fault]
                 params = StdioServerParameters(command=sys.executable, args=args, env=env, cwd=project_root())
                 read, write = await self.stack.enter_async_context(stdio_client(params))
                 session = await self.stack.enter_async_context(
-                    ClientSession(read, write, read_timeout_seconds=timedelta(seconds=20))
+                    ClientSession(
+                        read,
+                        write,
+                        read_timeout_seconds=timedelta(seconds=self.settings.embedding_query_timeout_seconds)
+                        if kind == "knowledge"
+                        else timedelta(seconds=20),
+                    )
                 )
                 await session.initialize()
                 self.sessions[kind] = session
@@ -57,7 +78,8 @@ class MCPTools:
 
     async def call(self, name: str, args: dict) -> dict:
         kind = self.schemas[name][0]
-        async with asyncio.timeout(25):
+        timeout = self.settings.embedding_query_timeout_seconds + 5 if kind == "knowledge" else 25
+        async with asyncio.timeout(timeout):
             result = await self.sessions[kind].call_tool(name, arguments=args)
         if result.isError:
             return Envelope(ok=False, error_code="MCP_TOOL_ERROR").model_dump()

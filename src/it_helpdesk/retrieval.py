@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import uuid
 from dataclasses import asdict
 from pathlib import Path
@@ -17,6 +18,7 @@ from pipeline import RetrievalPipeline
 from semantic_request import SemanticRetrievalRequest
 
 from it_helpdesk.config import Settings, project_root
+from it_helpdesk.embedding import BgeSmallCpuEncoder
 from it_helpdesk.evidence import ExpansionPolicy, adoption_counts, assemble_evidence
 from it_helpdesk.ingestion import (
     CORPUS_TEMPLATE_VERSION,
@@ -43,7 +45,13 @@ def encoder_for(settings: Settings):
         return FakeEmbeddingEncoder()
     if settings.embedding_backend == "bge-cpu":
         return BgeM3EmbeddingEncoder(BgeM3Config(device="cpu", use_fp16=False, batch_size=1))
-    raise ValueError("Supported embedding backends: fake, bge-cpu (optional dependencies required)")
+    if settings.embedding_backend == "bge-small-cpu":
+        return BgeSmallCpuEncoder(
+            settings.embedding_model_path,
+            max_length=settings.embedding_max_length,
+            threads=settings.embedding_cpu_threads,
+        )
+    raise ValueError("Supported embedding backends: fake, bge-cpu, bge-small-cpu")
 
 
 BUILD_SCHEMA = "independent-sources-v1"
@@ -90,10 +98,17 @@ def read_source(path: Path) -> list[dict]:
     return records
 
 
-def compile_corpus(facts: list[dict], directory: Path) -> int:
+def compile_corpus(facts: list[dict], directory: Path, *, encoder=None) -> int:
     """Compile scoped Markdown chunks; graph relations never enter this collection."""
     records = [
-        record for line, fact in enumerate(facts, 1) for record in manual_records(fact, source_line=line)
+        record
+        for line, fact in enumerate(facts, 1)
+        for record in manual_records(
+            fact,
+            source_line=line,
+            token_count=getattr(encoder, "count_tokens", None),
+            max_tokens=getattr(encoder, "max_length", None),
+        )
     ]
     ids = [record.id for record in records]
     if len(ids) != len(set(ids)):
@@ -150,17 +165,19 @@ def compile_graph(relations: list[dict], directory: Path) -> None:
 
 def build_index(settings: Settings) -> dict:
     settings.initialize()
+    started = time.perf_counter()
+    encoder = encoder_for(settings)
     directory = settings.app_data_dir / "indexes" / uuid.uuid4().hex
     directory.mkdir(parents=True)
     hashes = source_hashes()
     paths = source_paths()
     corpus = read_source(paths["corpus"])
     relations = read_source(paths["graph"])
-    chunk_count = compile_corpus(corpus, directory)
+    chunk_count = compile_corpus(corpus, directory, encoder=encoder)
     compile_graph(relations, directory)
     build_knowledge_index(
         directory / "vector",
-        encoder=encoder_for(settings),
+        encoder=encoder,
         sources={"manual": directory / "chunks.jsonl"},
         adapters={"manual": ManualAdapter()},
         domain="it_helpdesk",
@@ -176,12 +193,21 @@ def build_index(settings: Settings) -> dict:
         "splitter_version": SPLITTER_VERSION,
         "corpus_template_version": CORPUS_TEMPLATE_VERSION,
         "parser_version": PARSER_VERSION,
+        "encoder": {
+            "model_id": encoder.model_id,
+            "revision": encoder.revision,
+            "dimension": encoder.dimension,
+            "encoding_config": dict(getattr(encoder, "encoding_config", {})),
+        },
+        "encoding_stats": dict(getattr(encoder, "stats", {})),
     }
     (directory / "it-manifest.json").write_text(json.dumps(manifest))
     if source_hashes() != hashes:
         raise ValueError("Sources changed during build; retry build-index")
     # Validate complete candidate before publishing; every request keeps its index instance/version.
-    KnowledgeService(settings, directory=directory)
+    KnowledgeService(settings, directory=directory, encoder=encoder)
+    manifest["build_seconds"] = round(time.perf_counter() - started, 3)
+    (directory / "it-manifest.json").write_text(json.dumps(manifest))
     pointer = settings.app_data_dir / f".index-{uuid.uuid4().hex}.tmp"
     pointer.write_text(json.dumps({"directory": directory.name}))
     os.replace(pointer, settings.app_data_dir / "current-index.json")
@@ -227,7 +253,7 @@ class FilteredGraph:
 
 
 class KnowledgeService:
-    def __init__(self, settings: Settings, directory: Path | None = None):
+    def __init__(self, settings: Settings, directory: Path | None = None, *, encoder=None):
         self.settings = settings
         if directory is None:
             pointer = json.loads((settings.app_data_dir / "current-index.json").read_text())
@@ -247,9 +273,10 @@ class KnowledgeService:
         self.spec = DomainSpec.from_toml(project_root() / "data/domains/it.toml")
         self.sidecar = json.loads((directory / "sidecar.json").read_text())
         self.graph = GenericGraphAdapter(directory / "graph.tsv", self.spec, max_entities=32)
+        self.encoder = encoder if encoder is not None else encoder_for(settings)
         self.vector = KnowledgeVectorRetriever.load_sources(
             directory / "vector",
-            encoder=encoder_for(settings),
+            encoder=self.encoder,
             sources={"manual": directory / "chunks.jsonl"},
             adapters={"manual": ManualAdapter()},
             domain="it_helpdesk",
@@ -369,5 +396,6 @@ class KnowledgeService:
             "filters": filters,
             "query": query,
             "semantic_quality_verified": False,
+            "encoder": self.manifest.get("encoder", {}),
         }
         return result

@@ -8,6 +8,11 @@ dependencies = [
   "langchain-openai>=1,<2", "mcp>=1.20,<2", "pydantic-settings>=2,<3",
   "domain-rag-pipeline", "typer>=0.16,<1", "httpx>=0.28,<1",
 ]
+[project.optional-dependencies]
+embedding = [
+  "torch==2.7.1+cpu", "transformers==4.51.3",
+  "huggingface-hub==0.30.2", "safetensors==0.5.3",
+]
 [dependency-groups]
 dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.12,<1"]
 [project.scripts]
@@ -19,6 +24,11 @@ build-backend = "hatchling.build"
 packages = ["src/it_helpdesk"]
 [tool.uv.sources]
 domain-rag-pipeline = { path = "vendor/adapt" }
+torch = { index = "pytorch-cpu", extra = "embedding" }
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

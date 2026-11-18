@@ -1,8 +1,12 @@
 # 企业 IT 服务台 Agent
 
-基于合成企业资料的本地工程原型。当前已落地 CLI、真实 stdio MCP、Adapt 检索桥接、SQLite 工单幂等账本和 LangGraph 重启恢复骨架。**目前不是完整 v1.0；真实模型与真实语义检索仍待验证。**
+基于合成企业资料的本地工程原型。当前已落地 CLI、真实 stdio MCP、Adapt 检索桥接、SQLite 工单幂等账本和 LangGraph 重启恢复骨架。**目前不是完整 v1.0；真实 CPU embedding 已完成小样本检索验收，真实生成模型工具链路已实测，答案证据支持性与JSON Schema兼容性仍待改进。**
+
+本轮新增能力、真实模型检查与下一步缺口见[新增进度报告（2026-11-18）](docs/新增进度报告-2026-11-18.md)。
 
 当前功能、验证结果、后续计划与风险见 [当前开发进度报告](当前开发进度报告.md)。
+
+检索三阶段的改动、逐题排名和验收边界统一见[检索优化状态追踪](docs/retrieval-progress.md)。
 
 ## 快速运行（WSL2）
 
@@ -56,16 +60,23 @@ uv run helpdesk ask "VPN E102，需要补充哪些信息？" --backend live --ma
 
 ## 检索检查
 
+产品类别可以省略，查询将跨VPN、账号和软件资料检索。可用
+`helpdesk retrieval-eval --without-product --report var/retrieval-mixed-evaluation.json`
+复现无类别过滤的对照验收，详见 [评测规则](data/evaluation/README.md)。
+
+真实中文 CPU embedding 的安装、固定模型下载和独立手写问题验收见 [embedding 接入](docs/embedding.md)。
+新增 `embedding-prepare` / `retrieval-eval` 命令；BGE-small CPU 已完成真实索引与 MCP 验证，正文编码后的 12 题开发集 Top-3 命中 6/6、固定保留集 6/6。结果和已知失败样例见 [基线报告](docs/embedding.md)，不外推为生产质量。
+
 ```bash
 uv run helpdesk retrieve-debug "e102" --os-name "Windows 11" --client-version "2.0"
 uv run helpdesk inspect-chunks --parent-id handbook-vpn-2026 --limit 20
 ```
 
-语料库现在只维护 `data/corpus/manuals/` 中的 16 份 Markdown 手册，不再编写 sections/flows/search JSON。约定一级标题为文档，二级标题为完整业务单元，三级以下为内部步骤；程序根据标题自动生成流程成员、搜索描述与知识块，命中子块后补取该二级单元的上下文。公共前言和安全限制继承，各单元系统/版本独立校验。格式见 [手册约定](data/corpus/README.md)。
+语料库现在只维护 `data/corpus/manuals/` 中的 16 份 Markdown 手册，不再编写 sections/flows/search JSON。约定一级标题为文档，二级标题为完整业务单元，三级以下为内部步骤；程序根据标题自动生成流程成员与知识块，编码完整正文及必要背景，命中子块后补取该二级单元的上下文。公共前言和安全限制继承，各单元系统/版本独立校验。格式见 [手册约定](data/corpus/README.md)。
 
 独立图谱 `data/graph/relations.jsonl` 仍提供10条组件/依赖/影响关系，不从手册复制。构建额外生成 `business-units.json`，可检查自动派生的单元及成员；旧索引必须重新 `build-index`，正在运行的知识 MCP 服务须重启。
 
-原文仍按字符及结构切成小块，补取受 limit 和字符预算约束，不足时明确披露缺失范围。`complete=true` 只表示取齐约定标题范围，不证明原手册业务语义无遗漏。详见 [检索设计](docs/rag-design.md) 和 [场景覆盖](docs/data-coverage.md)。
+原文先按字符及结构分块，真实 BGE-small 再按 tokenizer 对超限块细分（当前52块，最长498 token），补取受 limit 和字符预算约束，不足时明确披露缺失范围。`complete=true` 只表示取齐约定标题范围，不证明原手册业务语义无遗漏。详见 [检索设计](docs/rag-design.md) 和 [场景覆盖](docs/data-coverage.md)。
 
 可选 `EMBEDDING_BACKEND=bge-cpu` 已显式设置 CPU / FP32 / batch 1，但重依赖尚未安装验证，不提供未经验证的安装承诺；默认不会下载模型。远程 embedding 尚未实现。不要直接沿用 vendor 的 CUDA 安装配置。
 
