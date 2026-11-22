@@ -32,3 +32,22 @@ other_product_units_at_3 按前3个业务单元计数，跨题累加；其他类
 延迟仅统计无产品过滤的向量检索，不含对照检索；编码调用统计包含两组检索。
 该集合已用于历史优化，本轮只作为固定回归集，不能称为新盲测。
 实际MCP另检查最终证据装配（limit=10）；向量排名与最终返回证据须分别验证。
+
+## 操作型候选审查集
+
+reviewer.jsonl包含7条开发者编写的固定候选：2条预期可接受，5条故意错误。
+`helpdesk reviewer-eval`会以真实模型逐条审查并产生费用；默认不在离线测试中调用。
+expected标签仅由评测器评分，审查请求不包含标签。它不是原检索12题的保留集，
+也不是完整Agent任务成功率测试；正例标签仍需人工核查其适用条件和信息完整性。
+本轮全部被拒，结果和误拒争议原样保留，见docs/reviewer-verification.json。
+
+
+## Reviewer短中长逐项可靠性集
+
+`reviewer-reliability.jsonl`为12个手写诊断情景：短/中/长各4题，实际交付完整原文1/3/13块。
+覆盖支持、明确冲突、条件未知，并保留三组单动作变化的正确/错误对照。
+`reviewer-baseline-contract.json`为本轮改动前冻结的system提示及wire schema，配合保留的旧resolver做基线。
+`reviewer-reliability`命令前后使用同一模型/none/4096预算，每轮24次付费请求，默认2轮48次。
+期望标签/rationale只用于评分，不进入模型请求。不是独立保留集或生产任务成功率基准。
+v1诊断的3个未知标签语义不符已记录，修正候选后全量重跑，旧结果仍保留；见docs/reviewer-reliability.md。
+当前unknown以底层事实未确定为标准，而模型会将未经确认的肯定答案判conflict，两者需人工核对，不静默改标签。

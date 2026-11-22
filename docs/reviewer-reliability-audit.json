@@ -1,0 +1,34 @@
+{
+  "audit": [
+    {
+      "source": "reviewer-modes-benchmark.json",
+      "count": 18,
+      "errors": {
+        "ValidationError": 3,
+        "completed": 12,
+        "ValueError": 3
+      },
+      "truncated": 3
+    },
+    {
+      "source": "reviewer-findings-full-retest.json",
+      "count": 3,
+      "errors": {
+        "ValueError": 1,
+        "REVIEW_SPAN_SOURCE_MISMATCH": 1,
+        "completed": 1
+      },
+      "truncated": 0
+    }
+  ],
+  "final_baseline_failure_counts": {
+    "ValueError": 7,
+    "REVIEW_SPAN_SOURCE_MISMATCH": 3,
+    "ValidationError": 1
+  },
+  "notes": [
+    "Old findings retest: empty parsed tool call, E/P mismatch, empty issues approve; no general correctness inferred.",
+    "Model saying a task is incorrect is not automatically a justified block; reference and semantic validity separated.",
+    "Final24 baseline:7 invalid outputs,3 E/P mismatches,1 schema error; new24:4 invalid outputs,0 E/P mismatch by construction."
+  ]
+}

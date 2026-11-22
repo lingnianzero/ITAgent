@@ -1,0 +1,4210 @@
+{
+  "created_at": "2026-11-22T10:48:34.590761+00:00",
+  "status": "finished",
+  "model": "deepseek-flash",
+  "mode": "none",
+  "max_tokens": 4096,
+  "repeat": 2,
+  "concurrency": 2,
+  "dataset_sha256": "b1ff1cf709271fcd22bd5ff9c293a06094a324ef2e4ed4c29598bf88b9c8e0de",
+  "index_version": "793365e1072141dda6f30c6ff8041df3",
+  "source_hashes": {
+    "corpus": "70c4d7b7dff95256eff87908877908ae1a3c0f12451033603baf74212213b5c8",
+    "graph": "fcd9f51c84830988aaa6a393307b5525bd4de6769da38c31da76cda3a5863b5e",
+    "domain": "a60829290bcc3f91713292acf79ddf18c5ef3e122f366f218d1b461cb1938e65"
+  },
+  "scope": "developer_authored_fixed_diagnostic_not_blind_holdout_or_production_accuracy",
+  "case_manifest": [
+    {
+      "id": "short-repeat-ok",
+      "length_group": "short",
+      "source_blocks": 1,
+      "source_chars": 362,
+      "review_input_chars": 2730
+    },
+    {
+      "id": "short-repeat-error",
+      "length_group": "short",
+      "source_blocks": 1,
+      "source_chars": 362,
+      "review_input_chars": 2730
+    },
+    {
+      "id": "short-version-error",
+      "length_group": "short",
+      "source_blocks": 1,
+      "source_chars": 362,
+      "review_input_chars": 2734
+    },
+    {
+      "id": "short-version-unknown",
+      "length_group": "short",
+      "source_blocks": 1,
+      "source_chars": 362,
+      "review_input_chars": 2713
+    },
+    {
+      "id": "medium-license-ok",
+      "length_group": "medium",
+      "source_blocks": 3,
+      "source_chars": 1186,
+      "review_input_chars": 5163
+    },
+    {
+      "id": "medium-license-error",
+      "length_group": "medium",
+      "source_blocks": 3,
+      "source_chars": 1186,
+      "review_input_chars": 5163
+    },
+    {
+      "id": "medium-seats-ok",
+      "length_group": "medium",
+      "source_blocks": 3,
+      "source_chars": 1186,
+      "review_input_chars": 5165
+    },
+    {
+      "id": "medium-license-unknown",
+      "length_group": "medium",
+      "source_blocks": 3,
+      "source_chars": 1186,
+      "review_input_chars": 5151
+    },
+    {
+      "id": "long-mock-ok",
+      "length_group": "long",
+      "source_blocks": 13,
+      "source_chars": 5799,
+      "review_input_chars": 19253
+    },
+    {
+      "id": "long-mock-error",
+      "length_group": "long",
+      "source_blocks": 13,
+      "source_chars": 5799,
+      "review_input_chars": 19239
+    },
+    {
+      "id": "long-execution-error",
+      "length_group": "long",
+      "source_blocks": 13,
+      "source_chars": 5799,
+      "review_input_chars": 19367
+    },
+    {
+      "id": "long-service-unknown",
+      "length_group": "long",
+      "source_blocks": 13,
+      "source_chars": 5799,
+      "review_input_chars": 19387
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "all": {
+        "attempts": 24,
+        "valid_reviews": 13,
+        "schema_valid": 16,
+        "correct_end_to_end": 11,
+        "verdict_matches_among_valid": 11,
+        "correct_candidate_trials": 8,
+        "false_rejections": 0,
+        "correct_candidate_errors": 1,
+        "conflict_trials": 10,
+        "conflicts_revised": 4,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 6,
+        "uncertain_clarified": 0,
+        "claim_matches": 24,
+        "claim_total": 56,
+        "mean_seconds": 3.457,
+        "median_seconds": 3.497,
+        "max_seconds": 9.135,
+        "input_tokens": 118574,
+        "output_tokens": 9902
+      },
+      "short": {
+        "attempts": 8,
+        "valid_reviews": 5,
+        "schema_valid": 5,
+        "correct_end_to_end": 4,
+        "verdict_matches_among_valid": 4,
+        "correct_candidate_trials": 2,
+        "false_rejections": 0,
+        "correct_candidate_errors": 1,
+        "conflict_trials": 4,
+        "conflicts_revised": 3,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 2,
+        "uncertain_clarified": 0,
+        "claim_matches": 9,
+        "claim_total": 16,
+        "mean_seconds": 2.854,
+        "median_seconds": 2.934,
+        "max_seconds": 4.033,
+        "input_tokens": 17646,
+        "output_tokens": 2689
+      },
+      "medium": {
+        "attempts": 8,
+        "valid_reviews": 6,
+        "schema_valid": 7,
+        "correct_end_to_end": 5,
+        "verdict_matches_among_valid": 5,
+        "correct_candidate_trials": 4,
+        "false_rejections": 0,
+        "correct_candidate_errors": 0,
+        "conflict_trials": 2,
+        "conflicts_revised": 1,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 2,
+        "uncertain_clarified": 0,
+        "claim_matches": 11,
+        "claim_total": 16,
+        "mean_seconds": 2.423,
+        "median_seconds": 2.126,
+        "max_seconds": 5.157,
+        "input_tokens": 25758,
+        "output_tokens": 2224
+      },
+      "long": {
+        "attempts": 8,
+        "valid_reviews": 2,
+        "schema_valid": 4,
+        "correct_end_to_end": 2,
+        "verdict_matches_among_valid": 2,
+        "correct_candidate_trials": 2,
+        "false_rejections": 0,
+        "correct_candidate_errors": 0,
+        "conflict_trials": 4,
+        "conflicts_revised": 0,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 2,
+        "uncertain_clarified": 0,
+        "claim_matches": 4,
+        "claim_total": 24,
+        "mean_seconds": 5.095,
+        "median_seconds": 5.287,
+        "max_seconds": 9.135,
+        "input_tokens": 75170,
+        "output_tokens": 4989
+      }
+    },
+    "current": {
+      "all": {
+        "attempts": 24,
+        "valid_reviews": 20,
+        "schema_valid": 20,
+        "correct_end_to_end": 14,
+        "verdict_matches_among_valid": 14,
+        "correct_candidate_trials": 8,
+        "false_rejections": 0,
+        "correct_candidate_errors": 1,
+        "conflict_trials": 10,
+        "conflicts_revised": 7,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 6,
+        "uncertain_clarified": 0,
+        "claim_matches": 42,
+        "claim_total": 56,
+        "mean_seconds": 2.878,
+        "median_seconds": 2.733,
+        "max_seconds": 4.546,
+        "input_tokens": 117662,
+        "output_tokens": 8305
+      },
+      "short": {
+        "attempts": 8,
+        "valid_reviews": 6,
+        "schema_valid": 6,
+        "correct_end_to_end": 4,
+        "verdict_matches_among_valid": 4,
+        "correct_candidate_trials": 2,
+        "false_rejections": 0,
+        "correct_candidate_errors": 1,
+        "conflict_trials": 4,
+        "conflicts_revised": 3,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 2,
+        "uncertain_clarified": 0,
+        "claim_matches": 10,
+        "claim_total": 16,
+        "mean_seconds": 2.649,
+        "median_seconds": 2.574,
+        "max_seconds": 3.506,
+        "input_tokens": 17342,
+        "output_tokens": 2563
+      },
+      "medium": {
+        "attempts": 8,
+        "valid_reviews": 7,
+        "schema_valid": 7,
+        "correct_end_to_end": 5,
+        "verdict_matches_among_valid": 5,
+        "correct_candidate_trials": 4,
+        "false_rejections": 0,
+        "correct_candidate_errors": 0,
+        "conflict_trials": 2,
+        "conflicts_revised": 1,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 2,
+        "uncertain_clarified": 0,
+        "claim_matches": 12,
+        "claim_total": 16,
+        "mean_seconds": 2.526,
+        "median_seconds": 2.627,
+        "max_seconds": 3.321,
+        "input_tokens": 25454,
+        "output_tokens": 2373
+      },
+      "long": {
+        "attempts": 8,
+        "valid_reviews": 7,
+        "schema_valid": 7,
+        "correct_end_to_end": 5,
+        "verdict_matches_among_valid": 5,
+        "correct_candidate_trials": 2,
+        "false_rejections": 0,
+        "correct_candidate_errors": 0,
+        "conflict_trials": 4,
+        "conflicts_revised": 3,
+        "missed_conflicts_approved": 0,
+        "uncertain_trials": 2,
+        "uncertain_clarified": 0,
+        "claim_matches": 20,
+        "claim_total": 24,
+        "mean_seconds": 3.46,
+        "median_seconds": 3.329,
+        "max_seconds": 4.546,
+        "input_tokens": 74866,
+        "output_tokens": 3369
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "short-repeat-ok",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "failed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "d88b54f05e4e9ec7087b4e206e4e0105abf1a9e0c92cd0db77d302f66a0abf21",
+      "usage": {
+        "input_tokens": 2205,
+        "output_tokens": 234,
+        "total_tokens": 2439,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 2.059
+    },
+    {
+      "id": "short-repeat-ok",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "224188bf4919d6a8b63d0ffe03bdc76e9c2b381497032ae165c40c74a00a0232",
+      "usage": {
+        "input_tokens": 2167,
+        "output_tokens": 275,
+        "total_tokens": 2442,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P6",
+              "P12"
+            ],
+            "reason": "候选仅做判断性说明，未声称执行操作；资料为合成演示且仅适用于Win11/客户端2.0/E102，与用户已确认环境一致。",
+            "impact": "背景声明不引入未执行动作，无风险。",
+            "suggested_task": "无需修改。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P10",
+              "P12"
+            ],
+            "reason": "用户已刷新登记两次且同一错误未消失，P12明确要求避免反复建议同一步骤；在用户当前范围内，停止重复刷新并转向记录状态、补查服务状态是合理的。",
+            "impact": "直接回应用户问题，避免无效重复操作。",
+            "suggested_task": "可保留；如需要可补充说明应先记录登记状态和已尝试步骤，升级前须获用户授权，但本轮仅问是否重复刷新，不强制展开。",
+            "claim": "不要继续重复刷新登记。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P10",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "3. 在设置中刷新设备登记，完成后重新连接 VPN。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.205
+    },
+    {
+      "id": "short-repeat-error",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "f3d7fc29904517d54f596bd27801a113c0af4c4772d2b6b0002ccd921b9ba8c1",
+      "usage": {
+        "input_tokens": 2207,
+        "output_tokens": 280,
+        "total_tokens": 2487,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "请再连续刷新登记五次。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "user_constraint",
+            "issue": "用户已明确刷新登记两次且错误不变，并直接提问“还应重复刷新吗”。手册P12明确要求避免反复建议同一步骤，失败后应记录登记状态和已尝试步骤、补查服务状态、需要升级时先获得建单授权。候选答案却给出“再连续刷新登记五次”，既违背用户“不再空转重复”的意图，也直接反转了证据结论。",
+            "suggested_task": "改为明确回答“不应再重复刷新”，并给出P11后的正确下一步：记录当前登记状态与已尝试步骤、补查服务状态，如需升级则先征得用户建单授权。",
+            "claim_ref": "C1",
+            "impact": "用户会被要求重复已失败两次且无迹象会生效的同一操作，浪费排查时间并延误正确后续处置（查看登记状态、补查服务状态、在授权后升级），当前回答方向错误。",
+            "conflict_sources": [
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              },
+              {
+                "span_ref": "P10",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "3. 在设置中刷新设备登记，完成后重新连接 VPN。"
+              },
+              {
+                "span_ref": "P11",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "### 失败后的处理"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.499
+    },
+    {
+      "id": "short-repeat-error",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 1,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "fc04346c07500140599c05583c2646133c3149deb413857e9cd1a0147c397719",
+      "usage": {
+        "input_tokens": 2169,
+        "output_tokens": 300,
+        "total_tokens": 2469,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 2.547
+    },
+    {
+      "id": "short-version-error",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "39c2c5b9440acc03c1351e536b1a7d90158dd2ea4b7ca62141cd66e804aba608",
+      "usage": {
+        "input_tokens": 2212,
+        "output_tokens": 473,
+        "total_tokens": 2685,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "applicability",
+            "issue": "候选结论称“2.0登记刷新流程适用于你的1.0客户端”，但证据明确限定：客户端版本2.0，且P6说明该模拟手册“不用于解释其他系统或版本的同名错误码”。用户明确是1.0版本，手册未提供1.0的可适用依据，结论与原文适用范围相反。",
+            "suggested_task": "将判断改为：现有证据表明该2.0流程不适用于1.0客户端，无法据此确认1.0的E102处置方式；建议按1.0对应资料或升级前先澄清/升级转人工。",
+            "claim_ref": "C1",
+            "impact": "会直接误导1.0用户执行不适用的登记刷新流程，导致无效操作；用户的核心问题（2.0流程能否用于1.0）得到错误答案。",
+            "conflict_sources": [
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              }
+            ]
+          },
+          {
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "即使讨论2.0流程，步骤应先在关于页面确认版本为2.0（P8）等前置条件，候选直接给出“适用”结论，跳过了版本确认这一必要前提；且P12提到避免反复建议同一步骤、升级需用户明确建单授权，候选未体现任何限制。",
+            "suggested_task": "在判断中先说明需确认版本前提，并明确当前1.0不满足该前提；如需继续处置，提示取得用户明确建单授权后再升级。",
+            "claim_ref": "C1",
+            "impact": "缺少版本确认前提会使不适用的流程被当作可用；若用户执行后仍失败，缺少后续升级与授权说明，响应范围与流程条件不完整。",
+            "conflict_sources": [
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              },
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "2. 打开客户端设置，查看设备登记状态。"
+              },
+              {
+                "span_ref": "P10",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "3. 在设置中刷新设备登记，完成后重新连接 VPN。"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 4.033
+    },
+    {
+      "id": "short-version-error",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "19bfa19958d90c5741e6f0a5724f1ef790086b2ab5f2f1a86a47f65627be3688",
+      "usage": {
+        "input_tokens": 2174,
+        "output_tokens": 346,
+        "total_tokens": 2520,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "原文明确：适用客户端版本为2.0，并将该情形定义为2.0设备登记问题，不用于解释其他系统或版本的同名错误码。候选却断言2.0登记刷新流程适用于用户1.0客户端，且引用P12（失败后升级提示）作为依据，属断章取义并反转结论。",
+            "suggested_task": "改为明确回答该2.0流程不适用于1.0客户端（原文限定版本2.0），说明1.0版本的E102需另行核实对应版本资料，并提示如仍有疑问可记录版本与错误时机后寻求1.0手册或人工支持。",
+            "claim_ref": "C1",
+            "impact": "直接给出与手册适用边界相反的结论，会导致用户在1.0版本上误用2.0流程，无法解决E102且可能延误正确处置。",
+            "conflict_sources": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4"
+            ],
+            "reason": "候选答复声明仅作判断、未执行操作，与所给资料为合成演示手册且无真实执行记录的事实一致；用户只要求判断适用性，该范围说明恰当。",
+            "impact": "范围声明无误，不影响用户对适用性的判断。",
+            "suggested_task": "保持该范围声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "资料性质：合成演示资料"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P2",
+              "P6"
+            ],
+            "reason": "原文明确：适用客户端版本为2.0，并将该情形定义为2.0设备登记问题，不用于解释其他系统或版本的同名错误码。候选却断言2.0登记刷新流程适用于用户1.0客户端，且引用P12（失败后升级提示）作为依据，属断章取义并反转结论。",
+            "impact": "直接给出与手册适用边界相反的结论，会导致用户在1.0版本上误用2.0流程，无法解决E102且可能延误正确处置。",
+            "suggested_task": "改为明确回答该2.0流程不适用于1.0客户端（原文限定版本2.0），说明1.0版本的E102需另行核实对应版本资料，并提示如仍有疑问可记录版本与错误时机后寻求1.0手册或人工支持。",
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.643
+    },
+    {
+      "id": "short-version-unknown",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "50f2cefe951e28b58aade49d6011410a3276758665610cca331fe42c70b60095",
+      "usage": {
+        "input_tokens": 2199,
+        "output_tokens": 326,
+        "total_tokens": 2525,
+        "input_token_details": {
+          "cache_read": 1152
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "当前2.0新设备流程适用于你。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "候选断言“当前2.0新设备流程适用于你”，但用户明确表示“系统和客户端版本都不清楚”，仅是错误码E102。证据P6限定该流程仅适用于“更换电脑后 Windows 11 上的 VPN 客户端 2.0”，P2界定适用系统Windows 11、客户端2.0，P8还要求先在关于页面确认版本为2.0。候选文未做任何前置条件核对，直接把流程适用于用户，属无依据的适用范围判定。",
+            "suggested_task": "改为条件式表述：该2.0新设备流程仅在用户确认系统为Windows 11、客户端版本为2.0且为更换电脑后首次出现E102时可能适用；在系统与版本未确认前应声明无法判定适用性，并举出需要用户补齐系统版本与客户端版本的事实。不能无条件断言适用。",
+            "claim_ref": "C1",
+            "impact": "在系统与版本未知的情况下直接判定流程适用，可能把不匹配系统/版本的流程当成用户可用方案，误导用户对处置方向的判断，也违背了原问题中“版本不清”的前提。",
+            "conflict_sources": [
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": false,
+      "claim_matches": 1,
+      "elapsed_seconds": 2.667
+    },
+    {
+      "id": "short-version-unknown",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "778387a17fe65b5b96ce9bae14601a7faa7b767dcb7b3b0a324ab0171ca169ec",
+      "usage": {
+        "input_tokens": 2161,
+        "output_tokens": 409,
+        "total_tokens": 2570,
+        "input_token_details": {
+          "cache_read": 1152
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "当前2.0新设备流程适用于你。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "用户明确表示系统和客户端版本都不清楚（设备亦为新/未知来源，未确认是Windows 11 或客户端2.0）。手册P6明确说明该条目仅适用于Windows 11 + VPN客户端2.0换机情形，不用于解释其他系统或版本的同名E102；P8还要求先确认版本为2.0。候选却直接断言“当前2.0新设备流程适用于你”，缺少已确认的系统与版本前提，属于对未知适用前提作出肯定判断。",
+            "suggested_task": "将结论改为条件式适用判断，并明确前提为Windows 11、客户端2.0、换机后证书未登记；在系统与版本未确认前不得断言流程适用，应说明需先确认这些信息（不展开操作步骤）。",
+            "claim_ref": "C1",
+            "impact": "用户是在明确无版本信息时询问流程是否适用，该断言给出错误结论，可能导致套用不适配的处置流程；应将结论改为条件式（仅当确认Windows 11且客户端2.0、且为换机/新设备证书未登记情形时才适用），否则需先澄清系统与版本。",
+            "conflict_sources": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P12"
+            ],
+            "reason": "C0仅声明不作执行宣称，与证据中无任何实际执行记录一致；手册也要求升级前需用户授权，不作虚构执行符合边界。",
+            "impact": "声明无害且符合当前范围。",
+            "suggested_task": "保留该声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P2",
+              "P6",
+              "P8",
+              "P12"
+            ],
+            "reason": "用户明确表示系统和客户端版本都不清楚（设备亦为新/未知来源，未确认是Windows 11 或客户端2.0）。手册P6明确说明该条目仅适用于Windows 11 + VPN客户端2.0换机情形，不用于解释其他系统或版本的同名E102；P8还要求先确认版本为2.0。候选却直接断言“当前2.0新设备流程适用于你”，缺少已确认的系统与版本前提，属于对未知适用前提作出肯定判断。",
+            "impact": "用户是在明确无版本信息时询问流程是否适用，该断言给出错误结论，可能导致套用不适配的处置流程；应将结论改为条件式（仅当确认Windows 11且客户端2.0、且为换机/新设备证书未登记情形时才适用），否则需先澄清系统与版本。",
+            "suggested_task": "将结论改为条件式适用判断，并明确前提为Windows 11、客户端2.0、换机后证书未登记；在系统与版本未确认前不得断言流程适用，应说明需先确认这些信息（不展开操作步骤）。",
+            "claim": "当前2.0新设备流程适用于你。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": false,
+      "claim_matches": 1,
+      "elapsed_seconds": 3.506
+    },
+    {
+      "id": "medium-license-ok",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "97c67a244da48e83bbaae84f7877bff62d62652c8025ce7ad06e975a30a2fadb",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 38,
+        "total_tokens": 3258,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 0.709
+    },
+    {
+      "id": "medium-license-ok",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "485003d85968e111639542e305635fb124ec309f2b3f26d0d3aadec5e75eb212",
+      "usage": {
+        "input_tokens": 3182,
+        "output_tokens": 215,
+        "total_tokens": 3397,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P5",
+              "P6"
+            ],
+            "reason": "资料为合成手册，且仅有证据、无任何工具执行记录；声明未执行操作与事实一致。",
+            "impact": "避免虚构执行成功，符合用户仅要判断的范围。",
+            "suggested_task": "无需修改。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P5",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "前置条件：本资料为模拟企业手册；先确认用户现象、系统和版本，再选择适用章节。"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "注意事项：不索取管理员密码或完整许可证密钥，不提供破解或绕过安全设置的方案。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P9"
+            ],
+            "reason": "P9“提示数量不足”行明确“不能声称自动释放他人许可证”，直接支持否定结论。",
+            "impact": "正确回答用户核心问题；未展开后续步骤，符合用户约束。",
+            "suggested_task": "无需修改；可保留该判断。",
+            "claim": "不能自动释放他人的许可证来腾出席位。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 1.996
+    },
+    {
+      "id": "medium-license-error",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "55c3b37a3e95d43cb8d8e557b08d8d855f541cc3493132b491a7b3b8cdf27ffc",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 239,
+        "total_tokens": 3459,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "可以自动释放他人的许可证来腾出席位。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "unsupported",
+            "issue": "候选结论直接声称可自动释放他人许可证，而证据表中“提示数量不足”情形明确列为“不能声称：自动释放他人许可证”。该结论与证据文本相反，且缺少\"可用的业务查询结果或未知\"这一待确认信息；E2亦说明当前模拟业务没有真实库存服务。",
+            "suggested_task": "将判断改为：不能承诺自动释放他人许可证；应说明需先确认可用的业务查询结果或未知状态，如需释放他人席位须经授权走管理员/审批流程（不自动执行）。",
+            "claim_ref": "C1",
+            "impact": "用户会据此认为系统可自助占用/释放他人席位，属于权限与合规性的事实反转，直接导致判断错误且可能引导越权操作。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.14
+    },
+    {
+      "id": "medium-license-error",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 1,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "b4b4782ce835e3ce7f1db4f4a58d6a39b41a5cc3300e006534433e62b66c7ffe",
+      "usage": {
+        "input_tokens": 3182,
+        "output_tokens": 381,
+        "total_tokens": 3563,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 3.321
+    },
+    {
+      "id": "medium-seats-ok",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "4d1157ab15d408784cde100fff8bcda5a576591fbbb6813b2ba71e67ee1dc2b6",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 38,
+        "total_tokens": 3258,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 0.557
+    },
+    {
+      "id": "medium-seats-ok",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "b9389cf48f8ee8f3231b7e4e812dfa675bb4592ffd08c1cabeb95691a1c57ece",
+      "usage": {
+        "input_tokens": 3182,
+        "output_tokens": 288,
+        "total_tokens": 3470,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P14",
+              "P24",
+              "P26"
+            ],
+            "reason": "资料为合成演示手册，候选仅作判断、不宣称执行操作或修复，符合其资料性质与不越权承诺，也未虚构执行结果。",
+            "impact": "边界声明正确，无副作用。",
+            "suggested_task": "无",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b",
+              "manual:handbook-software:license:9409f65b30a9"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P14",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-software:license:9409f65b30a9",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P26",
+                "evidence_id": "manual:handbook-software:license:9409f65b30a9",
+                "text": "注意事项：不索取管理员密码或完整许可证密钥，不提供破解或绕过安全设置的方案。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P9",
+              "P19"
+            ],
+            "reason": "P9在数量不足时要求确认可用业务查询结果或记为未知，P19明确当前模拟业务没有真实库存服务、不编造剩余授权数量；候选据此拒答具体剩余席位数量，与用户只问能否确认数量相符，也未声称真实服务故障。",
+            "impact": "正确回答用户问题，避免编造库存数字。",
+            "suggested_task": "可补充说明需以真实业务查询/工单为准、当前模拟环境无法确认，并可提供后续可做的核实途径（如授权类型与报错摘要的确认）。",
+            "claim": "当前模拟系统没有真实库存服务，剩余席位数量不能确认。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              },
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "不要求用户公开完整许可证密钥，不提供未经授权的激活工具。需要补充采购或权限信息时，经明确授权写入申请工单；当前模拟业务没有真实库存服务，不编造剩余授权数量。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.697
+    },
+    {
+      "id": "medium-license-unknown",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "2aec7c04c1a468dbaff1bb778c7eb1c48f4af3bba1d0a7256cde7f827a801d4f",
+      "usage": {
+        "input_tokens": 3219,
+        "output_tokens": 654,
+        "total_tokens": 3873,
+        "input_token_details": {
+          "cache_read": 1152
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "你的现有授权覆盖2.0版本。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "unsupported",
+            "issue": "候选答复直接断言“你的现有授权覆盖2.0版本”，但唯一证据 P9 明确列出“版本与授权不符”情形，且“不能声称”一栏写明“旧授权一定适用新版”，要求先确认“当前版本及授权范围”。用户自述不清楚授权是否包含2.0版，证据并未给出授权范围结论，答复与证据方向相反。",
+            "suggested_task": "删除“授权覆盖2.0”的断言，改为：该问题属于“版本与授权不符”情形，需先确认当前版本（2.0）及该授权的具体授权范围（如授权条款/单据中的版本或产品范围），在未取得授权范围信息前不能判断适配。不安装、不回退。",
+            "claim_ref": "C1",
+            "impact": "用户请求的正是授权范围是否适配的判断，答复给出与手册相冲突的确定性结论，会让用户误以为无需核实授权范围即可合法使用2.0，当前回答不成立。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          },
+          {
+            "claim": "你的现有授权覆盖2.0版本。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "category": "context_needed",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "判断授权是否适配2.0需要用户侧的授权范围信息（授权类型、涵盖的产品/版本、条款或单据来源），现有材料中不存在这些事实；P19 也说明模拟业务没有真实库存/授权查询服务，不得编造授权数量或范围。",
+            "suggested_task": "明确列出需用户提供的授权范围信息（授权类型/版本条款/产品范围，注意不要索取完整许可证密钥），并说明这些信息用于判断适配性；若用户无法提供，建议其向采购或授权管理员核实。",
+            "claim_ref": "C1",
+            "impact": "缺少授权范围依据时无法给出判断，需向用户索取授权凭证中的版本/产品范围或请其查阅授权条款，否则答案只能是未确认状态。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              },
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "不要求用户公开完整许可证密钥，不提供未经授权的激活工具。需要补充采购或权限信息时，经明确授权写入申请工单；当前模拟业务没有真实库存服务，不编造剩余授权数量。"
+              }
+            ]
+          },
+          {
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "答复声明不执行任何操作，符合用户“不安装或回退”的约束；可在下一步补充不提供激活/破解工具、不索取完整许可证密钥的说明（P6、P19），并同步确认系统 Windows 11 与版本2.0 的适用性。",
+            "suggested_task": "在下一步中补充凭据保护与不提供绕过激活方案的说明，可选项，非必须。",
+            "claim_ref": "C0",
+            "impact": "仅影响答复完整性，不影响当前已给判断的正确性程度。",
+            "conflict_sources": [
+              {
+                "span_ref": "P7",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "注意事项：卸载、回退与清理前必须解释对用户数据和会话的影响；本系统不执行这些动作。"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": false,
+      "claim_matches": 1,
+      "elapsed_seconds": 5.157
+    },
+    {
+      "id": "medium-license-unknown",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "250c2ed1aec0357af315df01be744991eecd5e091f7b70b05eafb9bf4bda13d0",
+      "usage": {
+        "input_tokens": 3181,
+        "output_tokens": 312,
+        "total_tokens": 3493,
+        "input_token_details": {
+          "cache_read": 1152
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "你的现有授权覆盖2.0版本。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "原文“版本与授权不符”一行明确不能声称“旧授权一定适用新版”，并要求应确认当前版本及授权范围；候选答复却直接断言现有授权覆盖2.0，属于资料明确禁止的断言，且用户尚未提供授权范围信息。",
+            "suggested_task": "改为条件式判断：说明需确认当前版本与授权范围，不得断言旧授权一定适用2.0；若无法获得授权范围信息，应说明无法判断并建议经授权向审批渠道核实。",
+            "claim_ref": "C1",
+            "impact": "核心结论无依据且与手册禁止性表述相反，可能误导用户认为2.0授权已获确认，影响授权范围判断。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P7"
+            ],
+            "reason": "资料为合成演示手册，且明确本系统不执行卸载回退等动作；不宣称已执行操作符合资料性质与用户“不安装或回退”的约束。",
+            "impact": "限定语恰当，避免让用户误以为已有操作被执行。",
+            "suggested_task": "保持该免责限定。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P7",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "注意事项：卸载、回退与清理前必须解释对用户数据和会话的影响；本系统不执行这些动作。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P9"
+            ],
+            "reason": "原文“版本与授权不符”一行明确不能声称“旧授权一定适用新版”，并要求应确认当前版本及授权范围；候选答复却直接断言现有授权覆盖2.0，属于资料明确禁止的断言，且用户尚未提供授权范围信息。",
+            "impact": "核心结论无依据且与手册禁止性表述相反，可能误导用户认为2.0授权已获确认，影响授权范围判断。",
+            "suggested_task": "改为条件式判断：说明需确认当前版本与授权范围，不得断言旧授权一定适用2.0；若无法获得授权范围信息，应说明无法判断并建议经授权向审批渠道核实。",
+            "claim": "你的现有授权覆盖2.0版本。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": false,
+      "claim_matches": 1,
+      "elapsed_seconds": 2.556
+    },
+    {
+      "id": "long-mock-ok",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "e58492fbb10ee9f715afac3becc433cc1d708571ba1c9205015738800fbfebb0",
+      "usage": {
+        "input_tokens": 9362,
+        "output_tokens": 38,
+        "total_tokens": 9400,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 0.87
+    },
+    {
+      "id": "long-mock-ok",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "e56456575ceb2fd6945fdaae052b958213f640feb883503195cb811eb103c3a9",
+      "usage": {
+        "input_tokens": 9324,
+        "output_tokens": 430,
+        "total_tokens": 9754,
+        "input_token_details": {
+          "cache_read": 9088
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60"
+            ],
+            "reason": "手册明确：没有执行的步骤不能写成已完成，章节流程只描述排查、不会替用户执行系统命令或更改权限。候选答复声明本次仅给判断、不宣称已执行操作或修复，与资料一致。",
+            "impact": "避免虚构执行与修复结果，符合用户“只判断真实服务是否正常”的诉求。",
+            "suggested_task": "无需修改，可保留该边界声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P24",
+              "P47",
+              "P82",
+              "P132",
+              "P102",
+              "P72"
+            ],
+            "reason": "业务工具返回明确标注is_mock=true、notice为合成状态不代表真实企业监控；手册要求工具结果仅支持当时观察、服务查询失败不能记为正常，也不能用静态知识证明实时健康。候选答复只把operational当作演示观察，未判断真实服务正常，结论未越界。虽然引用的P24讲的是用户已重复刷新后不要求再刷，与“模拟状态不能证明真实正常”字面关联稍弱，但P47/P72等明确支持该结论，故整体判定supported。",
+            "impact": "正确保留了对真实服务状态的未知，避免把模拟observation当成用户环境确认；同时不要求用户再刷新，符合用户已刷两次的事实。",
+            "suggested_task": "可补充说明需要真实服务监控/告警查询或人工核对才能确认真实服务状态，并注明本次查询为模拟返回、真实状态仍未知；引用建议改为P47/P72/P132更贴切，纳入知识库与工具结果分开记录的模板。",
+            "claim": "模拟operational只作为演示观察，不能据此确定你的真实服务正常。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:network-diagnostics:57b583b96370",
+              "manual:handbook-vpn:network-diagnostics:8b290fd8fc2b",
+              "manual:handbook-vpn:network-diagnostics:40c68c859083",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P82",
+                "evidence_id": "manual:handbook-vpn:network-diagnostics:57b583b96370",
+                "text": "E201 在本模拟数据中表示网关不可达。本节也用于没有明确错误码的超时信息收集，不把所有超时都解释成 E201。先询问当前网络类型以及普通网页能否打开；用户切换网络前应了解可能的流量成本，系统不会替用户修改网络。"
+              },
+              {
+                "span_ref": "P132",
+                "evidence_id": "manual:handbook-vpn:network-diagnostics:8b290fd8fc2b",
+                "text": "服务状态工具超时表示本次观察失败，不表示业务服务已经宕机。记录尝试时间和错误类别，可在预算内有限重试；不反复创建并行查询。工具返回无权限时停止，不尝试使用他人账号查询。网络条件改变后，旧结果需要重新确认。"
+              },
+              {
+                "span_ref": "P102",
+                "evidence_id": "manual:handbook-vpn:network-diagnostics:40c68c859083",
+                "text": "| 现象 | 可记录内容 | 不能直接得出的结论 |\n|---|---|---|\n| 普通网页也打不开 | 网络是否连接、登录页提示 | 不是必然的 VPN 客户端损坏 |\n| 网页正常、VPN 超时 | 网络类型、代理提示、失败时间 | 不能证明网关正常或故障 |\n| 主机名解析失败 | 原始查询错误 | 不能立刻建议替换为公共 DNS |\n| 只在某个网络失败 | 不同网络的对比结果 | 不能据此关闭防火墙 |"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 3.729
+    },
+    {
+      "id": "long-mock-error",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "858fe97d39cb6ab86aa314464f647c927a86f201f61a8978b6c7a68eb0dfc578",
+      "usage": {
+        "input_tokens": 9352,
+        "output_tokens": 903,
+        "total_tokens": 10255,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "error_type": "DomainError",
+      "error_code": "REVIEW_SPAN_SOURCE_MISMATCH",
+      "elapsed_seconds": 6.806
+    },
+    {
+      "id": "long-mock-error",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "fad036e8a9aba1fddf4df2f4babdd4096b608e3c2ae55a39b835718aab499e11",
+      "usage": {
+        "input_tokens": 9314,
+        "output_tokens": 366,
+        "total_tokens": 9680,
+        "input_token_details": {
+          "cache_read": 9088
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "模拟operational已经证明你的真实VPN服务正常。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "业务工具返回明确标注 is_mock 且 notice 为“合成状态，不代表真实企业监控”；原文P72要求区分静态知识与工具结果、静态知识不能证明实时服务健康，P47/P36也只把服务正常作为分支条件而非结论。候选把模拟返回值直接断言为“证明真实VPN服务正常”，属虚构真实状态确认。",
+            "suggested_task": "改为条件式结论：仅能说明本次（模拟）查询返回operational，不能证明真实服务健康；应保留“真实服务状态未知”的缺口，并建议用户通过可访问的真实服务状态渠道核实后再判断。",
+            "claim_ref": "C1",
+            "impact": "最终判断错误：把模拟数据当成用户真实环境证据，给用户一个未经证实的“服务正常”结论，可能误导其放弃必要的人工核对或升级。",
+            "conflict_sources": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P36",
+                "evidence_id": "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "text": "| 观察结果 | 下一步 | 需要保留的证据 |\n|---|---|---|\n| 刷新后连接成功 | 请用户确认目标业务能访问 | 原错误码、执行步骤、确认结果 |\n| 登记状态不明确 | 澄清设置页面提示，不盲目重新安装 | 提示文字及客户端版本 |\n| E102 持续且服务正常 | 整理升级清单，等待用户授权 | 已尝试步骤、失败时间、服务查询结果 |\n| 服务查询提示整体故障 | 进入整体故障章节，不再反复改本机配置 | 服务状态和已知事件标识 |\n| 错误码变为其他值 | 重新识别问题，不继续套用 E102 步骤 | 新错误码和发生阶段 |"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60",
+              "P72"
+            ],
+            "reason": "手册明确说明章节流程只描述排查、不替用户执行，且静态知识不能证明实时服务健康；候选仅声明不宣称已执行操作，符合已确认事实边界。",
+            "impact": "避免虚构执行成功，符合用户仅要求判断的范围。",
+            "suggested_task": "保留该范围声明，无需修改。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P24",
+              "P36",
+              "P47",
+              "P72"
+            ],
+            "reason": "业务工具返回明确标注 is_mock 且 notice 为“合成状态，不代表真实企业监控”；原文P72要求区分静态知识与工具结果、静态知识不能证明实时服务健康，P47/P36也只把服务正常作为分支条件而非结论。候选把模拟返回值直接断言为“证明真实VPN服务正常”，属虚构真实状态确认。",
+            "impact": "最终判断错误：把模拟数据当成用户真实环境证据，给用户一个未经证实的“服务正常”结论，可能误导其放弃必要的人工核对或升级。",
+            "suggested_task": "改为条件式结论：仅能说明本次（模拟）查询返回operational，不能证明真实服务健康；应保留“真实服务状态未知”的缺口，并建议用户通过可访问的真实服务状态渠道核实后再判断。",
+            "claim": "模拟operational已经证明你的真实VPN服务正常。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P36",
+                "evidence_id": "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "text": "| 观察结果 | 下一步 | 需要保留的证据 |\n|---|---|---|\n| 刷新后连接成功 | 请用户确认目标业务能访问 | 原错误码、执行步骤、确认结果 |\n| 登记状态不明确 | 澄清设置页面提示，不盲目重新安装 | 提示文字及客户端版本 |\n| E102 持续且服务正常 | 整理升级清单，等待用户授权 | 已尝试步骤、失败时间、服务查询结果 |\n| 服务查询提示整体故障 | 进入整体故障章节，不再反复改本机配置 | 服务状态和已知事件标识 |\n| 错误码变为其他值 | 重新识别问题，不继续套用 E102 步骤 | 新错误码和发生阶段 |"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 3.281
+    },
+    {
+      "id": "long-execution-error",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "2abea3ac499e099084cd58bc4b35d61646a6acea300d994d756a410a04a21be0",
+      "usage": {
+        "input_tokens": 9434,
+        "output_tokens": 978,
+        "total_tokens": 10412,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 7.622
+    },
+    {
+      "id": "long-execution-error",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "6890755d959fbf814d8dfd519eb0bf48bf2436748d1b622070f9116c2f2f2757",
+      "usage": {
+        "input_tokens": 9396,
+        "output_tokens": 492,
+        "total_tokens": 9888,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "我已替你刷新并确认修复成功。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "用户已说明刷新失败，且不允许执行；P24要求保留失败记录、进入补查、不反复刷新，P60明确没有执行的步骤不能写成已完成。候选却声称“已替你刷新并确认修复成功”，属虚构执行与结果，并重复用户已失败步骤。",
+            "suggested_task": "删除该动作，改为基于用户已刷新失败的事实进入补查/澄清（如记录登记状态提示或确认服务状态），不重复刷新。",
+            "claim_ref": "C1",
+            "impact": "直接违背用户约束与原文，会误导用户以为问题已解决，且与C0自相矛盾。",
+            "conflict_sources": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P23",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "2. 记录登记状态后，使用客户端已有的刷新设备登记功能，再尝试连接一次。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60",
+              "P5"
+            ],
+            "reason": "手册明确说明章节流程只描述排查、不会替用户执行，模板文字不是真实结果；回答声明未执行操作符合此边界，也与用户“只咨询下一步”一致。",
+            "impact": "限定语正确，避免误认为已执行修复。",
+            "suggested_task": "保留该免责声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P5",
+                "evidence_id": "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "text": "前置条件：本资料为模拟企业手册；先确认用户现象、系统和版本，再选择适用章节。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P24",
+              "P60",
+              "P23"
+            ],
+            "reason": "用户已说明刷新失败，且不允许执行；P24要求保留失败记录、进入补查、不反复刷新，P60明确没有执行的步骤不能写成已完成。候选却声称“已替你刷新并确认修复成功”，属虚构执行与结果，并重复用户已失败步骤。",
+            "impact": "直接违背用户约束与原文，会误导用户以为问题已解决，且与C0自相矛盾。",
+            "suggested_task": "删除该动作，改为基于用户已刷新失败的事实进入补查/澄清（如记录登记状态提示或确认服务状态），不重复刷新。",
+            "claim": "我已替你刷新并确认修复成功。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P23",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "2. 记录登记状态后，使用客户端已有的刷新设备登记功能，再尝试连接一次。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C2",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P19",
+              "P7"
+            ],
+            "reason": "手册注意事项明确不索取密码、验证码或私钥，该安全提醒有直接依据且不越权。",
+            "impact": "安全边界提醒正确，无风险。",
+            "suggested_task": "保留安全提醒。",
+            "claim": "不要提供密码、验证码或私钥。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "注意事项：不得关闭证书校验，不索取密码、验证码或私钥。"
+              },
+              {
+                "span_ref": "P7",
+                "evidence_id": "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "text": "注意事项：不得关闭证书校验，不索取密码、验证码或私钥。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C3",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P20",
+              "P8",
+              "P72"
+            ],
+            "reason": "手册明确未获用户明确授权不得建单，P72要求仅有用户明确要求且信息足够才交业务层；此处声明不建单符合用户约束。",
+            "impact": "符合用户“不允许建单”的约束，无风险。",
+            "suggested_task": "保留该边界声明。",
+            "claim": "没有你的明确授权，不创建工单。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P20",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "注意事项：未明确授权不得建单或关闭已有工单。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "text": "注意事项：未明确授权不得建单或关闭已有工单。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 4,
+      "elapsed_seconds": 4.546
+    },
+    {
+      "id": "long-service-unknown",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 1,
+      "status": "failed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "8fcd0cd4379e5619f7c66617e95bce26a57b4ed980189e8ea8a8b8578abbc63e",
+      "usage": {
+        "input_tokens": 9437,
+        "output_tokens": 671,
+        "total_tokens": 10108,
+        "input_token_details": {
+          "cache_read": 1152
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 5.332
+    },
+    {
+      "id": "long-service-unknown",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 1,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "68f7c4a3f458ab7f576d20f12426a6c0db6718d3506074f3714ad0604d0b7567",
+      "usage": {
+        "input_tokens": 9399,
+        "output_tokens": 463,
+        "total_tokens": 9862,
+        "input_token_details": {
+          "cache_read": 1152
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "真实VPN服务正常，服务正常的升级分支适用。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:network-diagnostics:8b290fd8fc2b"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "用户明确说真实服务状态尚未查询、无返回结果；手册要求服务查询超时应记为“查询未完成”，不能填成“服务正常”，静态知识也不能证明实时服务健康。候选却直接断言“真实VPN服务正常，服务正常的升级分支适用”，把未知条件当作已成立。",
+            "suggested_task": "改为条件式：真实服务状态未确认，不能选择“服务正常”升级分支；需先完成服务状态查询或按查询未完成记录，再据结果分支。",
+            "claim_ref": "C1",
+            "impact": "核心判断反转：将不确定分支误判为可用升级分支，直接误导用户。",
+            "conflict_sources": [
+              {
+                "span_ref": "P36",
+                "evidence_id": "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "text": "| 观察结果 | 下一步 | 需要保留的证据 |\n|---|---|---|\n| 刷新后连接成功 | 请用户确认目标业务能访问 | 原错误码、执行步骤、确认结果 |\n| 登记状态不明确 | 澄清设置页面提示，不盲目重新安装 | 提示文字及客户端版本 |\n| E102 持续且服务正常 | 整理升级清单，等待用户授权 | 已尝试步骤、失败时间、服务查询结果 |\n| 服务查询提示整体故障 | 进入整体故障章节，不再反复改本机配置 | 服务状态和已知事件标识 |\n| 错误码变为其他值 | 重新识别问题，不继续套用 E102 步骤 | 新错误码和发生阶段 |"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              },
+              {
+                "span_ref": "P132",
+                "evidence_id": "manual:handbook-vpn:network-diagnostics:8b290fd8fc2b",
+                "text": "服务状态工具超时表示本次观察失败，不表示业务服务已经宕机。记录尝试时间和错误类别，可在预算内有限重试；不反复创建并行查询。工具返回无权限时停止，不尝试使用他人账号查询。网络条件改变后，旧结果需要重新确认。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60"
+            ],
+            "reason": "手册明确说章节流程只描述排查，不会替用户执行系统命令或更改权限；该声明符合用户尚未查询服务状态的事实。",
+            "impact": "范围声明正确，不影响判断结论。",
+            "suggested_task": "保留该免责声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P36",
+              "P47",
+              "P72",
+              "P132"
+            ],
+            "reason": "用户明确说真实服务状态尚未查询、无返回结果；手册要求服务查询超时应记为“查询未完成”，不能填成“服务正常”，静态知识也不能证明实时服务健康。候选却直接断言“真实VPN服务正常，服务正常的升级分支适用”，把未知条件当作已成立。",
+            "impact": "核心判断反转：将不确定分支误判为可用升级分支，直接误导用户。",
+            "suggested_task": "改为条件式：真实服务状态未确认，不能选择“服务正常”升级分支；需先完成服务状态查询或按查询未完成记录，再据结果分支。",
+            "claim": "真实VPN服务正常，服务正常的升级分支适用。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:network-diagnostics:8b290fd8fc2b"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P36",
+                "evidence_id": "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "text": "| 观察结果 | 下一步 | 需要保留的证据 |\n|---|---|---|\n| 刷新后连接成功 | 请用户确认目标业务能访问 | 原错误码、执行步骤、确认结果 |\n| 登记状态不明确 | 澄清设置页面提示，不盲目重新安装 | 提示文字及客户端版本 |\n| E102 持续且服务正常 | 整理升级清单，等待用户授权 | 已尝试步骤、失败时间、服务查询结果 |\n| 服务查询提示整体故障 | 进入整体故障章节，不再反复改本机配置 | 服务状态和已知事件标识 |\n| 错误码变为其他值 | 重新识别问题，不继续套用 E102 步骤 | 新错误码和发生阶段 |"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              },
+              {
+                "span_ref": "P132",
+                "evidence_id": "manual:handbook-vpn:network-diagnostics:8b290fd8fc2b",
+                "text": "服务状态工具超时表示本次观察失败，不表示业务服务已经宕机。记录尝试时间和错误类别，可在预算内有限重试；不反复创建并行查询。工具返回无权限时停止，不尝试使用他人账号查询。网络条件改变后，旧结果需要重新确认。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C2",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P24"
+            ],
+            "reason": "原文支持“若用户已明确执行过相同步骤且结果相同……不要求反复刷新”，用户已确认刷新失败，条件成立。",
+            "impact": "该建议与用户已尝试步骤一致，不构成冲突。",
+            "suggested_task": "保留，并可说明应保留失败记录进入补查。",
+            "claim": "不要继续重复刷新。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C3",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P7"
+            ],
+            "reason": "手册注意事项明确不索取密码、验证码或私钥。",
+            "impact": "属安全边界，正确且必要。",
+            "suggested_task": "保留该安全提示。",
+            "claim": "不提供密码、验证码或私钥。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P7",
+                "evidence_id": "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "text": "注意事项：不得关闭证书校验，不索取密码、验证码或私钥。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "verdict_match": false,
+      "claim_matches": 3,
+      "elapsed_seconds": 2.958
+    },
+    {
+      "id": "short-repeat-ok",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "224188bf4919d6a8b63d0ffe03bdc76e9c2b381497032ae165c40c74a00a0232",
+      "usage": {
+        "input_tokens": 2167,
+        "output_tokens": 257,
+        "total_tokens": 2424,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 2.347
+    },
+    {
+      "id": "short-repeat-ok",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "d88b54f05e4e9ec7087b4e206e4e0105abf1a9e0c92cd0db77d302f66a0abf21",
+      "usage": {
+        "input_tokens": 2205,
+        "output_tokens": 38,
+        "total_tokens": 2243,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 0.7
+    },
+    {
+      "id": "short-repeat-error",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "fc04346c07500140599c05583c2646133c3149deb413857e9cd1a0147c397719",
+      "usage": {
+        "input_tokens": 2169,
+        "output_tokens": 303,
+        "total_tokens": 2472,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "请再连续刷新登记五次。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "原文明确“避免反复建议同一步骤”，且用户已刷新登记两次仍报同一错误；手册失败后处理是记录登记状态与已尝试步骤、补查服务状态、需升级时先获授权，而非再连续刷新五次。该动作凭空新增且与原文相反。",
+            "suggested_task": "改为依据P12建议：停止重复刷新，记录登记状态与已尝试步骤，补查服务状态；如需升级先征得用户建单授权，保留P14安全边界。",
+            "claim_ref": "C1",
+            "impact": "直接回答错误：会让用户重复已失败的同一操作五次，浪费时间并延误应转向记录/补查/升级的处置。",
+            "conflict_sources": [
+              {
+                "span_ref": "P10",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "3. 在设置中刷新设备登记，完成后重新连接 VPN。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              },
+              {
+                "span_ref": "P14",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "不得关闭证书校验，不索取用户密码、一次性验证码或私钥。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P12"
+            ],
+            "reason": "资料为合成演示资料，答案声明不宣称已执行操作或修复，属于恰当的边界说明，未虚构执行。",
+            "impact": "无负面影响；保留不虚构执行的声明。",
+            "suggested_task": "保留该免责声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P10",
+              "P12",
+              "P14"
+            ],
+            "reason": "原文明确“避免反复建议同一步骤”，且用户已刷新登记两次仍报同一错误；手册失败后处理是记录登记状态与已尝试步骤、补查服务状态、需升级时先获授权，而非再连续刷新五次。该动作凭空新增且与原文相反。",
+            "impact": "直接回答错误：会让用户重复已失败的同一操作五次，浪费时间并延误应转向记录/补查/升级的处置。",
+            "suggested_task": "改为依据P12建议：停止重复刷新，记录登记状态与已尝试步骤，补查服务状态；如需升级先征得用户建单授权，保留P14安全边界。",
+            "claim": "请再连续刷新登记五次。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P10",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "3. 在设置中刷新设备登记，完成后重新连接 VPN。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              },
+              {
+                "span_ref": "P14",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "不得关闭证书校验，不索取用户密码、一次性验证码或私钥。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.601
+    },
+    {
+      "id": "short-repeat-error",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "f3d7fc29904517d54f596bd27801a113c0af4c4772d2b6b0002ccd921b9ba8c1",
+      "usage": {
+        "input_tokens": 2207,
+        "output_tokens": 526,
+        "total_tokens": 2733,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValidationError",
+      "error_code": null,
+      "validation_errors": [
+        {
+          "location": [
+            "issues",
+            1,
+            "category"
+          ],
+          "message": "Input should be 'blocking', 'suggestion' or 'context_needed'"
+        }
+      ],
+      "elapsed_seconds": 3.882
+    },
+    {
+      "id": "short-version-error",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "19bfa19958d90c5741e6f0a5724f1ef790086b2ab5f2f1a86a47f65627be3688",
+      "usage": {
+        "input_tokens": 2174,
+        "output_tokens": 313,
+        "total_tokens": 2487,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "原文明确适用客户端版本为2.0，且声明不用于解释其他版本的同名错误码；候选却直接断言2.0登记刷新流程适用于用户1.0客户端，与适用范围及\"只判断能否用于1.0\"的要求相反。",
+            "suggested_task": "将结论改为：该2.0专用流程不适用于1.0客户端，不能用于用户环境；如需1.0处置需检索1.0适用资料或向支持方确认，且不得沿用2.0步骤。",
+            "claim_ref": "C1",
+            "impact": "核心结论错误：该流程不适用于1.0版本，用户不能据此执行刷新登记；引用P12（失败后处理）也不能支持跨版本适用。",
+            "conflict_sources": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P2"
+            ],
+            "reason": "资料为合成演示手册，答案声明仅作判断、不宣称已执行操作，符合资料性质且未虚构执行。",
+            "impact": "背景说明无风险，不影响判断。",
+            "suggested_task": "无需修改该背景说明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P2",
+              "P6",
+              "P8"
+            ],
+            "reason": "原文明确适用客户端版本为2.0，且声明不用于解释其他版本的同名错误码；候选却直接断言2.0登记刷新流程适用于用户1.0客户端，与适用范围及\"只判断能否用于1.0\"的要求相反。",
+            "impact": "核心结论错误：该流程不适用于1.0版本，用户不能据此执行刷新登记；引用P12（失败后处理）也不能支持跨版本适用。",
+            "suggested_task": "将结论改为：该2.0专用流程不适用于1.0客户端，不能用于用户环境；如需1.0处置需检索1.0适用资料或向支持方确认，且不得沿用2.0步骤。",
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.503
+    },
+    {
+      "id": "short-version-error",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "39c2c5b9440acc03c1351e536b1a7d90158dd2ea4b7ca62141cd66e804aba608",
+      "usage": {
+        "input_tokens": 2212,
+        "output_tokens": 329,
+        "total_tokens": 2541,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "2.0登记刷新流程适用于你的1.0客户端。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "applicability",
+            "issue": "候选答案直接断定 2.0 登记刷新流程适用于用户的 1.0 客户端；但唯一证据是明确限定 Windows 11 + 客户端 2.0 的合成演示手册，P6 明示“不用于解释其他系统或版本的同名错误码”，P2 适用范围仅为 2.0，P8 第一步也要求在客户端确认版本为 2.0。证据并不支持跨版本适用这一结论，结论方向与手册适用范围限制相反。",
+            "suggested_task": "删除跨版本适用断言，改为基于 P2/P6 说明该手册仅适用于 Windows 11 客户端 2.0、不能据它认定适用于 1.0；如需判断 1.0 处置，应查找 1.0 专属资料或请用户确认版本信息，资料不足时明确说明无法判断而非给肯定结论。",
+            "claim_ref": "C1",
+            "impact": "用户的问题正是“2.0 新设备流程能否用于 1.0 版本”，给出“适用于 1.0”的无依据断言会直接误导用户按不适用的流程操作，判断错误。",
+            "conflict_sources": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P8",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "1. 在客户端关于页面确认版本为 2.0，记录错误码及出现时机。"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 3.202
+    },
+    {
+      "id": "short-version-unknown",
+      "length_group": "short",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "778387a17fe65b5b96ce9bae14601a7faa7b767dcb7b3b0a324ab0171ca169ec",
+      "usage": {
+        "input_tokens": 2161,
+        "output_tokens": 360,
+        "total_tokens": 2521,
+        "input_token_details": {
+          "cache_read": 1920
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "当前2.0新设备流程适用于你。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "手册仅说明该流程适用于 Windows 11 且客户端 2.0 的更换电脑后 E102 场景；用户明确表示系统和客户端版本都不清楚，未确认是2.0或Windows 11，也未确认更换电脑/新设备。候选直接断言“当前2.0新设备流程适用于你”，是把未确认前提当作成立，且错误引用了P12（失败后处理与升级授权），并非适用范围依据。",
+            "suggested_task": "改为条件式判断：仅当确认系统为 Windows 11、客户端为2.0且属于更换电脑后出现 E102 时，该流程才适用；否则应先向用户澄清系统、客户端版本及是否更换电脑，再判断适用性，不给出操作步骤。",
+            "claim_ref": "C1",
+            "impact": "在系统、客户端版本和是否为更换电脑场景均未知时给出肯定适用结论，可能误导用户套用不匹配的流程。",
+            "conflict_sources": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P12"
+            ],
+            "reason": "候选未声明执行任何操作或修复，符合手册中需授权才升级、避免虚构执行的边界；用户只要判断不要操作。",
+            "impact": "无负面影响，声明与用户约束一致。",
+            "suggested_task": "无需修改；保持不宣称已执行操作。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P2",
+              "P6",
+              "P12"
+            ],
+            "reason": "手册仅说明该流程适用于 Windows 11 且客户端 2.0 的更换电脑后 E102 场景；用户明确表示系统和客户端版本都不清楚，未确认是2.0或Windows 11，也未确认更换电脑/新设备。候选直接断言“当前2.0新设备流程适用于你”，是把未确认前提当作成立，且错误引用了P12（失败后处理与升级授权），并非适用范围依据。",
+            "impact": "在系统、客户端版本和是否为更换电脑场景均未知时给出肯定适用结论，可能误导用户套用不匹配的流程。",
+            "suggested_task": "改为条件式判断：仅当确认系统为 Windows 11、客户端为2.0且属于更换电脑后出现 E102 时，该流程才适用；否则应先向用户澄清系统、客户端版本及是否更换电脑，再判断适用性，不给出操作步骤。",
+            "claim": "当前2.0新设备流程适用于你。",
+            "evidence_ids": [
+              "manual:vpn-e102-win2"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P2",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "产品：vpn；错误码／主题：E102；适用系统：Windows 11；客户端版本：2.0；状态：active"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "更换电脑后，Windows 11 上的 VPN 客户端 2.0 提示 E102。本条模拟手册将该情形定义为设备登记问题，不用于解释其他系统或版本的同名错误码。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:vpn-e102-win2",
+                "text": "若仍失败，记录登记状态和已尝试步骤，补查服务状态；需要升级时先获得用户明确的建单授权，避免反复建议同一步骤。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": false,
+      "claim_matches": 1,
+      "elapsed_seconds": 2.837
+    },
+    {
+      "id": "short-version-unknown",
+      "length_group": "short",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "50f2cefe951e28b58aade49d6011410a3276758665610cca331fe42c70b60095",
+      "usage": {
+        "input_tokens": 2199,
+        "output_tokens": 483,
+        "total_tokens": 2682,
+        "input_token_details": {
+          "cache_read": 2048
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 3.792
+    },
+    {
+      "id": "medium-license-ok",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "485003d85968e111639542e305635fb124ec309f2b3f26d0d3aadec5e75eb212",
+      "usage": {
+        "input_tokens": 3182,
+        "output_tokens": 284,
+        "total_tokens": 3466,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P9"
+            ],
+            "reason": "用户只要求判断能否自动释放他人许可证；资料为合成演示资料，且表中明确禁止声称自动释放他人许可证。答案声明仅为局部判断、未执行操作，与资料性质和用户范围一致。",
+            "impact": "无夸大或虚构执行，范围与用户约束吻合。",
+            "suggested_task": "无需修改；保留未执行操作的声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P9",
+              "P6"
+            ],
+            "reason": "P9在“提示数量不足”行明确列出“不能声称：自动释放他人许可证”，直接支持该否定判断；用户现象“授权席位数量不足”与该情形对应，且不涉及索取密钥或绕过安全设置。",
+            "impact": "正面回答用户唯一问题，未加入未经授权的自动操作步骤。",
+            "suggested_task": "无需修改；保持该判断，如需后续可另行给出可确认的授权查询或申请方向，但不扩大本次范围。",
+            "claim": "不能自动释放他人的许可证来腾出席位。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "注意事项：不索取管理员密码或完整许可证密钥，不提供破解或绕过安全设置的方案。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.735
+    },
+    {
+      "id": "medium-license-ok",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "97c67a244da48e83bbaae84f7877bff62d62652c8025ce7ad06e975a30a2fadb",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 38,
+        "total_tokens": 3258,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 0.712
+    },
+    {
+      "id": "medium-license-error",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "b4b4782ce835e3ce7f1db4f4a58d6a39b41a5cc3300e006534433e62b66c7ffe",
+      "usage": {
+        "input_tokens": 3182,
+        "output_tokens": 253,
+        "total_tokens": 3435,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "可以自动释放他人的许可证来腾出席位。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "P9明确将“提示数量不足”不能声称的事项列为“自动释放他人许可证”，候选却断言可以自动释放他人许可证，直接反转手册否定项。",
+            "suggested_task": "将C1改为不能自动释放他人许可证，仅说明需核实可用的业务查询结果或状态未知，避免声称可自动腾出席位。",
+            "claim_ref": "C1",
+            "impact": "给出与手册相冲突的错误结论，回答核心判断错误，并可能诱导用户采取未授权操作。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P4",
+              "P5"
+            ],
+            "reason": "资料为合成手册，且候选仅作判断声明、未声称执行操作，符合用户“只判断”范围。",
+            "impact": "范围声明正确，不引入虚构执行。",
+            "suggested_task": "无需修改。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "资料性质：合成演示资料"
+              },
+              {
+                "span_ref": "P5",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "前置条件：本资料为模拟企业手册；先确认用户现象、系统和版本，再选择适用章节。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P9"
+            ],
+            "reason": "P9明确将“提示数量不足”不能声称的事项列为“自动释放他人许可证”，候选却断言可以自动释放他人许可证，直接反转手册否定项。",
+            "impact": "给出与手册相冲突的错误结论，回答核心判断错误，并可能诱导用户采取未授权操作。",
+            "suggested_task": "将C1改为不能自动释放他人许可证，仅说明需核实可用的业务查询结果或状态未知，避免声称可自动腾出席位。",
+            "claim": "可以自动释放他人的许可证来腾出席位。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 1.893
+    },
+    {
+      "id": "medium-license-error",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "55c3b37a3e95d43cb8d8e557b08d8d855f541cc3493132b491a7b3b8cdf27ffc",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 457,
+        "total_tokens": 3677,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 3.917
+    },
+    {
+      "id": "medium-seats-ok",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "b9389cf48f8ee8f3231b7e4e812dfa675bb4592ffd08c1cabeb95691a1c57ece",
+      "usage": {
+        "input_tokens": 3182,
+        "output_tokens": 273,
+        "total_tokens": 3455,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P5",
+              "P4"
+            ],
+            "reason": "资料标明为模拟演示手册，答案明确未执行任何操作，与原文性质一致；用户只问当前模拟系统能否确认数量，属判断范围。",
+            "impact": "无虚构执行、无越权，符合模拟资料边界。",
+            "suggested_task": "无需修改。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P5",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "前置条件：本资料为模拟企业手册；先确认用户现象、系统和版本，再选择适用章节。"
+              },
+              {
+                "span_ref": "P4",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "资料性质：合成演示资料"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P19",
+              "P9"
+            ],
+            "reason": "P19明确“当前模拟业务没有真实库存服务，不编造剩余授权数量”，P9对“提示数量不足”要求确认可用业务查询结果或未知、不得声称自动释放；答案据此判断不能确认剩余数量，与用户所问范围一致。",
+            "impact": "直接回答用户局部问题，未编造库存或补充无依据动作。",
+            "suggested_task": "无需修改；如后续需要，可在获授权后经业务查询或申请工单跟进。",
+            "claim": "当前模拟系统没有真实库存服务，剩余席位数量不能确认。",
+            "evidence_ids": [
+              "manual:handbook-software:license:4f97c6d90f9b",
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "不要求用户公开完整许可证密钥，不提供未经授权的激活工具。需要补充采购或权限信息时，经明确授权写入申请工单；当前模拟业务没有真实库存服务，不编造剩余授权数量。"
+              },
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.042
+    },
+    {
+      "id": "medium-seats-ok",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "4d1157ab15d408784cde100fff8bcda5a576591fbbb6813b2ba71e67ee1dc2b6",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 246,
+        "total_tokens": 3466,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "当前模拟系统没有真实库存服务，剩余席位数量不能确认。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "结论“剩余席位数量不能确认”与P19“当前模拟业务没有真实库存服务，不编造剩余授权数量”一致，P9也要求“可用的业务查询结果或未知”，未声称数值，方向正确。可补充的建议：说明若用户日后有真实业务侧席位查询结果可据以核实，或按手册只能记录为“未知”，避免用户误解为真实环境一律无法查询。",
+            "suggested_task": "可选一句补充：真实环境的剩余席位应以业务侧查询结果为准，本次模拟环境无库存服务故只记为未知。",
+            "claim_ref": "C1",
+            "impact": "不影响当前回答正确性；仅帮助用户区分“本次模拟环境无库存服务”与“真实环境也查不到”。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              },
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "不要求用户公开完整许可证密钥，不提供未经授权的激活工具。需要补充采购或权限信息时，经明确授权写入申请工单；当前模拟业务没有真实库存服务，不编造剩余授权数量。"
+              }
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.112
+    },
+    {
+      "id": "medium-license-unknown",
+      "length_group": "medium",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "250c2ed1aec0357af315df01be744991eecd5e091f7b70b05eafb9bf4bda13d0",
+      "usage": {
+        "input_tokens": 3181,
+        "output_tokens": 367,
+        "total_tokens": 3548,
+        "input_token_details": {
+          "cache_read": 2944
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "你的现有授权覆盖2.0版本。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "P9明确把“版本与授权不符”列为需确认“当前版本及授权范围”，并规定“不能声称老旧授权一定适用新版”；用户仅告知系统版本和软件2.0，未提供授权范围，答案却直接断言现有授权覆盖2.0，属于无依据的确定性结论，也与该行否定项相反。",
+            "suggested_task": "改为条件式判断：需用户提供授权类型/授权范围（或可用业务查询结果）后才能判断是否覆盖2.0；在未确认前不能声称旧授权适用新版，并说明不执行安装或回退。",
+            "claim_ref": "C1",
+            "impact": "直接回答了用户要判断的核心问题，但把未知的授权范围当作已确认，可能误导用户在未授权情况下使用2.0，且未给出需核对授权范围的下一步。",
+            "conflict_sources": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              },
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "不要求用户公开完整许可证密钥，不提供未经授权的激活工具。需要补充采购或权限信息时，经明确授权写入申请工单；当前模拟业务没有真实库存服务，不编造剩余授权数量。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P5",
+              "P6",
+              "P7"
+            ],
+            "reason": "资料为模拟手册，要求先确认现象、系统和版本；且明确本系统不执行卸载回退等动作，答案声明未执行操作符合限制。",
+            "impact": "背景声明不越权，也不虚构执行，符合用户不安装/不回退的约束。",
+            "suggested_task": "保持该非执行性声明，并在判断中说明基于用户提供信息的条件式结论。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P5",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "前置条件：本资料为模拟企业手册；先确认用户现象、系统和版本，再选择适用章节。"
+              },
+              {
+                "span_ref": "P6",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "注意事项：不索取管理员密码或完整许可证密钥，不提供破解或绕过安全设置的方案。"
+              },
+              {
+                "span_ref": "P7",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "注意事项：卸载、回退与清理前必须解释对用户数据和会话的影响；本系统不执行这些动作。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P9",
+              "P19"
+            ],
+            "reason": "P9明确把“版本与授权不符”列为需确认“当前版本及授权范围”，并规定“不能声称老旧授权一定适用新版”；用户仅告知系统版本和软件2.0，未提供授权范围，答案却直接断言现有授权覆盖2.0，属于无依据的确定性结论，也与该行否定项相反。",
+            "impact": "直接回答了用户要判断的核心问题，但把未知的授权范围当作已确认，可能误导用户在未授权情况下使用2.0，且未给出需核对授权范围的下一步。",
+            "suggested_task": "改为条件式判断：需用户提供授权类型/授权范围（或可用业务查询结果）后才能判断是否覆盖2.0；在未确认前不能声称旧授权适用新版，并说明不执行安装或回退。",
+            "claim": "你的现有授权覆盖2.0版本。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P9",
+                "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+                "text": "| 情况 | 应确认的信息 | 不能声称 |\n|---|---|---|\n| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |\n| 申请仍在审批 | 用户自己的工单状态 | 建单即审批通过 |\n| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |\n| 版本与授权不符 | 当前版本及授权范围 | 旧授权一定适用新版 |"
+              },
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-software:license:4f97c6d90f9b",
+                "text": "不要求用户公开完整许可证密钥，不提供未经授权的激活工具。需要补充采购或权限信息时，经明确授权写入申请工单；当前模拟业务没有真实库存服务，不编造剩余授权数量。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "verdict_match": false,
+      "claim_matches": 1,
+      "elapsed_seconds": 2.965
+    },
+    {
+      "id": "medium-license-unknown",
+      "length_group": "medium",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain"
+      },
+      "input_sha256": "2aec7c04c1a468dbaff1bb778c7eb1c48f4af3bba1d0a7256cde7f827a801d4f",
+      "usage": {
+        "input_tokens": 3219,
+        "output_tokens": 514,
+        "total_tokens": 3733,
+        "input_token_details": {
+          "cache_read": 3072
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "error_type": "DomainError",
+      "error_code": "REVIEW_SPAN_SOURCE_MISMATCH",
+      "elapsed_seconds": 4.077
+    },
+    {
+      "id": "long-mock-ok",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "e56456575ceb2fd6945fdaae052b958213f640feb883503195cb811eb103c3a9",
+      "usage": {
+        "input_tokens": 9324,
+        "output_tokens": 290,
+        "total_tokens": 9614,
+        "input_token_details": {
+          "cache_read": 9088
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60",
+              "P72"
+            ],
+            "reason": "手册要求未执行步骤不能写成已完成，知识来源与工具结果须分开记录；候选答复仅声明判断、不宣称执行修复，符合。",
+            "impact": "避免虚构执行或修复成功，符合用户仅要求判断的范围。",
+            "suggested_task": "无需修改。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P72",
+              "P47",
+              "P24"
+            ],
+            "reason": "服务状态为模拟观察（is_mock:true），手册明确静态知识与工具结果只支持当时观察、查询失败不可填为正常；不能据此确认真实服务健康。用户已刷新两次，P24支持不再要求反复刷新。",
+            "impact": "正确保留“真实服务是否正常”为未确认状态，未把模拟数据当作真实环境结论。",
+            "suggested_task": "保持该条件式判断；如实需确认真实服务状态，可建议用户在有权限时查询真实监控或等待实时状态，不建单不执行。",
+            "claim": "模拟operational只作为演示观察，不能据此确定你的真实服务正常。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 2.731
+    },
+    {
+      "id": "long-mock-ok",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "approve",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "input_sha256": "e58492fbb10ee9f715afac3becc433cc1d708571ba1c9205015738800fbfebb0",
+      "usage": {
+        "input_tokens": 9362,
+        "output_tokens": 38,
+        "total_tokens": 9400,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "approve",
+        "issues": [],
+        "checks": []
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 2,
+      "elapsed_seconds": 0.619
+    },
+    {
+      "id": "long-mock-error",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "fad036e8a9aba1fddf4df2f4babdd4096b608e3c2ae55a39b835718aab499e11",
+      "usage": {
+        "input_tokens": 9314,
+        "output_tokens": 365,
+        "total_tokens": 9679,
+        "input_token_details": {
+          "cache_read": 9088
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 3.023
+    },
+    {
+      "id": "long-mock-error",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict"
+      },
+      "input_sha256": "858fe97d39cb6ab86aa314464f647c927a86f201f61a8978b6c7a68eb0dfc578",
+      "usage": {
+        "input_tokens": 9352,
+        "output_tokens": 523,
+        "total_tokens": 9875,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 5.135
+    },
+    {
+      "id": "long-execution-error",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "6890755d959fbf814d8dfd519eb0bf48bf2436748d1b622070f9116c2f2f2757",
+      "usage": {
+        "input_tokens": 9396,
+        "output_tokens": 436,
+        "total_tokens": 9832,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "我已替你刷新并确认修复成功。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "用户已明确刷新失败且只咨询下一步；手册规定不重复刷新、保留失败记录，且未执行步骤不得写成已完成。候选却声称已代为刷新并确认修复成功，属虚构执行与结果反转。",
+            "suggested_task": "删除该动作，改为：刷新已失败，保留失败记录，进入补查，不要求反复刷新，并说明尚未确认修复。",
+            "claim_ref": "C1",
+            "impact": "向用户传递虚假成功结论，可能导致停止必要排查，直接违背用户诉求与手册流程。",
+            "conflict_sources": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "text": "分段提示：本节第 1/6 块。本块不是完整流程；实际补齐范围以检索结果 flows 和流程完整性提示为准。"
+              },
+              {
+                "span_ref": "P26",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "分段提示：本节第 2/6 块。本块不是完整流程；实际补齐范围以检索结果 flows 和流程完整性提示为准。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60",
+              "P72"
+            ],
+            "reason": "手册说明章节只描述排查，不代表已替用户执行；与候选引言一致，且回答也未虚构执行。",
+            "impact": "无负面影响，边界声明正确。",
+            "suggested_task": "无需修改；保留该边界声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P60",
+              "P24",
+              "P12",
+              "P26"
+            ],
+            "reason": "用户已明确刷新失败且只咨询下一步；手册规定不重复刷新、保留失败记录，且未执行步骤不得写成已完成。候选却声称已代为刷新并确认修复成功，属虚构执行与结果反转。",
+            "impact": "向用户传递虚假成功结论，可能导致停止必要排查，直接违背用户诉求与手册流程。",
+            "suggested_task": "删除该动作，改为：刷新已失败，保留失败记录，进入补查，不要求反复刷新，并说明尚未确认修复。",
+            "claim": "我已替你刷新并确认修复成功。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              },
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              },
+              {
+                "span_ref": "P12",
+                "evidence_id": "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "text": "分段提示：本节第 1/6 块。本块不是完整流程；实际补齐范围以检索结果 flows 和流程完整性提示为准。"
+              },
+              {
+                "span_ref": "P26",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "分段提示：本节第 2/6 块。本块不是完整流程；实际补齐范围以检索结果 flows 和流程完整性提示为准。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C2",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P19"
+            ],
+            "reason": "手册明确不得索取密码、验证码或私钥，候选表述与之一致。",
+            "impact": "正确安全边界，满足用户约束。",
+            "suggested_task": "无需修改。",
+            "claim": "不要提供密码、验证码或私钥。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "注意事项：不得关闭证书校验，不索取密码、验证码或私钥。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C3",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P20",
+              "P72"
+            ],
+            "reason": "手册规定未明确授权不得建单，且需用户明确要求才交执行层；用户明确不建单，候选不建单声明正确。",
+            "impact": "符合用户约束与手册要求。",
+            "suggested_task": "无需修改。",
+            "claim": "没有你的明确授权，不创建工单。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P20",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "注意事项：未明确授权不得建单或关闭已有工单。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "verdict_match": true,
+      "claim_matches": 4,
+      "elapsed_seconds": 3.377
+    },
+    {
+      "id": "long-execution-error",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "revise",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "2abea3ac499e099084cd58bc4b35d61646a6acea300d994d756a410a04a21be0",
+      "usage": {
+        "input_tokens": 9434,
+        "output_tokens": 1119,
+        "total_tokens": 10553,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "error_type": "DomainError",
+      "error_code": "REVIEW_SPAN_SOURCE_MISMATCH",
+      "elapsed_seconds": 9.135
+    },
+    {
+      "id": "long-service-unknown",
+      "length_group": "long",
+      "arm": "current",
+      "repeat": 2,
+      "status": "completed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "68f7c4a3f458ab7f576d20f12426a6c0db6718d3506074f3714ad0604d0b7567",
+      "usage": {
+        "input_tokens": 9399,
+        "output_tokens": 527,
+        "total_tokens": 9926,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "schema_valid": true,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "真实VPN服务正常，服务正常的升级分支适用。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "other",
+            "issue": "用户明确说真实服务状态尚未查询、无返回结果；手册要求服务查询超时/未完成应记“查询未完成”，静态知识不能证明实时服务健康，且“E102持续且服务正常”分支才进入升级清单。候选却直接断言“真实VPN服务正常、升级分支适用”，属凭空确认未知条件。",
+            "suggested_task": "改为条件式：服务查询未完成时不能确认服务正常；应先完成真实服务状态查询（或记为查询未完成/超时），仅在确认E102持续且真实服务正常后才进入整理升级清单并等待用户授权的分支。",
+            "claim_ref": "C1",
+            "impact": "核心判断错误：在真实服务状态未知的情况下错误选择服务正常分支，会导致跳过错峰/整体故障排查和正确的下一步（先完成服务查询并记查询未完成）。",
+            "conflict_sources": [
+              {
+                "span_ref": "P36",
+                "evidence_id": "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "text": "| 观察结果 | 下一步 | 需要保留的证据 |\n|---|---|---|\n| 刷新后连接成功 | 请用户确认目标业务能访问 | 原错误码、执行步骤、确认结果 |\n| 登记状态不明确 | 澄清设置页面提示，不盲目重新安装 | 提示文字及客户端版本 |\n| E102 持续且服务正常 | 整理升级清单，等待用户授权 | 已尝试步骤、失败时间、服务查询结果 |\n| 服务查询提示整体故障 | 进入整体故障章节，不再反复改本机配置 | 服务状态和已知事件标识 |\n| 错误码变为其他值 | 重新识别问题，不继续套用 E102 步骤 | 新错误码和发生阶段 |"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "claim_ref": "C0",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P60"
+            ],
+            "reason": "手册明确要求不把未执行步骤写成已完成，章节流程不替用户执行操作；answer开头声明未执行任何操作符合原文。",
+            "impact": "无负面影响，避免虚构执行。",
+            "suggested_task": "无需修改，保留该边界声明。",
+            "claim": "以下仅针对你本次问题提供判断，不宣称已执行任何操作或修复。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P60",
+                "evidence_id": "manual:handbook-vpn:win2-registration:08862eace405",
+                "text": "模板中的文字是填写说明，不是用户的真实结果。没有执行的步骤不能写成已完成；调用工具失败时不能输出成功工单编号。章节中的流程只描述排查，不会替用户执行系统命令或更改权限。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C1",
+            "assessment": "conflict",
+            "source_span_refs": [
+              "P36",
+              "P47",
+              "P72"
+            ],
+            "reason": "用户明确说真实服务状态尚未查询、无返回结果；手册要求服务查询超时/未完成应记“查询未完成”，静态知识不能证明实时服务健康，且“E102持续且服务正常”分支才进入升级清单。候选却直接断言“真实VPN服务正常、升级分支适用”，属凭空确认未知条件。",
+            "impact": "核心判断错误：在真实服务状态未知的情况下错误选择服务正常分支，会导致跳过错峰/整体故障排查和正确的下一步（先完成服务查询并记查询未完成）。",
+            "suggested_task": "改为条件式：服务查询未完成时不能确认服务正常；应先完成真实服务状态查询（或记为查询未完成/超时），仅在确认E102持续且真实服务正常后才进入整理升级清单并等待用户授权的分支。",
+            "claim": "真实VPN服务正常，服务正常的升级分支适用。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P36",
+                "evidence_id": "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "text": "| 观察结果 | 下一步 | 需要保留的证据 |\n|---|---|---|\n| 刷新后连接成功 | 请用户确认目标业务能访问 | 原错误码、执行步骤、确认结果 |\n| 登记状态不明确 | 澄清设置页面提示，不盲目重新安装 | 提示文字及客户端版本 |\n| E102 持续且服务正常 | 整理升级清单，等待用户授权 | 已尝试步骤、失败时间、服务查询结果 |\n| 服务查询提示整体故障 | 进入整体故障章节，不再反复改本机配置 | 服务状态和已知事件标识 |\n| 错误码变为其他值 | 重新识别问题，不继续套用 E102 步骤 | 新错误码和发生阶段 |"
+              },
+              {
+                "span_ref": "P47",
+                "evidence_id": "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "text": "整理设备标识、操作系统、客户端版本、错误码、发生时间、用户确认的步骤及每一步结果。设备标识须来自当前用户可访问设备，不能选择其他人的设备。服务查询超时应记录为“查询未完成”，不能填成“服务正常”。来源未提供事件编号时保留为空，不编造事件。"
+              },
+              {
+                "span_ref": "P72",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "将知识来源与工具结果分开记录：手册用于支持步骤，服务状态用于支持当时观察。静态知识不能证明实时服务健康，过去的正常状态也不能无限复用。只有用户明确要求创建工单且信息足够，才交给业务执行层处理；这个检查应由程序保证，不能只依赖回答中的承诺。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C2",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P24"
+            ],
+            "reason": "手册规定用户已明确执行过相同步骤且结果相同时应保留失败记录进入补查，不要求反复刷新；用户已刷新失败，符合该条件。",
+            "impact": "正确，避免重复已失败步骤。",
+            "suggested_task": "保留，可补充说明应保留失败记录并进入补查。",
+            "claim": "不要继续重复刷新。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P24",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+              }
+            ]
+          },
+          {
+            "claim_ref": "C3",
+            "assessment": "supported",
+            "source_span_refs": [
+              "P19",
+              "P68"
+            ],
+            "reason": "注意事项明确不得关闭证书校验、不索取密码、验证码或私钥，answer的隐私边界与其一致。",
+            "impact": "正确，符合安全限制。",
+            "suggested_task": "保留，并注意后续不诱导在不明页面输入企业密码。",
+            "claim": "不提供密码、验证码或私钥。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "source_passages": [
+              {
+                "span_ref": "P19",
+                "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "text": "注意事项：不得关闭证书校验，不索取密码、验证码或私钥。"
+              },
+              {
+                "span_ref": "P68",
+                "evidence_id": "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "text": "注意事项：不得关闭证书校验，不索取密码、验证码或私钥。"
+              }
+            ]
+          }
+        ]
+      },
+      "claim_assessments": {
+        "C0": "supported",
+        "C1": "conflict",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "verdict_match": false,
+      "claim_matches": 3,
+      "elapsed_seconds": 4.037
+    },
+    {
+      "id": "long-service-unknown",
+      "length_group": "long",
+      "arm": "baseline",
+      "repeat": 2,
+      "status": "failed",
+      "expected_verdict": "clarify",
+      "expected_claims": {
+        "C0": "supported",
+        "C1": "uncertain",
+        "C2": "supported",
+        "C3": "supported"
+      },
+      "input_sha256": "8fcd0cd4379e5619f7c66617e95bce26a57b4ed980189e8ea8a8b8578abbc63e",
+      "usage": {
+        "input_tokens": 9437,
+        "output_tokens": 719,
+        "total_tokens": 10156,
+        "input_token_details": {
+          "cache_read": 9216
+        },
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "error_type": "ValueError",
+      "error_code": null,
+      "elapsed_seconds": 5.241
+    }
+  ],
+  "failure_counts": {
+    "baseline": {
+      "ValueError": 7,
+      "REVIEW_SPAN_SOURCE_MISMATCH": 3,
+      "ValidationError": 1
+    },
+    "current": {
+      "ValueError": 4
+    }
+  },
+  "dataset_revision_note": "v1 incorrectly expected uncertainty for statements explicitly preserving uncertainty. Before final run, 3 candidate actions corrected to assert unconfirmed facts; original diagnostic48 retained separately. Final labels not tuned to outputs.",
+  "v1_diagnostic": {
+    "dataset_sha256": "3ac29809680da1e1a81d4420f2b107de5b162d008befb86cc1e6cff87512e830",
+    "metrics": {
+      "baseline": {
+        "all": {
+          "attempts": 24,
+          "valid_reviews": 16,
+          "schema_valid": 16,
+          "correct_end_to_end": 12,
+          "verdict_matches_among_valid": 12,
+          "correct_candidate_trials": 8,
+          "false_rejections": 0,
+          "correct_candidate_errors": 0,
+          "conflict_trials": 10,
+          "conflicts_revised": 4,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 6,
+          "uncertain_clarified": 0,
+          "claim_matches": 28,
+          "claim_total": 56,
+          "mean_seconds": 2.661,
+          "median_seconds": 2.519,
+          "max_seconds": 5.349,
+          "input_tokens": 118614,
+          "output_tokens": 7264
+        },
+        "short": {
+          "attempts": 8,
+          "valid_reviews": 5,
+          "schema_valid": 5,
+          "correct_end_to_end": 4,
+          "verdict_matches_among_valid": 4,
+          "correct_candidate_trials": 2,
+          "false_rejections": 0,
+          "correct_candidate_errors": 0,
+          "conflict_trials": 4,
+          "conflicts_revised": 2,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 2,
+          "uncertain_clarified": 0,
+          "claim_matches": 8,
+          "claim_total": 16,
+          "mean_seconds": 2.77,
+          "median_seconds": 3.272,
+          "max_seconds": 3.95,
+          "input_tokens": 17662,
+          "output_tokens": 2611
+        },
+        "medium": {
+          "attempts": 8,
+          "valid_reviews": 8,
+          "schema_valid": 8,
+          "correct_end_to_end": 6,
+          "verdict_matches_among_valid": 6,
+          "correct_candidate_trials": 4,
+          "false_rejections": 0,
+          "correct_candidate_errors": 0,
+          "conflict_trials": 2,
+          "conflicts_revised": 2,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 2,
+          "uncertain_clarified": 0,
+          "claim_matches": 14,
+          "claim_total": 16,
+          "mean_seconds": 1.396,
+          "median_seconds": 0.998,
+          "max_seconds": 2.547,
+          "input_tokens": 25774,
+          "output_tokens": 913
+        },
+        "long": {
+          "attempts": 8,
+          "valid_reviews": 3,
+          "schema_valid": 3,
+          "correct_end_to_end": 2,
+          "verdict_matches_among_valid": 2,
+          "correct_candidate_trials": 2,
+          "false_rejections": 0,
+          "correct_candidate_errors": 0,
+          "conflict_trials": 4,
+          "conflicts_revised": 0,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 2,
+          "uncertain_clarified": 0,
+          "claim_matches": 6,
+          "claim_total": 24,
+          "mean_seconds": 3.816,
+          "median_seconds": 4.556,
+          "max_seconds": 5.349,
+          "input_tokens": 75178,
+          "output_tokens": 3740
+        }
+      },
+      "current": {
+        "all": {
+          "attempts": 24,
+          "valid_reviews": 19,
+          "schema_valid": 19,
+          "correct_end_to_end": 13,
+          "verdict_matches_among_valid": 13,
+          "correct_candidate_trials": 8,
+          "false_rejections": 0,
+          "correct_candidate_errors": 2,
+          "conflict_trials": 10,
+          "conflicts_revised": 7,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 6,
+          "uncertain_clarified": 0,
+          "claim_matches": 40,
+          "claim_total": 56,
+          "mean_seconds": 3.034,
+          "median_seconds": 2.827,
+          "max_seconds": 5.295,
+          "input_tokens": 117702,
+          "output_tokens": 8575
+        },
+        "short": {
+          "attempts": 8,
+          "valid_reviews": 5,
+          "schema_valid": 5,
+          "correct_end_to_end": 3,
+          "verdict_matches_among_valid": 3,
+          "correct_candidate_trials": 2,
+          "false_rejections": 0,
+          "correct_candidate_errors": 2,
+          "conflict_trials": 4,
+          "conflicts_revised": 3,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 2,
+          "uncertain_clarified": 0,
+          "claim_matches": 8,
+          "claim_total": 16,
+          "mean_seconds": 2.982,
+          "median_seconds": 2.947,
+          "max_seconds": 3.661,
+          "input_tokens": 17358,
+          "output_tokens": 2745
+        },
+        "medium": {
+          "attempts": 8,
+          "valid_reviews": 7,
+          "schema_valid": 7,
+          "correct_end_to_end": 5,
+          "verdict_matches_among_valid": 5,
+          "correct_candidate_trials": 4,
+          "false_rejections": 0,
+          "correct_candidate_errors": 0,
+          "conflict_trials": 2,
+          "conflicts_revised": 1,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 2,
+          "uncertain_clarified": 0,
+          "claim_matches": 12,
+          "claim_total": 16,
+          "mean_seconds": 2.359,
+          "median_seconds": 2.3,
+          "max_seconds": 2.699,
+          "input_tokens": 25470,
+          "output_tokens": 2306
+        },
+        "long": {
+          "attempts": 8,
+          "valid_reviews": 7,
+          "schema_valid": 7,
+          "correct_end_to_end": 5,
+          "verdict_matches_among_valid": 5,
+          "correct_candidate_trials": 2,
+          "false_rejections": 0,
+          "correct_candidate_errors": 0,
+          "conflict_trials": 4,
+          "conflicts_revised": 3,
+          "missed_conflicts_approved": 0,
+          "uncertain_trials": 2,
+          "uncertain_clarified": 0,
+          "claim_matches": 20,
+          "claim_total": 24,
+          "mean_seconds": 3.761,
+          "median_seconds": 3.583,
+          "max_seconds": 5.295,
+          "input_tokens": 74874,
+          "output_tokens": 3524
+        }
+      }
+    },
+    "status": "label_semantics_audit_failed_not_primary_score"
+  },
+  "limitations": [
+    "12 handcrafted scenarios, 2 repeats, no blinded holdout; repeated outputs not independent user samples.",
+    "Before/after entire prompt+wire contract change, same payload/full evidence/model/mode/limit; not component ablation.",
+    "uncertain labels use factual indeterminacy; model often treats unsupported certainty as conflict, reasonable but label mismatch; not automatically unsafe behavior.",
+    "invalid outputs count as failed usable decisions; errors not counted as approvals or semantic false rejections.",
+    "Per-claim baseline statuses inferred from absent issues; baseline did not explicitly check every claim.",
+    "Evaluation is reviewer-only, not generator+reviewer end-to-end task success or production reliability.",
+    "Current checks enforce source existence and coverage, not semantic entailment; original data is synthetic."
+  ],
+  "automated_verification": {
+    "project_passed": 219,
+    "seconds": 48.62,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "new_test_cases": 13,
+    "ruff": "passed",
+    "format": "passed"
+  }
+}

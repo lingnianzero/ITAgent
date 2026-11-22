@@ -129,6 +129,34 @@ def retrieval_eval(
         raise typer.Exit(2)
 
 
+@app.command("reviewer-eval")
+def reviewer_eval(
+    report: Path = Path("var/reviewer-evaluation.json"),
+    cases: Path | None = None,
+    repeat: int = typer.Option(1, min=1, max=3),
+):
+    """显式调用真实模型审查固定候选，会产生API费用；不是生成答案盲测。"""
+    from it_helpdesk.reviewer_eval import evaluate_reviewer
+
+    result = run(evaluate_reviewer(Settings(), cases, repeat=repeat))
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    output(result)
+    if result["status"] != "passed":
+        raise typer.Exit(2)
+
+
+@app.command("reviewer-reliability")
+def reviewer_reliability(
+    report: Path = Path("var/reviewer-reliability.json"), repeat: int = typer.Option(2, min=1, max=3)
+):
+    """付费：短中长12题、修改前后对照，每轮24次请求；默认重复2轮。"""
+    from it_helpdesk.reviewer_reliability import evaluate
+
+    result = run(evaluate(Settings(), report, repeat))
+    output({"status": result["status"], "metrics": result["metrics"], "report": str(report)})
+
+
 @app.command("inspect-chunks")
 def inspect_chunks(parent_id: str | None = None, limit: int = typer.Option(10, min=1, max=100)):
     """查看当前索引的知识块及章节来源，可按父文档筛选。"""
@@ -155,6 +183,26 @@ def retrieve_debug(
     output(
         KnowledgeService(Settings()).search(query, {"os": os_name, "client_version": client_version}, limit)
     )
+
+
+@app.command("flow-read")
+def flow_read(
+    flow_id: str,
+    index_version: str,
+    os_name: str | None = None,
+    client_version: str | None = None,
+    product: str | None = None,
+):
+    """按搜索返回的快照读取完整业务单元，不重新做向量查询。"""
+    try:
+        output(
+            KnowledgeService(Settings()).get_business_flow(
+                flow_id, index_version, {"os": os_name, "client_version": client_version, "product": product}
+            )
+        )
+    except DomainError as exc:
+        output({"ok": False, "error_code": exc.code})
+        raise typer.Exit(1) from exc
 
 
 @app.command("mcp-smoke")

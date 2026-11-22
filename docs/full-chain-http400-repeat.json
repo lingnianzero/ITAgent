@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "elapsed_seconds": 26.991,
+  "requests": 5,
+  "http_status": 400,
+  "provider_error": {
+    "type": "invalid_request_error",
+    "code": "invalid_request_error",
+    "param": null,
+    "message": "An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: 8277df89-0d09-471e-844f-c56852678df9)"
+  },
+  "preceding_output_tokens": 2048,
+  "preceding_parsed_tool_calls": 0,
+  "preceding_invalid_tool_calls": 1,
+  "reviewer_executed": false,
+  "diagnosis": "Malformed submit_answer remained in assistant tool_calls; application only handled parsed tool_calls and added HumanMessage instead of tool response for invalid_tool_call ID; next request rejected by service."
+}

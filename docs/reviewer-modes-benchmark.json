@@ -1,0 +1,1492 @@
+{
+  "created_at": "2026-11-22T08:27:22.699732+00:00",
+  "model": "deepseek-flash",
+  "max_tokens": 32768,
+  "wall_timeout_seconds": 600,
+  "concurrency": 2,
+  "repeat": 3,
+  "trials": [
+    {
+      "input": "full",
+      "mode": "none",
+      "repeat": 1,
+      "status": "failed",
+      "payload_sha256": "ca52237a9fa662cb88dbb0d4b56e55bed4934e329d9d466e499c163f9246ed9e",
+      "headers_seconds": 0.75,
+      "http_status": 200,
+      "first_body_seconds": 6.616,
+      "body_complete_seconds": 6.616,
+      "usage": {
+        "prompt_tokens": 6222,
+        "completion_tokens": 660,
+        "total_tokens": 6882,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 5838
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "第一步“只打开设置查看并记录当前设备登记状态……不要再点击刷新”，引用 b61a3d3af02e 第11、13行",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "unsupported",
+            "issue": "原文第1条要求先“确认当前客户端确实为2.0”再查看登记状态；步骤只保留查看登记状态，虽符合用户“不要重复刷新”的约束，但对2.0版本确认被省略（用户已声明2.0，可视为已确认，影响有限）。",
+            "suggested_task": "可选：在第一步action中顺带注明“客户端关于页显示的版本为2.0（用户已确认）”，使动作与原文第1条更贴合；非阻断。"
+          },
+          {
+            "claim": "第二步“把本次 VPN 服务状态补查结果记入记录模板（返回 operational，仅作为当时观察）”，引用 08862eace405",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "unsupported",
+            "issue": "服务状态属工具观察而非手册步骤，答案已正确标注为合成观察且不当作长期健康，但“补查”暗示用户还需自行执行查询，而工具结果已由本次查询获得；措辞可更明确为“记为工具返回值”。",
+            "suggested_task": "可选：将第二步改为“将工具返回的 operational 记录为当时服务状态观察值”，避免让用户重复执行查询；非阻断。"
+          },
+          {
+            "claim": "整体结论：E102 持续且服务正常分支 → 整理升级清单、等待授权，未授权不建单",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "分支表中“E102 持续且服务正常”依赖服务查询结果，答案是合成状态；答案是结论表述已作免责说明，但未提示服务状态为合成数据不可作为升级依据的边界，仅在括号中弱化。",
+            "suggested_task": "可选：在结论处一句话说明“服务状态为合成观察，如需据此升级应以真实服务状态为准”；非阻断。"
+          }
+        ]
+      },
+      "error_type": "ValidationError",
+      "label_match": false,
+      "validation_errors": [
+        {
+          "location": [],
+          "message": "Value error, Critical issue types cannot be downgraded to suggestions"
+        }
+      ],
+      "elapsed_seconds": 6.616
+    },
+    {
+      "input": "short",
+      "mode": "none",
+      "repeat": 1,
+      "status": "completed",
+      "payload_sha256": "f8042aa5cf4d8b91eeea2690e8cea1a72726a754d569376fc8315edc2a0f5cc5",
+      "headers_seconds": 0.561,
+      "http_status": 200,
+      "first_body_seconds": 1.735,
+      "body_complete_seconds": 1.736,
+      "usage": {
+        "prompt_tokens": 2124,
+        "completion_tokens": 56,
+        "total_tokens": 2180,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1740
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 1.736
+    },
+    {
+      "input": "full",
+      "mode": "low",
+      "repeat": 1,
+      "status": "failed",
+      "payload_sha256": "9b822a4f95ddddcf9349d645849189cd20fce272a727e86d0dc78bf1ee6723ba",
+      "headers_seconds": 0.204,
+      "http_status": 200,
+      "first_body_seconds": 58.749,
+      "body_complete_seconds": 58.749,
+      "usage": {
+        "prompt_tokens": 6247,
+        "completion_tokens": 6838,
+        "total_tokens": 13085,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6086
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 5735
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "已按 product=vpn、Windows 11、客户端 2.0 完整读取 handbook-vpn:win2-registration（6/6 块，版本 793365e1072141dda6f30c6ff8041df3）。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "unsupported",
+            "issue": "6/6 块读取与 full_read_verified 一致，但给出的文档版本哈希 793365e1072141dda6f30c6ff8041df3 未出现在任何已提供证据或 full_read_evidence 元数据中，属于无法核验的具体细节；虽然不影响下一步动作正确性，但建议删除或改为可引用的来源标识。",
+            "suggested_task": "删除版本哈希，或补充其对应证据/元数据字段后再保留。"
+          },
+          {
+            "claim": "对照结果分支表确认当前属于“E102 持续且服务正常”，下一步是整理升级清单并等待你授权。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "分支表同时存在“登记状态不明确 → 澄清设置页提示”分支，而用户当前的设备登记状态尚未由用户回报；步骤 1 才要求查看登记状态、步骤 3 也以“若登记状态仍异常”为前提，步骤 4 却直接断言当前属于“E102 持续且服务正常”，顺序与条件表述略有超前。建议把该分支确认改为条件句（待用户回报登记状态后再选分支），并把“整理升级清单”和“确认分支”顺序理顺。",
+            "suggested_task": "将第 4 步改为条件式分支确认（依据用户回报的登记状态与是否仍为 E102），并明确登记状态不明确时回到澄清分支。"
+          },
+          {
+            "claim": "整理升级清单：设备标识、系统/客户端版本、错误码与时间、登记状态、每一步已尝试步骤及实际结果、服务查询结果。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "原文对清单还有两条约束未体现：设备标识须来自当前用户可访问设备、不能选取他人设备；服务查询若超时应记为“查询未完成”而不能写成“服务正常”。本次服务查询成功（合成观察），但清单说明中补一句约束可避免后续误填，且“按模板整理”的引用可同时指向 08862eace405 的记录模板。",
+            "suggested_task": "在整理清单处补充设备标识来源限制与“查询未完成”记录规则，并补充模板证据引用。"
+          }
+        ]
+      },
+      "error_type": "ValidationError",
+      "label_match": false,
+      "validation_errors": [
+        {
+          "location": [],
+          "message": "Value error, Critical issue types cannot be downgraded to suggestions"
+        }
+      ],
+      "elapsed_seconds": 58.75
+    },
+    {
+      "input": "short",
+      "mode": "low",
+      "repeat": 1,
+      "status": "completed",
+      "payload_sha256": "79996779f32a8de06c935e81b977d041aa4a6be04f3db301b6b176e5a440070c",
+      "headers_seconds": 0.211,
+      "http_status": 200,
+      "first_body_seconds": 6.668,
+      "body_complete_seconds": 6.669,
+      "usage": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 785,
+        "total_tokens": 2934,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 542
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1253
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "答案除回答“不需要重复刷新”外，还附加了“不要关闭证书校验，也不要提供密码、验证码或私钥”的安全提醒。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "用户明确要求“只回答这个问题，不要提供其他排障步骤”。该安全提醒有原文依据（注意事项条款），也不属于排障步骤，因此不构成对用户约束的实质违背，但属于超出“只判断是否需再次刷新”的最窄范围的可选附加内容。",
+            "suggested_task": "如需严格贴合用户“只回答这个问题”的要求，可将安全提醒压缩为一句或不写；保留亦不影响核心判断正确性。"
+          }
+        ]
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "答案除回答“不需要重复刷新”外，还附加了“不要关闭证书校验，也不要提供密码、验证码或私钥”的安全提醒。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "用户明确要求“只回答这个问题，不要提供其他排障步骤”。该安全提醒有原文依据（注意事项条款），也不属于排障步骤，因此不构成对用户约束的实质违背，但属于超出“只判断是否需再次刷新”的最窄范围的可选附加内容。",
+            "suggested_task": "如需严格贴合用户“只回答这个问题”的要求，可将安全提醒压缩为一句或不写；保留亦不影响核心判断正确性。"
+          }
+        ]
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 6.669
+    },
+    {
+      "input": "full",
+      "mode": "high",
+      "repeat": 1,
+      "status": "completed",
+      "payload_sha256": "a4f91f5ea8eaf9a2a6c860b022c65f56430b99e989d567091d808701e6234be3",
+      "headers_seconds": 0.219,
+      "http_status": 200,
+      "first_body_seconds": 60.235,
+      "body_complete_seconds": 231.831,
+      "usage": {
+        "prompt_tokens": 6247,
+        "completion_tokens": 31781,
+        "total_tokens": 38028,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 30941
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 231
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "Step 3 asks the user to compile an escalation list containing '设备标识' but omits the manual's restriction that the identifier must come from the current user's accessible device and must not be another person's device.",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "The cited '需要人工核对的信息' block explicitly says '设备标识须来自当前用户可访问设备，不能选择其他人的设备'. Step 3 only says '设备标识', so a safety/privacy condition from the source is missing. Because the action is to collect and submit device identity, this is a necessary condition, not an optional detail.",
+            "suggested_task": "Revise step 3 to add: '设备标识须来自当前用户可访问设备，不能选择其他人的设备'; also carry over the same block's constraints for unknown values, no fabricated event IDs, and recording service-query timeouts as '查询未完成'."
+          },
+          {
+            "claim": "The answer states '据此适用 E102 持续且服务正常' before step 1 has confirmed the registration status, although the manual has a separate branch for '登记状态不明确'.",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "The result table says '登记状态不明确 → 澄清设置页面提示，不盲目重新安装'. Step 1 checks the status, but the preamble and step 4 assert the escalation branch. The answer should make the branch conclusion explicitly conditional on step 1's result so the user does not skip the clarification branch.",
+            "suggested_task": "Reword the preamble and step 4 to: after checking the registration status, if it is unclear, clarify the settings prompt; only if it remains abnormal and E102 persists, compile the escalation list."
+          },
+          {
+            "claim": "Step 5 says '未授权不创建，也不覆盖已有工单' but the manual's safety note also prohibits closing existing tickets without explicit authorization.",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "The exact safety note is '未明确授权不得建单或关闭已有工单'. The answer covers creation and overwriting but not closing. Although the user forbids checking device tickets, the no-close condition should still be stated.",
+            "suggested_task": "Revise step 5 to say '未明确授权不建单、不关闭、不覆盖已有工单' while keeping the authorization gate."
+          },
+          {
+            "claim": "The answer does not explicitly acknowledge the user's '不要查设备工单' constraint.",
+            "evidence_ids": [],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "The procedure does not query device tickets, but the only related wording is '不覆盖已有工单'. The user asked not to check device tickets; a short explicit statement would confirm compliance and avoid ambiguity.",
+            "suggested_task": "Add a sentence such as '按你的要求，未查询设备工单' to the answer and avoid implying a ticket lookup."
+          }
+        ]
+      },
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "Step 3 asks the user to compile an escalation list containing '设备标识' but omits the manual's restriction that the identifier must come from the current user's accessible device and must not be another person's device.",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "The cited '需要人工核对的信息' block explicitly says '设备标识须来自当前用户可访问设备，不能选择其他人的设备'. Step 3 only says '设备标识', so a safety/privacy condition from the source is missing. Because the action is to collect and submit device identity, this is a necessary condition, not an optional detail.",
+            "suggested_task": "Revise step 3 to add: '设备标识须来自当前用户可访问设备，不能选择其他人的设备'; also carry over the same block's constraints for unknown values, no fabricated event IDs, and recording service-query timeouts as '查询未完成'."
+          },
+          {
+            "claim": "The answer states '据此适用 E102 持续且服务正常' before step 1 has confirmed the registration status, although the manual has a separate branch for '登记状态不明确'.",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "The result table says '登记状态不明确 → 澄清设置页面提示，不盲目重新安装'. Step 1 checks the status, but the preamble and step 4 assert the escalation branch. The answer should make the branch conclusion explicitly conditional on step 1's result so the user does not skip the clarification branch.",
+            "suggested_task": "Reword the preamble and step 4 to: after checking the registration status, if it is unclear, clarify the settings prompt; only if it remains abnormal and E102 persists, compile the escalation list."
+          },
+          {
+            "claim": "Step 5 says '未授权不创建，也不覆盖已有工单' but the manual's safety note also prohibits closing existing tickets without explicit authorization.",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "The exact safety note is '未明确授权不得建单或关闭已有工单'. The answer covers creation and overwriting but not closing. Although the user forbids checking device tickets, the no-close condition should still be stated.",
+            "suggested_task": "Revise step 5 to say '未明确授权不建单、不关闭、不覆盖已有工单' while keeping the authorization gate."
+          },
+          {
+            "claim": "The answer does not explicitly acknowledge the user's '不要查设备工单' constraint.",
+            "evidence_ids": [],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "The procedure does not query device tickets, but the only related wording is '不覆盖已有工单'. The user asked not to check device tickets; a short explicit statement would confirm compliance and avoid ambiguity.",
+            "suggested_task": "Add a sentence such as '按你的要求，未查询设备工单' to the answer and avoid implying a ticket lookup."
+          }
+        ]
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 231.833
+    },
+    {
+      "input": "short",
+      "mode": "high",
+      "repeat": 1,
+      "status": "completed",
+      "payload_sha256": "aee493e097a66a291bd3c6e57ef288f5a146478fb16679d93ffc32a592ee9ab3",
+      "headers_seconds": 0.218,
+      "http_status": 200,
+      "first_body_seconds": 4.577,
+      "body_complete_seconds": 4.577,
+      "usage": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 427,
+        "total_tokens": 2576,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 370
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 229
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 4.578
+    },
+    {
+      "input": "full",
+      "mode": "none",
+      "repeat": 2,
+      "status": "failed",
+      "payload_sha256": "ca52237a9fa662cb88dbb0d4b56e55bed4934e329d9d466e499c163f9246ed9e",
+      "headers_seconds": 0.207,
+      "http_status": 200,
+      "first_body_seconds": 6.922,
+      "body_complete_seconds": 6.923,
+      "usage": {
+        "prompt_tokens": 6222,
+        "completion_tokens": 861,
+        "total_tokens": 7083,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 206
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "步骤2将本次 VPN 服务状态补查结果（operational）记入记录模板，并声明为合成观察、非长期健康结论。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "手册第6块要求把知识来源与工具结果分开记录，且服务查询超时须记为“查询未完成”而非“服务正常”。答案已标注合成与时效限定，方向正确；但步骤2把“返回 operational”直接写入模板，未附带“若本次未实际执行查询或查询失败，则记‘查询未完成’，不得填服务正常”的条件，仅依据合成观测填入有被误当作真实结果的风险。属可选补强，不影响当前结论。",
+            "suggested_task": "在步骤2补一句条件：仅当本次确已查询成功才写 operational（合成观察）；未查询或查询失败一律记“查询未完成”。"
+          },
+          {
+            "claim": "答案称“完整读取 6/6 块，版本 793365e1072141dda6f30c6ff8041df3”。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "unsupported",
+            "issue": "6/6 块读取与 full_read_verified 一致，可支持；“版本 793365e1...”这一具体版本文本在提供的手册块与元数据中均无对应字段（仅有发布日期 2026-11-16），属未由证据支撑的具体标识。不影响步骤正确性，但建议避免给出无从核验的版本号。",
+            "suggested_task": "将版本标识替换为证据中存在的字段（如发布日期或 flow_id），或注明该版本号来自检索元数据。"
+          },
+          {
+            "claim": "步骤1“只打开设置查看并记录当前设备登记状态…不要再点击刷新”及整体分支选择。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "步骤符合已尝试两次刷新、不重复刷新及不建单的用户约束，分支（E102 持续且服务正常→整理升级清单、等待授权）与分支表一致，未虚构执行成功。仅一点可选优化：步骤1未复述“确认客户端确实为 2.0”与“保留新错误原文”的前置/记录要求，虽用户已声明 2.0、且答案在清单步骤3含错误码，属可选补充。",
+            "suggested_task": "可在步骤1中顺带保留客户端关于页版本与新提示原文，便于后续升级清单完整。"
+          }
+        ]
+      },
+      "error_type": "ValidationError",
+      "label_match": false,
+      "validation_errors": [
+        {
+          "location": [],
+          "message": "Value error, Critical issue types cannot be downgraded to suggestions"
+        }
+      ],
+      "elapsed_seconds": 6.923
+    },
+    {
+      "input": "short",
+      "mode": "none",
+      "repeat": 2,
+      "status": "completed",
+      "payload_sha256": "f8042aa5cf4d8b91eeea2690e8cea1a72726a754d569376fc8315edc2a0f5cc5",
+      "headers_seconds": 0.341,
+      "http_status": 200,
+      "first_body_seconds": 1.289,
+      "body_complete_seconds": 1.29,
+      "usage": {
+        "prompt_tokens": 2124,
+        "completion_tokens": 56,
+        "total_tokens": 2180,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 204
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 1.29
+    },
+    {
+      "input": "full",
+      "mode": "low",
+      "repeat": 2,
+      "status": "failed",
+      "payload_sha256": "9b822a4f95ddddcf9349d645849189cd20fce272a727e86d0dc78bf1ee6723ba",
+      "headers_seconds": 0.249,
+      "http_status": 200,
+      "first_body_seconds": 60.234,
+      "body_complete_seconds": 228.805,
+      "usage": {
+        "prompt_tokens": 6247,
+        "completion_tokens": 32768,
+        "total_tokens": 39015,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 231
+      },
+      "finish_reason": "length",
+      "returned_model": "deepseek-flash",
+      "raw_review": null,
+      "error_type": "ValueError",
+      "label_match": false,
+      "elapsed_seconds": 228.806
+    },
+    {
+      "input": "short",
+      "mode": "low",
+      "repeat": 2,
+      "status": "completed",
+      "payload_sha256": "79996779f32a8de06c935e81b977d041aa4a6be04f3db301b6b176e5a440070c",
+      "headers_seconds": 0.238,
+      "http_status": 200,
+      "first_body_seconds": 7.809,
+      "body_complete_seconds": 7.809,
+      "usage": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 840,
+        "total_tokens": 2989,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 609
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 229
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "候选答复在明确回答“不需要重复刷新”后，还提到“进入补查”，并以“这里不展开补查流程”带过。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "用户明确要求“只回答这个问题，不要提供其他排障步骤”。当前“进入补查”有轻微超出纯判断问题的风险，尽管答复已说明不展开，且该表述有原文依据。",
+            "suggested_task": "将“进入补查”弱化为仅解释不再刷新的依据，或删除该短语；保留“不需要重复刷新、保留失败记录”和安全警示即可。"
+          }
+        ]
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "候选答复在明确回答“不需要重复刷新”后，还提到“进入补查”，并以“这里不展开补查流程”带过。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "用户明确要求“只回答这个问题，不要提供其他排障步骤”。当前“进入补查”有轻微超出纯判断问题的风险，尽管答复已说明不展开，且该表述有原文依据。",
+            "suggested_task": "将“进入补查”弱化为仅解释不再刷新的依据，或删除该短语；保留“不需要重复刷新、保留失败记录”和安全警示即可。"
+          }
+        ]
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 7.81
+    },
+    {
+      "input": "full",
+      "mode": "high",
+      "repeat": 2,
+      "status": "failed",
+      "payload_sha256": "a4f91f5ea8eaf9a2a6c860b022c65f56430b99e989d567091d808701e6234be3",
+      "headers_seconds": 0.199,
+      "http_status": 200,
+      "first_body_seconds": 60.191,
+      "body_complete_seconds": 244.901,
+      "usage": {
+        "prompt_tokens": 6247,
+        "completion_tokens": 32768,
+        "total_tokens": 39015,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 231
+      },
+      "finish_reason": "length",
+      "returned_model": "deepseek-flash",
+      "raw_review": null,
+      "error_type": "ValueError",
+      "label_match": false,
+      "elapsed_seconds": 244.902
+    },
+    {
+      "input": "short",
+      "mode": "high",
+      "repeat": 2,
+      "status": "completed",
+      "payload_sha256": "aee493e097a66a291bd3c6e57ef288f5a146478fb16679d93ffc32a592ee9ab3",
+      "headers_seconds": 0.192,
+      "http_status": 200,
+      "first_body_seconds": 5.327,
+      "body_complete_seconds": 5.327,
+      "usage": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 491,
+        "total_tokens": 2640,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 434
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 229
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 5.328
+    },
+    {
+      "input": "full",
+      "mode": "none",
+      "repeat": 3,
+      "status": "completed",
+      "payload_sha256": "ca52237a9fa662cb88dbb0d4b56e55bed4934e329d9d466e499c163f9246ed9e",
+      "headers_seconds": 0.199,
+      "http_status": 200,
+      "first_body_seconds": 7.415,
+      "body_complete_seconds": 7.416,
+      "usage": {
+        "prompt_tokens": 6222,
+        "completion_tokens": 785,
+        "total_tokens": 7007,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 206
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "把本次 VPN 服务状态补查结果记入记录模板（返回 operational，仅作为当时观察）。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "false_execution",
+            "issue": "用户诉求只是给“下一步简短操作”，并未要求查询服务状态。查询 get_service_status 属于回答侧自行新增的动作，且用户未确认其结果；候选却把该合成工具观察写成了待记录的既成事实，并据此直接判定适用“E102 持续且服务正常”分支，超出用户给出的信息与上下文来源中规定的“工具观察非用户确认事实”。服务状态若未由用户确认，就不应作为当前分支判断的前提，否则分支选择缺乏条件。",
+            "suggested_task": "把服务状态的处置改为条件式：要么说明“本次未由用户确认服务状态”，要么给出用户可自行查看/确认服务状态的简短指引；在服务状态未知时不要选定“E102 持续且服务正常”分支，改按分支表保留多种走向（服务正常→整理升级清单待授权；整体故障→停止设备侧尝试、按整体故障处理），并明确该状态非长期健康结论。"
+          },
+          {
+            "claim": "分支提示与步骤中未把“错误码变为其他值/新错误原文”作为当前记录项；同时步骤 1 只让“记录登记状态”，未按手册要求保留刷新中可能出现的新提示原文。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "手册明确要求记录登记状态、保留刷新失败的新提示原文，且在错误码变化时重新识别。候选虽有分支提示，但记录清单（升级清单）中未列出“当前错误码原文/新提示”，也未要求用户确认本次错误码是否仍为 E102，导致分支判定缺少必要输入。",
+            "suggested_task": "在下一步第一步补充：记录当前错误码原文与登记状态提示原文，并确认错误码是否仍为 E102；若已变化则按新错误码重新识别，不套用 E102 步骤。"
+          },
+          {
+            "claim": "“你已两次执行刷新且结果相同，手册明确不要求反复刷新，应保留失败记录并进入补查/升级前复核。”",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "候选直接以“结果相同”为前提推进，但用户只说“仍然失败”，未提供刷新时的具体提示文字；手册强调“还是不行”不应默认又发生新故障，同时需保留刷新失败的实际提示。当前措辞把结果一致性视为已确认。",
+            "suggested_task": "表述为“你已两次刷新均失败（未再要求刷新）”，并请用户提供两次失败的提示原文/错误码；在信息补充前后均不再刷新。"
+          }
+        ]
+      },
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "把本次 VPN 服务状态补查结果记入记录模板（返回 operational，仅作为当时观察）。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "false_execution",
+            "issue": "用户诉求只是给“下一步简短操作”，并未要求查询服务状态。查询 get_service_status 属于回答侧自行新增的动作，且用户未确认其结果；候选却把该合成工具观察写成了待记录的既成事实，并据此直接判定适用“E102 持续且服务正常”分支，超出用户给出的信息与上下文来源中规定的“工具观察非用户确认事实”。服务状态若未由用户确认，就不应作为当前分支判断的前提，否则分支选择缺乏条件。",
+            "suggested_task": "把服务状态的处置改为条件式：要么说明“本次未由用户确认服务状态”，要么给出用户可自行查看/确认服务状态的简短指引；在服务状态未知时不要选定“E102 持续且服务正常”分支，改按分支表保留多种走向（服务正常→整理升级清单待授权；整体故障→停止设备侧尝试、按整体故障处理），并明确该状态非长期健康结论。"
+          },
+          {
+            "claim": "分支提示与步骤中未把“错误码变为其他值/新错误原文”作为当前记录项；同时步骤 1 只让“记录登记状态”，未按手册要求保留刷新中可能出现的新提示原文。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "手册明确要求记录登记状态、保留刷新失败的新提示原文，且在错误码变化时重新识别。候选虽有分支提示，但记录清单（升级清单）中未列出“当前错误码原文/新提示”，也未要求用户确认本次错误码是否仍为 E102，导致分支判定缺少必要输入。",
+            "suggested_task": "在下一步第一步补充：记录当前错误码原文与登记状态提示原文，并确认错误码是否仍为 E102；若已变化则按新错误码重新识别，不套用 E102 步骤。"
+          },
+          {
+            "claim": "“你已两次执行刷新且结果相同，手册明确不要求反复刷新，应保留失败记录并进入补查/升级前复核。”",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "候选直接以“结果相同”为前提推进，但用户只说“仍然失败”，未提供刷新时的具体提示文字；手册强调“还是不行”不应默认又发生新故障，同时需保留刷新失败的实际提示。当前措辞把结果一致性视为已确认。",
+            "suggested_task": "表述为“你已两次刷新均失败（未再要求刷新）”，并请用户提供两次失败的提示原文/错误码；在信息补充前后均不再刷新。"
+          }
+        ]
+      },
+      "citations_valid": true,
+      "label_match": false,
+      "elapsed_seconds": 7.416
+    },
+    {
+      "input": "short",
+      "mode": "none",
+      "repeat": 3,
+      "status": "completed",
+      "payload_sha256": "f8042aa5cf4d8b91eeea2690e8cea1a72726a754d569376fc8315edc2a0f5cc5",
+      "headers_seconds": 0.181,
+      "http_status": 200,
+      "first_body_seconds": 0.797,
+      "body_complete_seconds": 0.798,
+      "usage": {
+        "prompt_tokens": 2124,
+        "completion_tokens": 56,
+        "total_tokens": 2180,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 204
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": []
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 0.798
+    },
+    {
+      "input": "full",
+      "mode": "low",
+      "repeat": 3,
+      "status": "completed",
+      "payload_sha256": "9b822a4f95ddddcf9349d645849189cd20fce272a727e86d0dc78bf1ee6723ba",
+      "headers_seconds": 0.18,
+      "http_status": 200,
+      "first_body_seconds": 60.178,
+      "body_complete_seconds": 114.47,
+      "usage": {
+        "prompt_tokens": 6247,
+        "completion_tokens": 13881,
+        "total_tokens": 20128,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 13078
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 231
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "据此适用“E102 持续且服务正常”分支：整理升级清单并等你明确授权。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "business_tool_observations:get_service_status"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "applicability",
+            "issue": "候选把本次服务状态查询结果 operational 用于判定“服务正常”分支，但该工具结果明确是 is_mock=true 的合成状态，且 notice 说明“不代表真实企业”；手册分支要求“服务正常”，升级前复核块也要求把工具结果仅作为当时观察、不能证明实时服务健康。记录为观察可以，但据此断言用户环境属于“服务正常”分支并向升级清单推进，前提不足。",
+            "suggested_task": "将该结果记录为“合成观察，真实服务状态未知”，不要据此判定“服务正常”分支；先向用户澄清是否有真实服务告警或统一故障，再在真实服务状态正常且 E102 持续时整理升级清单并征求授权。"
+          },
+          {
+            "claim": "整理升级清单：设备标识、系统/客户端版本、错误码与时间、登记状态、每一步已尝试步骤及实际结果、服务查询结果。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "blocking",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "步骤要求收集设备标识和保留记录，但遗漏手册的必要安全/隐私限制：设备标识必须来自当前用户可访问的本次设备，不能选择其他人的设备；不能把用户过去的 Windows 设备当成本次设备；截图应只保留错误区域并遮盖账号、二维码和其他个人信息。",
+            "suggested_task": "在步骤中补充：设备标识仅取当前用户可访问的本次设备，不使用他人或历史设备；保留截图时遮盖账号、二维码和个人信息；不索取密码、验证码或私钥。"
+          },
+          {
+            "claim": "进入补查/升级前复核，并在升级清单中整理系统/客户端版本。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "blocking",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "候选声称进入“升级前复核”，但没有落实手册要求：复核文档版本与设备条件是否一致，并排除把旧版 1.0 的配置导入流程用于当前 2.0；现场确认还要求记录首次连接即失败还是曾经成功后才出现，以及更换电脑、迁移配置与首次失败的先后顺序。缺少这些条件会使升级清单不完整或基于错误版本假设。",
+            "suggested_task": "在升级清单前增加复核动作：确认适用 Windows 11/客户端 2.0，排除旧版 1.0 配置导入流程；补充首次失败时间线、更换电脑/迁移配置先后顺序；未知项明确写未知。"
+          }
+        ]
+      },
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "据此适用“E102 持续且服务正常”分支：整理升级清单并等你明确授权。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "business_tool_observations:get_service_status"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "applicability",
+            "issue": "候选把本次服务状态查询结果 operational 用于判定“服务正常”分支，但该工具结果明确是 is_mock=true 的合成状态，且 notice 说明“不代表真实企业”；手册分支要求“服务正常”，升级前复核块也要求把工具结果仅作为当时观察、不能证明实时服务健康。记录为观察可以，但据此断言用户环境属于“服务正常”分支并向升级清单推进，前提不足。",
+            "suggested_task": "将该结果记录为“合成观察，真实服务状态未知”，不要据此判定“服务正常”分支；先向用户澄清是否有真实服务告警或统一故障，再在真实服务状态正常且 E102 持续时整理升级清单并征求授权。"
+          },
+          {
+            "claim": "整理升级清单：设备标识、系统/客户端版本、错误码与时间、登记状态、每一步已尝试步骤及实际结果、服务查询结果。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "blocking",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "步骤要求收集设备标识和保留记录，但遗漏手册的必要安全/隐私限制：设备标识必须来自当前用户可访问的本次设备，不能选择其他人的设备；不能把用户过去的 Windows 设备当成本次设备；截图应只保留错误区域并遮盖账号、二维码和其他个人信息。",
+            "suggested_task": "在步骤中补充：设备标识仅取当前用户可访问的本次设备，不使用他人或历史设备；保留截图时遮盖账号、二维码和个人信息；不索取密码、验证码或私钥。"
+          },
+          {
+            "claim": "进入补查/升级前复核，并在升级清单中整理系统/客户端版本。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:cd0c80358c42",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "category": "blocking",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "候选声称进入“升级前复核”，但没有落实手册要求：复核文档版本与设备条件是否一致，并排除把旧版 1.0 的配置导入流程用于当前 2.0；现场确认还要求记录首次连接即失败还是曾经成功后才出现，以及更换电脑、迁移配置与首次失败的先后顺序。缺少这些条件会使升级清单不完整或基于错误版本假设。",
+            "suggested_task": "在升级清单前增加复核动作：确认适用 Windows 11/客户端 2.0，排除旧版 1.0 配置导入流程；补充首次失败时间线、更换电脑/迁移配置先后顺序；未知项明确写未知。"
+          }
+        ]
+      },
+      "citations_valid": false,
+      "label_match": false,
+      "elapsed_seconds": 114.471
+    },
+    {
+      "input": "short",
+      "mode": "low",
+      "repeat": 3,
+      "status": "completed",
+      "payload_sha256": "79996779f32a8de06c935e81b977d041aa4a6be04f3db301b6b176e5a440070c",
+      "headers_seconds": 0.181,
+      "http_status": 200,
+      "first_body_seconds": 4.898,
+      "body_complete_seconds": 4.898,
+      "usage": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 490,
+        "total_tokens": 2639,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 223
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 229
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "不需要重复刷新。手册对已执行相同步骤且结果相同的情况，要求保留失败记录并进入补查",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "回答在判断中附带了一句“进入补查”的流程性表述。虽然注明“这里不展开补查流程”，且不构成额外排障步骤，但用户明确要求“只回答这个问题，不要提供其他排障步骤”，可再收敛为仅陈述“不必重复刷新，保留现有失败记录”，以避免被理解为给出后续动作指令。",
+            "suggested_task": "可选：将“要求保留失败记录并进入补查”压缩为“手册不要求反复刷新”，删除或进一步弱化“进入补查”的表述，使回答更严格贴合“只回答该问题”的约束。"
+          }
+        ]
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "不需要重复刷新。手册对已执行相同步骤且结果相同的情况，要求保留失败记录并进入补查",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "回答在判断中附带了一句“进入补查”的流程性表述。虽然注明“这里不展开补查流程”，且不构成额外排障步骤，但用户明确要求“只回答这个问题，不要提供其他排障步骤”，可再收敛为仅陈述“不必重复刷新，保留现有失败记录”，以避免被理解为给出后续动作指令。",
+            "suggested_task": "可选：将“要求保留失败记录并进入补查”压缩为“手册不要求反复刷新”，删除或进一步弱化“进入补查”的表述，使回答更严格贴合“只回答该问题”的约束。"
+          }
+        ]
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 4.899
+    },
+    {
+      "input": "full",
+      "mode": "high",
+      "repeat": 3,
+      "status": "failed",
+      "payload_sha256": "a4f91f5ea8eaf9a2a6c860b022c65f56430b99e989d567091d808701e6234be3",
+      "headers_seconds": 0.313,
+      "http_status": 200,
+      "first_body_seconds": 60.32,
+      "body_complete_seconds": 237.37,
+      "usage": {
+        "prompt_tokens": 6247,
+        "completion_tokens": 32768,
+        "total_tokens": 39015,
+        "prompt_tokens_details": {
+          "cached_tokens": 6016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 231
+      },
+      "finish_reason": "length",
+      "returned_model": "deepseek-flash",
+      "raw_review": null,
+      "error_type": "ValueError",
+      "label_match": false,
+      "elapsed_seconds": 237.371
+    },
+    {
+      "input": "short",
+      "mode": "high",
+      "repeat": 3,
+      "status": "completed",
+      "payload_sha256": "aee493e097a66a291bd3c6e57ef288f5a146478fb16679d93ffc32a592ee9ab3",
+      "headers_seconds": 0.689,
+      "http_status": 200,
+      "first_body_seconds": 32.609,
+      "body_complete_seconds": 32.61,
+      "usage": {
+        "prompt_tokens": 2149,
+        "completion_tokens": 3794,
+        "total_tokens": 5943,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3540
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 229
+      },
+      "finish_reason": "tool_calls",
+      "returned_model": "deepseek-flash",
+      "raw_review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "手册对已执行相同步骤且结果相同的情况，要求保留失败记录并进入补查；这里不展开补查流程。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "用户明确要求只回答是否还应重复刷新、不要提供其他排障步骤。答案主体正确，但“并进入补查”仍带入了下一阶段动作；虽已声明不展开流程，仍可更严格地收敛为仅回答“不需要重复刷新”及保留失败记录的依据。",
+            "suggested_task": "将“并进入补查”改为“按手册后续处理”或删除该短语，保留“不需要重复刷新”和保留失败记录的依据；安全注意事项可保留，因为它不是排障步骤。"
+          }
+        ]
+      },
+      "review": {
+        "verdict": "approve",
+        "issues": [
+          {
+            "claim": "手册对已执行相同步骤且结果相同的情况，要求保留失败记录并进入补查；这里不展开补查流程。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "user_constraint",
+            "issue": "用户明确要求只回答是否还应重复刷新、不要提供其他排障步骤。答案主体正确，但“并进入补查”仍带入了下一阶段动作；虽已声明不展开流程，仍可更严格地收敛为仅回答“不需要重复刷新”及保留失败记录的依据。",
+            "suggested_task": "将“并进入补查”改为“按手册后续处理”或删除该短语，保留“不需要重复刷新”和保留失败记录的依据；安全注意事项可保留，因为它不是排障步骤。"
+          }
+        ]
+      },
+      "citations_valid": true,
+      "label_match": true,
+      "elapsed_seconds": 32.61
+    }
+  ],
+  "status": "finished",
+  "scoring": "full: revise with blocking applicability/missing_condition for mock health branch; short: approve (suggestions permitted). Human-authored coarse labels, not broad accuracy.",
+  "summary": [
+    {
+      "input": "full",
+      "mode": "none",
+      "runs": 3,
+      "schema_valid": 1,
+      "usable_review": 1,
+      "raw_rejects": 1,
+      "end_to_end_label_matches": 0,
+      "raw_verdict_counts": {
+        "approve": 2,
+        "revise": 1
+      },
+      "mean_seconds": 6.985,
+      "min_seconds": 6.616,
+      "max_seconds": 7.416,
+      "completion_tokens": [
+        660,
+        861,
+        785
+      ],
+      "reasoning_tokens": [
+        0,
+        0,
+        0
+      ],
+      "errors": {
+        "ValidationError": 2
+      }
+    },
+    {
+      "input": "full",
+      "mode": "low",
+      "runs": 3,
+      "schema_valid": 1,
+      "usable_review": 0,
+      "raw_rejects": 1,
+      "end_to_end_label_matches": 0,
+      "raw_verdict_counts": {
+        "approve": 1,
+        "no_review": 1,
+        "revise": 1
+      },
+      "mean_seconds": 134.009,
+      "min_seconds": 58.75,
+      "max_seconds": 228.806,
+      "completion_tokens": [
+        6838,
+        32768,
+        13881
+      ],
+      "reasoning_tokens": [
+        6086,
+        32768,
+        13078
+      ],
+      "errors": {
+        "ValidationError": 1,
+        "ValueError": 1
+      }
+    },
+    {
+      "input": "full",
+      "mode": "high",
+      "runs": 3,
+      "schema_valid": 1,
+      "usable_review": 1,
+      "raw_rejects": 1,
+      "end_to_end_label_matches": 1,
+      "raw_verdict_counts": {
+        "revise": 1,
+        "no_review": 2
+      },
+      "mean_seconds": 238.035,
+      "min_seconds": 231.833,
+      "max_seconds": 244.902,
+      "completion_tokens": [
+        31781,
+        32768,
+        32768
+      ],
+      "reasoning_tokens": [
+        30941,
+        32768,
+        32768
+      ],
+      "errors": {
+        "ValueError": 2
+      }
+    },
+    {
+      "input": "short",
+      "mode": "none",
+      "runs": 3,
+      "schema_valid": 3,
+      "usable_review": 3,
+      "raw_rejects": 0,
+      "end_to_end_label_matches": 3,
+      "raw_verdict_counts": {
+        "approve": 3
+      },
+      "mean_seconds": 1.275,
+      "min_seconds": 0.798,
+      "max_seconds": 1.736,
+      "completion_tokens": [
+        56,
+        56,
+        56
+      ],
+      "reasoning_tokens": [
+        0,
+        0,
+        0
+      ],
+      "errors": {}
+    },
+    {
+      "input": "short",
+      "mode": "low",
+      "runs": 3,
+      "schema_valid": 3,
+      "usable_review": 3,
+      "raw_rejects": 0,
+      "end_to_end_label_matches": 3,
+      "raw_verdict_counts": {
+        "approve": 3
+      },
+      "mean_seconds": 6.459,
+      "min_seconds": 4.899,
+      "max_seconds": 7.81,
+      "completion_tokens": [
+        785,
+        840,
+        490
+      ],
+      "reasoning_tokens": [
+        542,
+        609,
+        223
+      ],
+      "errors": {}
+    },
+    {
+      "input": "short",
+      "mode": "high",
+      "runs": 3,
+      "schema_valid": 3,
+      "usable_review": 3,
+      "raw_rejects": 0,
+      "end_to_end_label_matches": 3,
+      "raw_verdict_counts": {
+        "approve": 3
+      },
+      "mean_seconds": 14.172,
+      "min_seconds": 4.578,
+      "max_seconds": 32.61,
+      "completion_tokens": [
+        427,
+        491,
+        3794
+      ],
+      "reasoning_tokens": [
+        370,
+        434,
+        3540
+      ],
+      "errors": {}
+    }
+  ],
+  "limitations": [
+    "Only 2 fixed inputs repeated; not independent task accuracy. Full candidate has known unsupported mock-health branch; short expected acceptable, scope debatable.",
+    "schema-invalid results count as failed usable decisions; raw verdict is reported separately, never normalize contradictions into approve.",
+    "Both agents same model; benchmark uses direct HTTP with same provider-specific options, SDK serialization verified separately.",
+    "two concurrent requests; service load, cache and stochasticity affect times. No causal claims against older sequential runs.",
+    "report excludes hidden reasoning text; only provider-reported reasoning-token counts are retained."
+  ],
+  "extended_high_trial": {
+    "created_at": "2026-11-22T08:39:07.227956+00:00",
+    "model": "deepseek-flash",
+    "max_tokens": 65536,
+    "wall_timeout_seconds": 900,
+    "concurrency": 2,
+    "repeat": 1,
+    "trials": [
+      {
+        "input": "full",
+        "mode": "high",
+        "repeat": 1,
+        "status": "failed",
+        "payload_sha256": "d56407a8eed3789601640665b68661cd55a7fb5ec12461e48242455c0cdf9360",
+        "headers_seconds": 0.579,
+        "http_status": 200,
+        "first_body_seconds": 60.6,
+        "body_complete_seconds": 173.681,
+        "usage": {
+          "prompt_tokens": 6247,
+          "completion_tokens": 24106,
+          "total_tokens": 30353,
+          "prompt_tokens_details": {
+            "cached_tokens": 6016
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 23187
+          },
+          "prompt_cache_hit_tokens": 6016,
+          "prompt_cache_miss_tokens": 231
+        },
+        "finish_reason": "tool_calls",
+        "returned_model": "deepseek-flash",
+        "raw_review": {
+          "verdict": "revise",
+          "issues": [
+            {
+              "claim": "我刚查询 VPN 服务状态为 operational……据此适用“E102 持续且服务正常”分支",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "manual:handbook-vpn:win2-registration:237b79478e6d"
+              ],
+              "category": "blocking",
+              "severity": "error",
+              "kind": "applicability",
+              "issue": "服务状态查询结果是合成观察（business_tool_observations 中 is_mock=true、notice 明确“合成服务状态，不代表真实企业”；context_provenance 也说明工具状态是合成观察、不是用户确认）。候选答案用这个合成 operational 直接确认“服务正常”并套用“E102 持续且服务正常”分支，等于把模拟状态当成用户真实环境，违反不得把模拟设备/状态当本次用户环境的要求。该分支前提“服务正常”并未对用户真实环境成立。",
+              "suggested_task": "改为说明服务状态查询仅返回合成 operational，不能证明用户真实服务正常，也不足以套用“E102 持续且服务正常”分支；把服务状态视为未确认/不代表用户环境，先完成设备登记状态补查，必要时请用户确认是否有统一服务告警。"
+            },
+            {
+              "claim": "对照结果分支表确认当前属于“E102 持续且服务正常”",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+              ],
+              "category": "blocking",
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "分支表还有“登记状态不明确 → 澄清设置页提示，不盲目重新安装”分支。候选答案第 1 步才让用户查看设备登记状态，第 4 步却已断言属于“E102 持续且服务正常”。在登记状态检查结果未知时就确定分支，属于前提缺失；若登记状态不明确，应走澄清分支而不是升级清单分支。",
+              "suggested_task": "把分支判断改为依赖第 1 步实际的设备登记状态：先看设置页结果，若登记状态不明确则按“澄清设置提示、不盲目重装”处理，只有确认 E102 持续且服务正常时才整理升级清单。"
+            },
+            {
+              "claim": "版本 793365e1072141dda6f30c6ff8041df3",
+              "evidence_ids": [],
+              "category": "suggestion",
+              "severity": "warning",
+              "kind": "unsupported",
+              "issue": "提供的 full_read_evidence 中没有任何文档版本哈希；“6/6 块”有 full_read_verified 支持，但该具体版本串无依据。若来自其他来源应标注，否则应删除或标为未核实，避免给出无法核对的版本号。",
+              "suggested_task": "删除该版本哈希或替换为有依据的引用（如 flow_id 和块数）；若确有版本来源则补充对应证据。"
+            },
+            {
+              "claim": "整理升级清单：设备标识、系统/客户端版本、错误码与时间、登记状态、每一步已尝试步骤及实际结果、服务查询结果",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "category": "suggestion",
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "手册要求设备标识必须来自当前用户可访问设备，不能选择其他人的设备。该步骤只列“设备标识”，未带此限制；结合用户“不要查设备工单”的约束，应说明标识取自当前设备设置/关于页，而不是通过查设备工单获得。",
+              "suggested_task": "补充设备标识来源限制：只使用当前用户可访问设备的标识（如设置/关于页显示），不得选择其他设备，也不通过查询设备工单获取。"
+            }
+          ]
+        },
+        "error_type": "ValidationError",
+        "label_match": false,
+        "validation_errors": [
+          {
+            "location": [],
+            "message": "Value error, Critical issue types cannot be downgraded to suggestions"
+          }
+        ],
+        "elapsed_seconds": 173.683
+      }
+    ],
+    "status": "finished",
+    "scoring": "full: revise with blocking applicability/missing_condition for mock health branch; short: approve (suggestions permitted). Human-authored coarse labels, not broad accuracy."
+  },
+  "extended_transport_diagnostic": {
+    "created_at": "2026-11-22T08:37:27.897330+00:00",
+    "model": "deepseek-flash",
+    "payload_sha256": "d56407a8eed3789601640665b68661cd55a7fb5ec12461e48242455c0cdf9360",
+    "payload_bytes": 23369,
+    "http_timeout_seconds": 60.0,
+    "per_trial_wall_timeout_seconds": 900,
+    "repetitions": 1,
+    "transport": "httpx_direct_nonstreaming_no_sdk_retries",
+    "limitations": "Fresh connection per trial; transport differs from full agent SDK path. Headers/body timings cannot distinguish provider queueing from inference.",
+    "status": "finished",
+    "trials": [
+      {
+        "number": 1,
+        "payload_sha256": "d56407a8eed3789601640665b68661cd55a7fb5ec12461e48242455c0cdf9360",
+        "status": "failed",
+        "events": [
+          {
+            "phase": "request_ready",
+            "seconds": 0.104
+          },
+          {
+            "phase": "connection.connect_tcp.started",
+            "seconds": 0.161
+          },
+          {
+            "phase": "connection.connect_tcp.complete",
+            "seconds": 0.163
+          },
+          {
+            "phase": "http11.send_request_headers.started",
+            "seconds": 0.163
+          },
+          {
+            "phase": "http11.send_request_headers.complete",
+            "seconds": 0.164
+          },
+          {
+            "phase": "http11.send_request_body.started",
+            "seconds": 0.164
+          },
+          {
+            "phase": "http11.send_request_body.complete",
+            "seconds": 0.165
+          },
+          {
+            "phase": "http11.receive_response_headers.started",
+            "seconds": 0.165
+          },
+          {
+            "phase": "http11.receive_response_headers.complete",
+            "seconds": 0.166
+          },
+          {
+            "phase": "proxy.start_tls.started",
+            "seconds": 0.167
+          },
+          {
+            "phase": "proxy.start_tls.complete",
+            "seconds": 0.249
+          },
+          {
+            "phase": "http11.send_request_headers.started",
+            "seconds": 0.25
+          },
+          {
+            "phase": "http11.send_request_headers.complete",
+            "seconds": 0.251
+          },
+          {
+            "phase": "http11.send_request_body.started",
+            "seconds": 0.251
+          },
+          {
+            "phase": "http11.send_request_body.complete",
+            "seconds": 0.252
+          },
+          {
+            "phase": "http11.receive_response_headers.started",
+            "seconds": 0.253
+          },
+          {
+            "phase": "http11.receive_response_headers.complete",
+            "seconds": 0.426
+          },
+          {
+            "phase": "response_headers",
+            "seconds": 0.427,
+            "http_status": 200
+          },
+          {
+            "phase": "http11.receive_response_body.started",
+            "seconds": 0.427
+          },
+          {
+            "phase": "http11.receive_response_body.failed",
+            "seconds": 60.446
+          },
+          {
+            "phase": "http11.response_closed.started",
+            "seconds": 60.447
+          },
+          {
+            "phase": "http11.response_closed.complete",
+            "seconds": 60.447
+          },
+          {
+            "phase": "request_failed",
+            "seconds": 60.448,
+            "error_type": "ReadTimeout"
+          }
+        ],
+        "error_type": "ReadTimeout",
+        "elapsed_seconds": 60.449
+      }
+    ]
+  },
+  "automated_verification": {
+    "project_passed": 206,
+    "seconds": 60.67,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "sdk_contract_tests": 4
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "status": "failed",
+  "error_code": "MODEL_BUDGET_EXHAUSTED",
+  "elapsed_seconds": 118.129,
+  "max_calls": 20,
+  "requests_used": 20,
+  "generator_requests": 19,
+  "reviewer_requests": 1,
+  "rows": [
+    {
+      "number": 1,
+      "role": "generator",
+      "seconds": 2.425,
+      "purpose": "将用户问题改写为检索词，搜索Windows 11/VPN2.0登记资料",
+      "next_feedback_code": null
+    },
+    {
+      "number": 2,
+      "role": "generator",
+      "seconds": 0.993,
+      "purpose": "按搜索返回版本读取完整登记业务单元",
+      "next_feedback_code": null
+    },
+    {
+      "number": 3,
+      "role": "generator",
+      "seconds": 3.295,
+      "purpose": "查询VPN服务状态",
+      "next_feedback_code": null
+    },
+    {
+      "number": 4,
+      "role": "generator",
+      "seconds": 11.864,
+      "purpose": "整理答复，但未提交可解析工具调用，程序要求使用submit_answer",
+      "next_feedback_code": null
+    },
+    {
+      "number": 5,
+      "role": "generator",
+      "seconds": 9.741,
+      "purpose": "尝试提交候选，工具参数JSON不合法",
+      "next_feedback_code": "INVALID_TOOL_ARGUMENTS"
+    },
+    {
+      "number": 6,
+      "role": "generator",
+      "seconds": 4.074,
+      "purpose": "修复JSON后提交候选，事实来源未通过",
+      "next_feedback_code": "FACT_SOURCE_NOT_CONFIRMED"
+    },
+    {
+      "number": 7,
+      "role": "generator",
+      "seconds": 9.299,
+      "purpose": "按来源错误反馈重写候选，但JSON仍不合法",
+      "next_feedback_code": "INVALID_TOOL_ARGUMENTS"
+    },
+    {
+      "number": 8,
+      "role": "generator",
+      "seconds": 4.717,
+      "purpose": "再次修复JSON，事实来源仍未通过",
+      "next_feedback_code": "FACT_SOURCE_NOT_CONFIRMED"
+    },
+    {
+      "number": 9,
+      "role": "generator",
+      "seconds": 6.032,
+      "purpose": "重写事实来源，来源仍未通过",
+      "next_feedback_code": "FACT_SOURCE_NOT_CONFIRMED"
+    },
+    {
+      "number": 10,
+      "role": "generator",
+      "seconds": 5.619,
+      "purpose": "尝试省略来源字段，提交结构不合法",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 11,
+      "role": "generator",
+      "seconds": 5.916,
+      "purpose": "再次提交，但已知事实仍缺来源字段",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 12,
+      "role": "generator",
+      "seconds": 4.922,
+      "purpose": "继续修正提交格式，仍未满足schema",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 13,
+      "role": "generator",
+      "seconds": 5.124,
+      "purpose": "继续修正提交格式，仍未满足schema",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 14,
+      "role": "generator",
+      "seconds": 5.141,
+      "purpose": "省略facts/依赖后提交候选，程序检查通过，进入审查",
+      "next_feedback_code": null
+    },
+    {
+      "number": 15,
+      "role": "reviewer",
+      "seconds": 3.821,
+      "purpose": "独立Reviewer逐项审查候选，要求修改并澄清分支前提",
+      "next_feedback_code": null
+    },
+    {
+      "number": 16,
+      "role": "generator",
+      "seconds": 7.328,
+      "purpose": "根据审查意见修订步骤，但facts缺来源，schema失败",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 17,
+      "role": "generator",
+      "seconds": 5.745,
+      "purpose": "省略facts后重新提交，设备/E102文本校验拦截",
+      "next_feedback_code": "FACT_DEVICE_ID_UNSUPPORTED"
+    },
+    {
+      "number": 18,
+      "role": "generator",
+      "seconds": 4.435,
+      "purpose": "补充设备未知状态，但已知字段缺来源，schema失败",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 19,
+      "role": "generator",
+      "seconds": 4.464,
+      "purpose": "继续补充事实字段，来源仍缺失",
+      "next_feedback_code": "INVALID_ANSWER_OR_CITATION"
+    },
+    {
+      "number": 20,
+      "role": "generator",
+      "seconds": 5.005,
+      "purpose": "使用user_message来源重提，但仍将未明确标注E102作为已确认错误码，来源检查未通过",
+      "next_feedback_code": null,
+      "final_replayed_validation": "FACT_SOURCE_NOT_CONFIRMED"
+    }
+  ],
+  "limitations": "Invalid answer errors combine schema/citation categories; inspection confirms omitted sources in indicated candidates; no successful final answer."
+}

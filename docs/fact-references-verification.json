@@ -1,0 +1,172 @@
+{
+  "status": "completed",
+  "total_seconds": 60.224,
+  "requests_used": 10,
+  "max_calls": 20,
+  "grounding": "reviewed_contextual_steps",
+  "fact_refs": [
+    "F-os-53d0a11553",
+    "F-client_version-81e405f67e"
+  ],
+  "fact_state": [
+    {
+      "field": "device_id",
+      "value": null,
+      "status": "unknown",
+      "source": null,
+      "user_values": [],
+      "observed_values": []
+    },
+    {
+      "field": "error_code",
+      "value": null,
+      "status": "unknown",
+      "source": null,
+      "user_values": [],
+      "observed_values": []
+    },
+    {
+      "field": "os",
+      "value": "Windows 11",
+      "status": "user_confirmed",
+      "source": "user_message",
+      "user_values": [
+        "Windows 11"
+      ],
+      "observed_values": []
+    },
+    {
+      "field": "client_version",
+      "value": "2.0",
+      "status": "user_confirmed",
+      "source": "user_message",
+      "user_values": [
+        "2.0"
+      ],
+      "observed_values": []
+    },
+    {
+      "field": "product",
+      "value": null,
+      "status": "unknown",
+      "source": null,
+      "user_values": [],
+      "observed_values": []
+    },
+    {
+      "field": "attempted_step",
+      "value": null,
+      "status": "unknown",
+      "source": null,
+      "user_values": [],
+      "observed_values": []
+    }
+  ],
+  "reviews": [
+    {
+      "attempt": 1,
+      "verdict": "revise",
+      "issue_count": 1
+    },
+    {
+      "attempt": 2,
+      "verdict": "approve",
+      "issue_count": 0
+    }
+  ],
+  "requests": [
+    {
+      "number": 1,
+      "role": "generator",
+      "seconds": 1.353,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 2,
+      "role": "generator",
+      "seconds": 1.062,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 3,
+      "role": "generator",
+      "seconds": 3.217,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 4,
+      "role": "generator",
+      "seconds": 8.875,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 5,
+      "role": "generator",
+      "seconds": 7.842,
+      "status": "completed",
+      "feedback_before_request": "FACT_DEVICE_ID_UNSUPPORTED",
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 6,
+      "role": "generator",
+      "seconds": 9.437,
+      "status": "completed",
+      "feedback_before_request": "FACT_DEVICE_ID_UNSUPPORTED",
+      "invalid_tool_calls": 1
+    },
+    {
+      "number": 7,
+      "role": "generator",
+      "seconds": 4.071,
+      "status": "completed",
+      "feedback_before_request": "INVALID_TOOL_ARGUMENTS",
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 8,
+      "role": "reviewer",
+      "seconds": 4.701,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 9,
+      "role": "generator",
+      "seconds": 4.652,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    },
+    {
+      "number": 10,
+      "role": "reviewer",
+      "seconds": 5.466,
+      "status": "completed",
+      "feedback_before_request": null,
+      "invalid_tool_calls": 0
+    }
+  ],
+  "previous": {
+    "used": 20,
+    "seconds": 118.129,
+    "status": "MODEL_BUDGET_EXHAUSTED"
+  },
+  "automated_verification": {
+    "passed": 244,
+    "seconds": 47.57,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "new_tests": 7
+  },
+  "limitations": "Single changed-model-output comparison, no broad success/accuracy claim. Device-value error detail improved after live test; offline targeted retest only."
+}

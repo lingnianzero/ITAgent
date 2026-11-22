@@ -1,0 +1,403 @@
+{
+  "created_at": "2026-11-22T06:43:14.312720+00:00",
+  "model": "deepseek-flash",
+  "payload_sha256": "2d7a826a986ef88157d8ab40fb225bc34333caf89cf97faa6d9316351e9a3941",
+  "payload_bytes": 21868,
+  "http_timeout_seconds": 60.0,
+  "per_trial_wall_timeout_seconds": 180,
+  "repetitions": 3,
+  "transport": "httpx_direct_nonstreaming_no_sdk_retries",
+  "limitations": "Fresh connection per trial; transport differs from full agent SDK path. Headers/body timings cannot distinguish provider queueing from inference.",
+  "status": "finished",
+  "frozen_input_provenance": {
+    "message_chars": 11789,
+    "historical_message_chars": 11789,
+    "same_message_length_as_historical": true,
+    "payload_sha256": "2d7a826a986ef88157d8ab40fb225bc34333caf89cf97faa6d9316351e9a3941",
+    "provenance": "reconstructed_from_saved_generator_tool_calls_and_current_unchanged_source; historical_raw_review_payload_not_saved; length_check_not_proof_of_byte_identity"
+  },
+  "trials": [
+    {
+      "number": 1,
+      "payload_sha256": "2d7a826a986ef88157d8ab40fb225bc34333caf89cf97faa6d9316351e9a3941",
+      "status": "completed",
+      "events": [
+        {
+          "phase": "request_ready",
+          "seconds": 0.093
+        },
+        {
+          "phase": "connection.connect_tcp.started",
+          "seconds": 0.145
+        },
+        {
+          "phase": "connection.connect_tcp.complete",
+          "seconds": 0.148
+        },
+        {
+          "phase": "http11.send_request_headers.started",
+          "seconds": 0.149
+        },
+        {
+          "phase": "http11.send_request_headers.complete",
+          "seconds": 0.15
+        },
+        {
+          "phase": "http11.send_request_body.started",
+          "seconds": 0.15
+        },
+        {
+          "phase": "http11.send_request_body.complete",
+          "seconds": 0.152
+        },
+        {
+          "phase": "http11.receive_response_headers.started",
+          "seconds": 0.153
+        },
+        {
+          "phase": "http11.receive_response_headers.complete",
+          "seconds": 0.154
+        },
+        {
+          "phase": "proxy.start_tls.started",
+          "seconds": 0.155
+        },
+        {
+          "phase": "proxy.start_tls.complete",
+          "seconds": 0.238
+        },
+        {
+          "phase": "http11.send_request_headers.started",
+          "seconds": 0.238
+        },
+        {
+          "phase": "http11.send_request_headers.complete",
+          "seconds": 0.239
+        },
+        {
+          "phase": "http11.send_request_body.started",
+          "seconds": 0.239
+        },
+        {
+          "phase": "http11.send_request_body.complete",
+          "seconds": 0.241
+        },
+        {
+          "phase": "http11.receive_response_headers.started",
+          "seconds": 0.241
+        },
+        {
+          "phase": "http11.receive_response_headers.complete",
+          "seconds": 0.391
+        },
+        {
+          "phase": "response_headers",
+          "seconds": 0.392,
+          "http_status": 200
+        },
+        {
+          "phase": "http11.receive_response_body.started",
+          "seconds": 0.392
+        },
+        {
+          "phase": "first_body_bytes",
+          "seconds": 60.382
+        },
+        {
+          "phase": "http11.receive_response_body.complete",
+          "seconds": 112.057
+        },
+        {
+          "phase": "http11.response_closed.started",
+          "seconds": 112.058
+        },
+        {
+          "phase": "http11.response_closed.complete",
+          "seconds": 112.059
+        },
+        {
+          "phase": "response_body_complete",
+          "seconds": 112.06,
+          "bytes": 105809
+        },
+        {
+          "phase": "json_parsed",
+          "seconds": 112.062
+        },
+        {
+          "phase": "review_schema_validated",
+          "seconds": 112.062
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5934,
+        "completion_tokens": 24000,
+        "total_tokens": 29934,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 22237
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 5678
+      },
+      "returned_model": "deepseek-flash",
+      "elapsed_seconds": 112.064,
+      "verdict": "revise",
+      "issue_count": 8
+    },
+    {
+      "number": 2,
+      "payload_sha256": "2d7a826a986ef88157d8ab40fb225bc34333caf89cf97faa6d9316351e9a3941",
+      "status": "completed",
+      "events": [
+        {
+          "phase": "request_ready",
+          "seconds": 0.087
+        },
+        {
+          "phase": "connection.connect_tcp.started",
+          "seconds": 0.089
+        },
+        {
+          "phase": "connection.connect_tcp.complete",
+          "seconds": 0.092
+        },
+        {
+          "phase": "http11.send_request_headers.started",
+          "seconds": 0.094
+        },
+        {
+          "phase": "http11.send_request_headers.complete",
+          "seconds": 0.095
+        },
+        {
+          "phase": "http11.send_request_body.started",
+          "seconds": 0.096
+        },
+        {
+          "phase": "http11.send_request_body.complete",
+          "seconds": 0.097
+        },
+        {
+          "phase": "http11.receive_response_headers.started",
+          "seconds": 0.098
+        },
+        {
+          "phase": "http11.receive_response_headers.complete",
+          "seconds": 0.1
+        },
+        {
+          "phase": "proxy.start_tls.started",
+          "seconds": 0.101
+        },
+        {
+          "phase": "proxy.start_tls.complete",
+          "seconds": 0.115
+        },
+        {
+          "phase": "http11.send_request_headers.started",
+          "seconds": 0.116
+        },
+        {
+          "phase": "http11.send_request_headers.complete",
+          "seconds": 0.118
+        },
+        {
+          "phase": "http11.send_request_body.started",
+          "seconds": 0.119
+        },
+        {
+          "phase": "http11.send_request_body.complete",
+          "seconds": 0.12
+        },
+        {
+          "phase": "http11.receive_response_headers.started",
+          "seconds": 0.121
+        },
+        {
+          "phase": "http11.receive_response_headers.complete",
+          "seconds": 0.229
+        },
+        {
+          "phase": "response_headers",
+          "seconds": 0.23,
+          "http_status": 200
+        },
+        {
+          "phase": "http11.receive_response_body.started",
+          "seconds": 0.231
+        },
+        {
+          "phase": "first_body_bytes",
+          "seconds": 60.222
+        },
+        {
+          "phase": "http11.receive_response_body.complete",
+          "seconds": 110.033
+        },
+        {
+          "phase": "http11.response_closed.started",
+          "seconds": 110.035
+        },
+        {
+          "phase": "http11.response_closed.complete",
+          "seconds": 110.036
+        },
+        {
+          "phase": "response_body_complete",
+          "seconds": 110.037,
+          "bytes": 94844
+        },
+        {
+          "phase": "json_parsed",
+          "seconds": 110.039
+        },
+        {
+          "phase": "review_schema_validated",
+          "seconds": 110.04
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5934,
+        "completion_tokens": 21349,
+        "total_tokens": 27283,
+        "prompt_tokens_details": {
+          "cached_tokens": 5760
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20570
+        },
+        "prompt_cache_hit_tokens": 5760,
+        "prompt_cache_miss_tokens": 174
+      },
+      "returned_model": "deepseek-flash",
+      "elapsed_seconds": 110.041,
+      "verdict": "revise",
+      "issue_count": 3
+    },
+    {
+      "number": 3,
+      "payload_sha256": "2d7a826a986ef88157d8ab40fb225bc34333caf89cf97faa6d9316351e9a3941",
+      "status": "failed",
+      "events": [
+        {
+          "phase": "request_ready",
+          "seconds": 0.114
+        },
+        {
+          "phase": "connection.connect_tcp.started",
+          "seconds": 0.115
+        },
+        {
+          "phase": "connection.connect_tcp.complete",
+          "seconds": 0.119
+        },
+        {
+          "phase": "http11.send_request_headers.started",
+          "seconds": 0.12
+        },
+        {
+          "phase": "http11.send_request_headers.complete",
+          "seconds": 0.123
+        },
+        {
+          "phase": "http11.send_request_body.started",
+          "seconds": 0.124
+        },
+        {
+          "phase": "http11.send_request_body.complete",
+          "seconds": 0.126
+        },
+        {
+          "phase": "http11.receive_response_headers.started",
+          "seconds": 0.128
+        },
+        {
+          "phase": "http11.receive_response_headers.complete",
+          "seconds": 0.129
+        },
+        {
+          "phase": "proxy.start_tls.started",
+          "seconds": 0.131
+        },
+        {
+          "phase": "proxy.start_tls.complete",
+          "seconds": 0.143
+        },
+        {
+          "phase": "http11.send_request_headers.started",
+          "seconds": 0.145
+        },
+        {
+          "phase": "http11.send_request_headers.complete",
+          "seconds": 0.147
+        },
+        {
+          "phase": "http11.send_request_body.started",
+          "seconds": 0.148
+        },
+        {
+          "phase": "http11.send_request_body.complete",
+          "seconds": 0.15
+        },
+        {
+          "phase": "http11.receive_response_headers.started",
+          "seconds": 0.153
+        },
+        {
+          "phase": "http11.receive_response_headers.complete",
+          "seconds": 0.247
+        },
+        {
+          "phase": "response_headers",
+          "seconds": 0.249,
+          "http_status": 200
+        },
+        {
+          "phase": "http11.receive_response_body.started",
+          "seconds": 0.251
+        },
+        {
+          "phase": "http11.receive_response_body.failed",
+          "seconds": 60.271
+        },
+        {
+          "phase": "http11.response_closed.started",
+          "seconds": 60.273
+        },
+        {
+          "phase": "http11.response_closed.complete",
+          "seconds": 60.274
+        },
+        {
+          "phase": "request_failed",
+          "seconds": 60.276,
+          "error_type": "ReadTimeout"
+        }
+      ],
+      "error_type": "ReadTimeout",
+      "elapsed_seconds": 60.277,
+      "verdict": null,
+      "issue_count": null
+    }
+  ],
+  "observations": {
+    "requested_max_completion_tokens": 2048,
+    "reported_completion_tokens": [
+      24000,
+      21349,
+      null
+    ],
+    "reported_reasoning_tokens": [
+      22237,
+      20570,
+      null
+    ],
+    "same_request_hash_all_trials": true,
+    "completed": 2,
+    "read_timeout": 1,
+    "interpretation": "客户端等待正文完成阶段波动；不区分服务排队/推理/网关/网络；请求输出上限与报告用量不一致需查兼容性"
+  }
+}

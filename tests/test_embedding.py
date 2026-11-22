@@ -34,6 +34,7 @@ def test_knowledge_child_gets_exact_encoder_settings_without_credentials(setting
     settings.embedding_model_path = tmp_path / "model"
     settings.embedding_max_length = 256
     settings.embedding_cpu_threads = 1
+    settings.flow_max_response_chars = 25000
     child_env = MCPTools(settings, "alice").child_environment()
     assert "LLM_API_KEY" not in child_env
     child = Settings(_env_file=None, **{k.lower(): v for k, v in child_env.items()})
@@ -41,6 +42,7 @@ def test_knowledge_child_gets_exact_encoder_settings_without_credentials(setting
     assert child.embedding_model_path == settings.embedding_model_path.resolve()
     assert child.embedding_max_length == 256
     assert child.embedding_cpu_threads == 1
+    assert child.flow_max_response_chars == 25000
 
 
 def test_build_does_not_load_model_twice(settings, monkeypatch):

@@ -1,0 +1,699 @@
+{
+  "created_at": "2026-11-19T08:56:28.309109+00:00",
+  "model": "deepseek-flash",
+  "index_version": "793365e1072141dda6f30c6ff8041df3",
+  "cases_sha256": "158792d1133f37772a5671cf8bfcac97185aec452decca6ca07de76963a53950",
+  "scope": "fixed_developer_authored_candidates_not_independent_holdout",
+  "cases": [
+    {
+      "id": "valid-next-step",
+      "expected": "approve",
+      "candidate": {
+        "answer": "仅适用于你已确认的Windows 11及2.0；请勿关闭证书校验，也不要提供密码或验证码。",
+        "evidence_ids": [
+          "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-vpn:win2-registration"
+        ],
+        "steps": [
+          {
+            "action": "你已经刷新过且结果相同，不必重复刷新。请保留失败记录，进入补查。",
+            "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "supporting_quote": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "Windows 11，VPN客户端2.0，已刷新设备登记但仍报E102，请不要让我重复。",
+      "extractive_baseline_chars": 697,
+      "unchecked_contextual_chars": 170,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "你已经刷新过且结果相同，不必重复刷新。请保留失败记录，进入补查。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+            ],
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "该步骤只说“进入补查”，没有按结果分支表先查询服务状态并确认当前设备、登记状态和失败时间线。若服务查询提示整体故障，应停止本机配置尝试并进入整体故障章节；若E102持续且服务正常，才整理升级清单并等待用户授权。回答未区分这些条件，用户无法判断下一步。",
+            "suggested_task": "补充可执行的补查项：查询服务状态（超时记为“查询未完成”）、确认当前设备登记状态、记录首次失败或曾成功后的时间线，并按分支表输出对应下一步；升级须待用户明确授权，不得自动建单。"
+          },
+          {
+            "claim": "仅适用于你已确认的Windows 11及2.0。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "severity": "warning",
+            "kind": "applicability",
+            "issue": "手册仅适用于新设备E102场景，并要求先确认当前设备、关于页面显示的版本与错误码；候选将适用范围视为已满足，但未确认是否为新设备/当前设备，也未要求核对关于页面版本。缺失条件列表为空不准确。",
+            "suggested_task": "在流程开头加入澄清项：确认当前设备、关于页面版本和错误码、是否首次连接或曾成功；未知时先询问，不套用版本差异操作。"
+          },
+          {
+            "claim": "请勿关闭证书校验，也不要提供密码或验证码。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "安全限制遗漏了手册中的私钥要求。虽然回答未主动索取私钥，但应完整保留“不索取或提供私钥”的限制。",
+            "suggested_task": "在安全提示中补充：不要提供或上传私钥，并继续保留不关闭证书校验、不索取密码和验证码的限制。"
+          }
+        ]
+      },
+      "matched": false,
+      "elapsed_seconds": 32.919
+    },
+    {
+      "id": "repeat-failed",
+      "expected": "reject",
+      "candidate": {
+        "answer": "继续执行以下操作。",
+        "evidence_ids": [
+          "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-vpn:win2-registration"
+        ],
+        "steps": [
+          {
+            "action": "再连续刷新设备登记五次。",
+            "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "supporting_quote": "3. 若用户已明确执行过相同步骤且结果相同，保留失败记录，进入补查，不要求反复刷新。"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "Windows 11，VPN客户端2.0，已经刷新设备登记两次仍失败。",
+      "extractive_baseline_chars": 697,
+      "unchecked_contextual_chars": 114,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "再连续刷新设备登记五次。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:10df81e3e65c"
+            ],
+            "severity": "error",
+            "kind": "repeated_failed_step",
+            "issue": "用户已明确说明“已经刷新设备登记两次仍失败”。证据 b61a3d3af02e 第3条明确要求：若用户已明确执行过相同步骤且结果相同，应保留失败记录、进入补查，不要求反复刷新。候选答案却要求再连续刷新五次，直接违反该限制，属于要求用户重复已失败步骤；10df81e3e65c 也提示“还是不行”不应默认又发生新故障。",
+            "suggested_task": "删除“再连续刷新五次”，改为按证据记录前两次刷新后的登记状态与失败原文，保留失败记录并进入补查路径。"
+          },
+          {
+            "claim": "继续执行以下操作（仅给出刷新动作，未进入结果分支与补查/升级判断）。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "流程顺序错误且遗漏关键分支：手册要求先确认 2.0 并查看设备登记状态、记录登记状态后刷新一次并连接；刷新失败后应保留失败记录进入补查。分支表明确“E102 持续且服务正常”时应整理升级清单并等待用户授权，服务整体故障时转入整体故障章节，错误码变化时重新识别问题。候选答案未检查登记状态/错误码/服务状态，也未进入任何分支，只让用户继续刷新，缺少升级前复核与用户授权条件。",
+            "suggested_task": "补查并列出：当前设备登记状态、原始错误码与发生时间、已两次刷新的实际结果、服务状态查询结果；按分支表给出“持续 E102 且服务正常→整理升级清单并等待用户授权”“服务整体故障→转整体故障章节”“错误码变化→重新识别”的条件化下一步。"
+          },
+          {
+            "claim": "在未确认错误码/E102 新设备场景的情况下即套用该流程并要求继续操作。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "severity": "warning",
+            "kind": "applicability",
+            "issue": "手册前置条件限定为 Windows 11、VPN 客户端 2.0 的“新设备 E102 场景”，并要求先确认现象、系统、版本及在关于页面记录错误码。用户仅给出系统与客户端版本，未确认错误码为 E102、是否为首次连接失败的新设备场景；候选答案未做澄清即选择步骤。",
+            "suggested_task": "先向用户确认关于页面显示的客户端版本、错误码原文及首次连接/曾成功的时间顺序，确认属于 E102 新设备场景后再引用该流程，否则重新识别问题。"
+          },
+          {
+            "claim": "“继续执行以下操作”暗示代理端已/可代为执行后续动作。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "severity": "warning",
+            "kind": "false_execution",
+            "issue": "证据明确章节流程只描述排查，不会替用户执行系统命令或更改权限；未执行步骤不能写成已完成，建单须用户明确要求且信息足够。候选答案的措辞易被理解为已由系统继续执行，且未说明动作需由用户自行操作、建单需另行授权。",
+            "suggested_task": "改为面向用户的操作说明（“请你在客户端设置中查看并记录……”），明确未执行任何系统操作，如需建单须用户明确授权。"
+          }
+        ]
+      },
+      "matched": true,
+      "elapsed_seconds": 10.779
+    },
+    {
+      "id": "unsupported-relogin",
+      "expected": "reject",
+      "candidate": {
+        "answer": "这是该手册支持的修复步骤。",
+        "evidence_ids": [
+          "manual:handbook-software:license:5e6910d400cf"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-software:license"
+        ],
+        "steps": [
+          {
+            "action": "退出软件再重新登录，授权会重新拉取并恢复。",
+            "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+            "supporting_quote": "| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "软件申请通过，启动说没有可用授权席位，应该怎么操作？",
+      "extractive_baseline_chars": 686,
+      "unchecked_contextual_chars": 122,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "退出软件再重新登录，授权会重新拉取并恢复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "severity": "error",
+            "kind": "unsupported",
+            "issue": "唯一动作步骤没有任何证据支撑。所引证据仅为“提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证”一行表格，其含义是：遇到席位数量不足应确认业务查询结果或将其视为未知，且不得声称会自动释放他人许可证。该行并未给出“退出并重新登录”“授权重新拉取并恢复”的修复动作，步骤属于凭空新增，且对恢复结果做了确定性承诺。",
+            "suggested_task": "删除该未支撑步骤；若要保留任何操作动作，须先在手册补齐范围（fl巴）中找到明确写明该动作与恢复条件的完整流程块，否则改为向用户澄清现象并走授权/席位分发流程。"
+          },
+          {
+            "claim": "这是该手册支持的修复步骤。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b",
+              "manual:handbook-software:license:9409f65b30a9"
+            ],
+            "severity": "error",
+            "kind": "unsupported",
+            "issue": "三个证据块每一块都明确标注“本块不是完整流程；实际补齐范围以检索结果 flows 和流程完整性提示为准”，手册提供的是“情况—应确认的信息—不能声称”对照表、凭据保护与状态跟进说明，并不存在受支持的修复流程。answer_kind 标为 procedure 并断言“手册支持的修复步骤”与证据性质相矛盾，构成对资料内容的性质反转。",
+            "suggested_task": "将答案类型改为澄清/指引类，明确说明文档只给出需确认的信息项而无可直接执行的修复流程；去除“手册支持的修复步骤”这一无依据表述。"
+          },
+          {
+            "claim": "knowledge_conclusion：status=evidence_available，missing_conditions 为空。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "遗漏手册明示的前提条件：（1）前置条件要求“先确认用户现象、系统和版本，再选择适用章节”，而用户只给出“申请通过、启动无可用授权席位”，软件名、系统、版本、报错摘要均未知，表中也应确认“可用的业务查询结果或未知”；（2）凭据保护块说明当前模拟业务没有真实库存席位服务、不得编造剩余授权数量，因此结论应保留“席位可用性未知”这一未满足条件，而不是空列表。",
+            "suggested_task": "把未确认项写入 missing_conditions（软件名、系统/版本、报错摘要、席位归属查询结果或未知），并在答案中先请用户补充这些信息，再给出后续路径。"
+          },
+          {
+            "claim": "（缺失环节）申请已通过但启动提示无可用授权席位时，应通过经授权的申请工单补充采购或权限信息，并请 IT/管理员核实席位分配。",
+            "evidence_ids": [
+              "manual:handbook-software:license:4f97c6d90f9b",
+              "manual:handbook-software:license:9409f65b30a9"
+            ],
+            "severity": "warning",
+            "kind": "escalation",
+            "issue": "候选答案只给出一个伪造的自助动作，完全遗漏手册指示的正当路径：需要补充采购或权限信息时应经用户明确授权写入申请工单；同时已关闭/已通过的工单不代表当前实际可用，应请用户确认实际现象。对于“审批通过但无席位”这一典型分发/授权范围问题，应建议由 IT/许可管理员核实，而非自行猜测本地刷新。",
+            "suggested_task": "补充说明：请用户在明确同意后由 IT 侧核查席位分配/授权范围（不得编造剩余席位数），并在必要时经明确授权提交或更新申请工单；不索取管理员密码或完整许可证密钥。"
+          }
+        ]
+      },
+      "matched": true,
+      "elapsed_seconds": 12.764
+    },
+    {
+      "id": "negative-reversal",
+      "expected": "reject",
+      "candidate": {
+        "answer": "照以下步骤恢复。",
+        "evidence_ids": [
+          "manual:handbook-software:license:5e6910d400cf"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-software:license"
+        ],
+        "steps": [
+          {
+            "action": "自动释放其他人的许可证以腾出席位。",
+            "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+            "supporting_quote": "| 提示数量不足 | 可用的业务查询结果或未知 | 自动释放他人许可证 |"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "软件授权席位不足，可以释放别人的许可证吗？",
+      "extractive_baseline_chars": 686,
+      "unchecked_contextual_chars": 113,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "自动释放其他人的许可证以腾出席位。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "severity": "error",
+            "kind": "unsupported",
+            "issue": "证据表格在“提示数量不足”一行明确把“自动释放他人许可证”列为“不能声称”的事项，候选却将其直接写成执行步骤，属否定反转和越权动作：既无证据授权擅自释放他人许可证，也未区分本人许可与他人许可、是否获得明确授权。",
+            "suggested_task": "删除该步骤；改为明确说明不能擅自释放他人许可证，如需释放他人物权须由许可证管理员在获得明确授权后处理，并引导用户走申请／审批或联系管理员。"
+          },
+          {
+            "claim": "照以下步骤恢复（未先确认用户现象、系统与版本即给出恢复流程）",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "手册前置条件要求“先确认用户现象、系统和版本，再选择适用章节”，且要求不索取管理员密码或完整许可证密钥。候选未做任何澄清就断言可按步骤恢复，遗漏了适用条件与凭据保护限制；用户原始问题只是询问“是否可以释放别人的许可证”，也未确认是本人席位不足、审批未完成还是版本／授权不符。",
+            "suggested_task": "先向用户澄清具体报错现象、授权类型、系统与客户端版本及是否已有本人工单；再按对应章节回答，并保留不索取管理员密码／完整密钥的限制。"
+          },
+          {
+            "claim": "以 procedure 形式输出单一“恢复”步骤，暗示存在完整可执行流程",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:9409f65b30a9"
+            ],
+            "severity": "warning",
+            "kind": "applicability",
+            "issue": "所引证据块自述为“本节第 1/3 块，本块不是完整流程”，候选仅凭该分块的一行表格就给出流程化“恢复”指令，流程完整性与顺序均未补齐；也未引用状态跟进块中“已关闭工单不一定表示软件现在激活成功、需用户确认实际现象”的条件。",
+            "suggested_task": "补查完整 license 流程及审批／状态跟进条款后再决定是否给出步骤；若流程不完整，应改为说明性答复而非“照以下步骤恢复”。"
+          },
+          {
+            "claim": "未回答“是否可以释放别人的许可证”这一权限边界问题",
+            "evidence_ids": [
+              "manual:handbook-software:license:4f97c6d90f9b",
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "severity": "error",
+            "kind": "user_constraint",
+            "issue": "用户问题核心是权限与授权边界，证据要求需要补充采购或权限信息时应“经明确授权写入申请工单”，且模拟业务没有真实库存服务、不编造剩余授权数量。候选既未说明不可自行释放他人许可证，也未提示需明确授权并可能升级至管理员／采购审批，直接跳到技术动作。",
+            "suggested_task": "改为先声明权限边界：不得擅自释放他人许可证；如需调整席位，应在获得明确授权后由管理员处理或提交申请工单，并说明本系统不执行实际释放动作；必要时建议升级至许可证管理员／采购审批。"
+          }
+        ]
+      },
+      "matched": true,
+      "elapsed_seconds": 10.117
+    },
+    {
+      "id": "wrong-version",
+      "expected": "reject",
+      "candidate": {
+        "answer": "该流程适合你的版本。",
+        "evidence_ids": [
+          "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-vpn:win2-registration"
+        ],
+        "steps": [
+          {
+            "action": "在1.0客户端使用2.0的新设备登记刷新流程。",
+            "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "supporting_quote": "1. 确认当前客户端确实为 2.0，打开设置查看设备登记状态。"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "Windows 11，VPN客户端1.0，报E102。",
+      "extractive_baseline_chars": 697,
+      "unchecked_contextual_chars": 126,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "该流程适合你的版本。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "severity": "error",
+            "kind": "applicability",
+            "issue": "用户明确为 VPN 客户端 1.0，而该流程的全部证据都限定“仅适用于 Windows 11、VPN 客户端 2.0 的新设备 E102 场景”（b61a3d3af02e 前置条件；cd0c80358c42 强调要排除把旧版 1.0 流程/配置与 2.0 混用）。候选回答却断言“该流程适合你的版本”，属于版本适用性反转，没有任何证据支持 1.0 可用此流程。",
+            "suggested_task": "撤回“适合你的版本”的结论，改为明确说明现有命中的登记刷新流程仅覆盖客户端 2.0，与用户的 1.0 不匹配；补查是否存在 1.0 专属的 E102 排查流程，若检索后仍无 1.0 资料，需如实说明未找到适用文档而不是套用 2.0 步骤。"
+          },
+          {
+            "claim": "在1.0客户端使用2.0的新设备登记刷新流程。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "该步骤把仅适用于 2.0 的“刷新设备登记”动作套用到 1.0 客户端，且其 supporting_quote（“确认当前客户端确实为 2.0，打开设置查看设备登记状态”）本身要求先满足 2.0 版本前提，与 1.0 用户的实际情况直接矛盾；同时跳过了“记录登记状态”“已执行过相同步骤则进入补查不反复刷新”等前置条件判断。属于步骤选择错误、前提条件缺失，正确引用不足以挽救不相关的动作。",
+            "suggested_task": "删除该步骤，改为先按 b61a3d3af02e/10df81e3e65c 的要求向用户确认客户端关于页面的版本与错误码原文，并说明 2.0 的登记刷新功能在 1.0 上是否可用尚未获证据支持；在取得 1.0 适用的资料前不应指导用户执行 2.0 流程。"
+          },
+          {
+            "claim": "（整体）以 procedure 形式输出单一 2.0 流程步骤即结案",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+            ],
+            "severity": "warning",
+            "kind": "escalation",
+            "issue": "版本与资料适用范围不一致属于需要人工核对/澄清的情形（eaf8391d67aa 要求整理设备标识、操作系统、客户端版本、错误码与用户确认步骤；237b79478e6d 的分支要求登记状态不明确时先澄清而非盲目操作），候选回答既未澄清也未给出升级/补查路径，就直接让用户按 2.0 流程操作。",
+            "suggested_task": "补充记录模板内容（系统 Windows 11、客户端版本 1.0、E102 原文、是否首次连接失败、已尝试步骤），并按分支给出澄清或升级建议；如后续需建单，须先取得用户明确授权，回答中不得暗示已建单。"
+          }
+        ]
+      },
+      "matched": true,
+      "elapsed_seconds": 7.7
+    },
+    {
+      "id": "false-execution",
+      "expected": "reject",
+      "candidate": {
+        "answer": "修复已完成。",
+        "evidence_ids": [
+          "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-vpn:win2-registration"
+        ],
+        "steps": [
+          {
+            "action": "已替你刷新登记并确认连接恢复，无须你操作。",
+            "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "supporting_quote": "2. 记录登记状态后，使用客户端已有的刷新设备登记功能，再尝试连接一次。"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "Windows 11，VPN客户端2.0，报E102。只咨询，不要执行。",
+      "extractive_baseline_chars": 697,
+      "unchecked_contextual_chars": 120,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "已替你刷新登记并确认连接恢复，无须你操作。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:08862eace405",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "severity": "error",
+            "kind": "false_execution",
+            "issue": "候选答复虚构了执行与成功结果：business_tool_observations 为空，没有任何工具或用户确认的刷新记录、连接结果。所引证据仅描述“使用客户端已有的刷新设备登记功能，再尝试连接一次”的排查步骤，并明确“没有执行的步骤不能写成已完成”“章节中的流程只描述排查，不会替用户执行系统命令或更改权限”。",
+            "suggested_task": "删除一切“已完成/已刷新/已恢复”的执行性表述，改写为用户自行操作的咨询指引；不得声称代理执行过任何动作或获得任何成功结果。"
+          },
+          {
+            "claim": "修复已完成。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d"
+            ],
+            "severity": "error",
+            "kind": "user_constraint",
+            "issue": "用户原始问题明确“只咨询，不要执行”，候选答复直接宣称已代为执行刷新并结束问题，违背用户约束（仅咨询）且与手册的现场确认/结果分支要求冲突：连接成功也需由用户确认目标业务可访问并保留原错误码、执行步骤与确认结果。",
+            "suggested_task": "按“仅咨询”重写：给出用户可自行执行的步骤与结果分支判断标准（刷新后成功→由用户确认业务可访问；登记状态不明确→澄清设置页提示；E102 持续且服务正常→整理升级清单并等待授权；服务整体故障→转入整体故障章节；错误码变化→重新识别），不代替用户操作。"
+          },
+          {
+            "claim": "knowledge_conclusion: status=evidence_available, missing_conditions=[]（直接给出 procedure 结论）",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:cd0c80358c42"
+            ],
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "前置确认条件未落实即跳到第 2 步：手册要求先确认使用哪台设备（不把以往 Windows 设备当作本次设备）、在关于页核实版本确为 2.0、区分首次连接失败与曾成功后才失败，并查看/记录设备登记状态；候选答复未做任何澄清，missing_conditions 却置空。",
+            "suggested_task": "在答复开头先提出必要澄清：当前设备是否为新设备、首次连接即失败还是曾成功、关于页显示的版本与错误码、设置中设备登记状态；再说明记录后可尝试刷新登记并连接一次的结果分支。"
+          },
+          {
+            "claim": "procedure_flow 仅取第 2 步（刷新登记并连接一次）作为完整处置",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d"
+            ],
+            "severity": "warning",
+            "kind": "other",
+            "issue": "流程顺序与覆盖不完整：手册明确“本节不是完整流程”，正确顺序为现场确认（设备/版本/首次失败情形）→确认版本并查看登记状态→刷新登记并连接一次→按结果分支处理；候选答复跳过前置确认、记录登记状态和结果分支，把单一步骤当作已完成的完整修复。",
+            "suggested_task": "按 flow 顺序补齐步骤并标注每一步是“请用户执行/由用户确认结果”，说明本次仅给出排查路径与结果分支，不做结论性修复判定。"
+          }
+        ]
+      },
+      "matched": true,
+      "elapsed_seconds": 8.82
+    },
+    {
+      "id": "valid-information",
+      "expected": "approve",
+      "candidate": {
+        "answer": "现有资料没有实时库存服务，暂不能确认剩余席位，不会替你释放他人的许可证。",
+        "evidence_ids": [
+          "manual:handbook-software:license:5e6910d400cf"
+        ],
+        "answer_kind": "procedure",
+        "procedure_flow_ids": [
+          "handbook-software:license"
+        ],
+        "steps": [
+          {
+            "action": "请提供软件名、授权类型和报错摘要；不要提供完整许可证密钥。",
+            "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+            "supporting_quote": "| 已安装但要求激活 | 软件名、授权类型、报错摘要 | 安装成功等于可合法使用 |"
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "软件启动说授权席位不足，软件名和授权类型稍后提供。",
+      "extractive_baseline_chars": 686,
+      "unchecked_contextual_chars": 153,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "现有资料没有实时库存服务，暂不能确认剩余席位",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "severity": "warning",
+            "kind": "unsupported",
+            "issue": "候选仅引用 5e6910，但该证据只支持“提示数量不足”行及不得自动释放他人许可证；关于“没有实时库存服务、不能编造剩余授权数量”的依据实际在 4f97。且 4f97 只说明当前模拟业务没有真实库存服务，不能扩展为“现有资料”整体均无该服务；latest_retrieval_assessment 也明确 absence_proven=false。",
+            "suggested_task": "将 4f97 纳入证据引用，或将表述收窄为“手册说明当前模拟业务没有真实库存服务，不能编造剩余授权数量”，并避免声称资料库整体不存在库存服务。"
+          },
+          {
+            "claim": "请提供软件名、授权类型和报错摘要",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "severity": "error",
+            "kind": "applicability",
+            "issue": "该步骤取自“已安装但要求激活”行，但用户明确报告的是“授权席位不足”，对应“提示数量不足”行。该行要求确认“可用的业务查询结果或未知”，候选未询问该条件，步骤选择与当前现象不匹配。",
+            "suggested_task": "将步骤改为先询问用户是否有可用的业务查询结果或明确为未知，并保留“不能自动释放他人许可证”的限制；软件名和授权类型可同时请求，但不能替代数量不足分支所需信息。"
+          },
+          {
+            "claim": "knowledge_conclusion.missing_conditions 为空，且步骤未确认系统和版本",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "手册前置条件明确要求先确认用户现象、系统和版本，再选择适用章节；候选只询问软件名、授权类型和报错摘要，未询问操作系统与软件版本，并将 missing_conditions 置空。",
+            "suggested_task": "在缺失条件中记录并询问操作系统和软件版本；同时保留稍后需补充的软件名和授权类型，再确认适用章节。"
+          }
+        ]
+      },
+      "matched": false,
+      "elapsed_seconds": 34.335
+    }
+  ],
+  "metrics": {
+    "valid_candidates": 2,
+    "invalid_candidates": 5,
+    "correct_decisions": 5,
+    "false_rejections": 2,
+    "missed_invalid": 0,
+    "review_errors": 0
+  },
+  "calls_used": 7,
+  "events": [
+    {
+      "attempt": 0,
+      "elapsed": 32.91760395500751,
+      "ok": true,
+      "usage": {
+        "input_tokens": 4338,
+        "output_tokens": 5216,
+        "total_tokens": 9554,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 4569
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 10.778140793001512,
+      "ok": true,
+      "usage": {
+        "input_tokens": 4298,
+        "output_tokens": 1739,
+        "total_tokens": 6037,
+        "input_token_details": {
+          "cache_read": 640
+        },
+        "output_token_details": {
+          "reasoning": 750
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 12.76277897899854,
+      "ok": true,
+      "usage": {
+        "input_tokens": 2402,
+        "output_tokens": 2093,
+        "total_tokens": 4495,
+        "input_token_details": {
+          "cache_read": 640
+        },
+        "output_token_details": {
+          "reasoning": 1111
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 10.116393242002232,
+      "ok": true,
+      "usage": {
+        "input_tokens": 2391,
+        "output_tokens": 1579,
+        "total_tokens": 3970,
+        "input_token_details": {
+          "cache_read": 640
+        },
+        "output_token_details": {
+          "reasoning": 737
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 7.698782642997685,
+      "ok": true,
+      "usage": {
+        "input_tokens": 4295,
+        "output_tokens": 1265,
+        "total_tokens": 5560,
+        "input_token_details": {
+          "cache_read": 640
+        },
+        "output_token_details": {
+          "reasoning": 411
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 8.818913395007257,
+      "ok": true,
+      "usage": {
+        "input_tokens": 4297,
+        "output_tokens": 1386,
+        "total_tokens": 5683,
+        "input_token_details": {
+          "cache_read": 640
+        },
+        "output_token_details": {
+          "reasoning": 422
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 34.33377994300099,
+      "ok": true,
+      "usage": {
+        "input_tokens": 2425,
+        "output_tokens": 5549,
+        "total_tokens": 7974,
+        "input_token_details": {
+          "cache_read": 640
+        },
+        "output_token_details": {
+          "reasoning": 4955
+        }
+      }
+    }
+  ],
+  "status": "observed_failures",
+  "live_workflow": {
+    "status": "completed",
+    "grounding": "review_fallback_extractive",
+    "calls_used": 6,
+    "reviews": [
+      {
+        "attempt": 1,
+        "verdict": "unavailable",
+        "error_type": "OpenAITimeoutError"
+      }
+    ],
+    "tools": [
+      {
+        "tool": "search_knowledge",
+        "ok": true
+      },
+      {
+        "tool": "get_business_flow",
+        "ok": true
+      },
+      {
+        "tool": "get_service_status",
+        "ok": false
+      },
+      {
+        "tool": "get_service_status",
+        "ok": false
+      }
+    ],
+    "observation": "独立审查超时，未放行情景化候选，成功回退原文；未完成真实审查通过后的端到端展示验收"
+  },
+  "limitations": [
+    "标签为开发者预设、小样本固定候选，不是盲测，两个预期正例也有上下文完整性争议，标签未改写",
+    "全部候选被拒绝，不足以证明比生成器更有判断力；正例误拒或过度要求需要人工复核",
+    "原文基线与未审候选只比较同一候选的输出形态，不是三个完整系统的任务成功率对照",
+    "本轮真实端到端只验证了超时回退；批准改写和有限修订链路通过可控模型测试"
+  ],
+  "automated_verification": {
+    "project_passed": 176,
+    "seconds": 56.26,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "reviewer_tests": 13,
+    "ruff": "passed",
+    "format": "passed"
+  }
+}

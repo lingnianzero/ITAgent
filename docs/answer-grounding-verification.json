@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-19",
+  "scope": "source_and_state_contract_regression_plus_small_live_samples_not_general_hallucination_benchmark",
+  "deterministic_regressions": [
+    {
+      "case": "license_unprovided_relogin_step",
+      "result": "rejected",
+      "error_code": "SUPPORTING_QUOTE_MISMATCH"
+    },
+    {
+      "case": "valid_quote_with_unsupported_free_form_preface",
+      "result": "preface_excluded_from_rendered_procedure"
+    },
+    {
+      "case": "partial_negative_clause",
+      "result": "rejected",
+      "error_code": "SUPPORTING_QUOTE_MISMATCH"
+    },
+    {
+      "case": "e102_absence_claim_after_empty_hit",
+      "result": "rejected",
+      "error_code": "UNSUPPORTED_KNOWLEDGE_ABSENCE"
+    },
+    {
+      "case": "failed_query_reported_as_no_hit",
+      "result": "rejected",
+      "error_code": "RETRIEVAL_STATE_MISMATCH"
+    },
+    {
+      "case": "false_absence_corrected_in_live_loop_with_simulated_model",
+      "result": "rejected_then_corrected"
+    }
+  ],
+  "live_cases": [
+    {
+      "question": "软件申请通过了，启动却说没有可用授权席位。请查询资料。如给操作建议须先读完整流程，逐项提交完整原文行依据。只依据资料，不要查我的工单或设备，也不要补充常识步骤。",
+      "status": "completed",
+      "calls_used": 3,
+      "answer_kind": "clarification",
+      "knowledge_conclusion": {
+        "status": "conditions_needed",
+        "missing_conditions": [
+          "os",
+          "client_version"
+        ]
+      },
+      "rejected_submissions": [],
+      "tools": [
+        {
+          "tool": "search_knowledge",
+          "ok": true,
+          "error_code": null
+        },
+        {
+          "tool": "get_business_flow",
+          "ok": true,
+          "error_code": null
+        }
+      ],
+      "answer_observation": "未补充退出重新登录，要求确认授权信息"
+    },
+    {
+      "question": "VPN报E102，系统和客户端版本尚未确认。请查询资料后说明需要补充的信息。即使本次没有命中，也不能声称知识库没有资料。不要查询设备、工单或假定我的环境。",
+      "status": "completed",
+      "calls_used": 4,
+      "answer_kind": "clarification",
+      "knowledge_conclusion": {
+        "status": "conditions_needed",
+        "missing_conditions": [
+          "os",
+          "client_version"
+        ]
+      },
+      "rejected_submissions": [
+        "UNSUPPORTED_KNOWLEDGE_ABSENCE"
+      ],
+      "tools": [
+        {
+          "tool": "search_knowledge",
+          "ok": true,
+          "error_code": null
+        },
+        {
+          "tool": "search_knowledge",
+          "ok": true,
+          "error_code": null
+        },
+        {
+          "tool": "search_knowledge",
+          "ok": true,
+          "error_code": null
+        }
+      ],
+      "answer_observation": "一次不存在性规则拒绝后提交澄清，说明已有条件限定的E102资料"
+    }
+  ],
+  "procedure_live": {
+    "status": "completed",
+    "calls_used": 4,
+    "answer_kind": "procedure",
+    "grounding": "extractive_steps",
+    "step_count": 4,
+    "answer_excerpt": "完整登记与连接原文块（含前提、注意事项、4步及引用），不拼接自由answer"
+  },
+  "verification": {
+    "project_passed": 163,
+    "seconds": 58.02,
+    "adapt_passed": 80,
+    "adapt_skipped": 1
+  },
+  "limitations": [
+    "free_form_explanations_not_entailment_checked",
+    "procedure_label_relies_on_model",
+    "absence_guard_heuristic_can_false_positive_or_miss_paraphrase",
+    "source_selection_and_business_correctness_not_proven",
+    "live_prompts_changed_and_not_controlled_before_after_experiment"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "flow_id": "handbook-software:license",
+      "query": "软件申请通过了，启动却说没有可用授权席位。",
+      "filters": {
+        "product": "software"
+      },
+      "index_version": "793365e1072141dda6f30c6ff8041df3",
+      "search_evidence_count": 3,
+      "search_flow_included": [
+        "manual:handbook-software:license:5e6910d400cf"
+      ],
+      "legacy_expansion_same_search_hits": {
+        "included_members": 3,
+        "complete": true,
+        "reasons": []
+      },
+      "expected_members": 3,
+      "read_members": 3,
+      "read_complete": true,
+      "read_response_chars": 12633,
+      "first_read_delivery": {
+        "new_count": 2,
+        "reused_count": 1,
+        "updated_count": 0,
+        "index_changed": false
+      },
+      "repeat_read_delivery": {
+        "new_count": 0,
+        "reused_count": 3,
+        "updated_count": 0,
+        "index_changed": false
+      },
+      "stats": {
+        "search_calls": 1,
+        "flow_read_calls": 2,
+        "new_evidence": 5,
+        "repeated_evidence": 4,
+        "updated_evidence": 0,
+        "raw_result_chars": 41052,
+        "delivered_result_chars": 13715
+      }
+    },
+    {
+      "flow_id": "handbook-vpn:win2-registration",
+      "query": "VPN E102 Windows 11 客户端2.0",
+      "filters": {
+        "product": "vpn",
+        "os": "Windows 11",
+        "client_version": "2.0"
+      },
+      "index_version": "793365e1072141dda6f30c6ff8041df3",
+      "search_evidence_count": 4,
+      "search_flow_included": [
+        "manual:handbook-vpn:win2-registration:237b79478e6d"
+      ],
+      "legacy_expansion_same_search_hits": {
+        "included_members": 2,
+        "complete": false,
+        "reasons": [
+          "evidence_limit"
+        ]
+      },
+      "expected_members": 6,
+      "read_members": 6,
+      "read_complete": true,
+      "read_response_chars": 28552,
+      "first_read_delivery": {
+        "new_count": 5,
+        "reused_count": 1,
+        "updated_count": 0,
+        "index_changed": false
+      },
+      "repeat_read_delivery": {
+        "new_count": 0,
+        "reused_count": 6,
+        "updated_count": 0,
+        "index_changed": false
+      },
+      "stats": {
+        "search_calls": 1,
+        "flow_read_calls": 2,
+        "new_evidence": 9,
+        "repeated_evidence": 7,
+        "updated_evidence": 0,
+        "raw_result_chars": 73466,
+        "delivered_result_chars": 19650
+      }
+    },
+    {
+      "flow_id": "handbook-vpn:network-diagnostics",
+      "query": "VPN E201 家里网络能上网页但连不到公司",
+      "filters": {
+        "product": "vpn"
+      },
+      "index_version": "793365e1072141dda6f30c6ff8041df3",
+      "search_evidence_count": 4,
+      "search_flow_included": [
+        "manual:handbook-vpn:network-diagnostics:57b583b96370",
+        "manual:handbook-vpn:network-diagnostics:40c68c859083"
+      ],
+      "legacy_expansion_same_search_hits": {
+        "included_members": 3,
+        "complete": false,
+        "reasons": [
+          "evidence_limit"
+        ]
+      },
+      "expected_members": 7,
+      "read_members": 7,
+      "read_complete": true,
+      "read_response_chars": 30319,
+      "first_read_delivery": {
+        "new_count": 5,
+        "reused_count": 2,
+        "updated_count": 0,
+        "index_changed": false
+      },
+      "repeat_read_delivery": {
+        "new_count": 0,
+        "reused_count": 7,
+        "updated_count": 0,
+        "index_changed": false
+      },
+      "stats": {
+        "search_calls": 1,
+        "flow_read_calls": 2,
+        "new_evidence": 9,
+        "repeated_evidence": 9,
+        "updated_evidence": 0,
+        "raw_result_chars": 78214,
+        "delivered_result_chars": 19352
+      }
+    }
+  ],
+  "status": "passed",
+  "scope": "real_stdio_mcp_bge_cpu_direct_flow_reads_no_generation_model",
+  "direct_read_added_query_encodings": 0
+}

@@ -32,13 +32,19 @@ source_hashes.corpus 汇总所有 .md 相对路径及内容哈希，新增、删
 
 build-index 全量生成 chunks.jsonl、business-units.json、graph.tsv/sidecar.json 和 Adapt vector/ 三文件。corpus_count 是输入文件数，chunk_count 是实际向量记录数，graph_count 是独立关系条数。旧版 JSONL 流程清单和旧索引不再作为默认入口，必须重建。候选目录加载校验成功才原子切换 current-index.json；失败不替换旧指针，不改工单数据库。运行中的知识 MCP 服务应重启加载新版本。
 
-## 命中子块后调取完整流程
+## 搜索与完整流程读取（2026-11-19）
 
-evidence.py 按程序从 H2 派生的 flow_evidence_ids 取回同索引原文：核验同文档/单元/产品/系统/版本且 active，再按原文顺序装配，去重。补取不新增模型或 embedding 请求。图谱不参加手册补取，related_sections 或其他 H2 不会无条件扩展。
+search_knowledge只返回图谱/向量实际命中片段，limit默认5、最多10；没有自动补取。
+flow_entries提供单元ID、索引版本、适用条件和大小提示，需要时调用get_business_flow。
+后者按当前索引的成员清单和原顺序读取全单元，不进行语义搜索，不设10/12块上限。
+完整读取独立使用FLOW_MAX_RESPONSE_CHARS（默认60000字符）保护全部序列化数据包；
+版本、成员、状态、条件或大小校验失败时全部拒绝，不静默截断。大单元分页尚未实现。
 
-保留原 evidence_id/source，成员补取得分为 null，metadata 标记 retrieval_method=flow_expansion、expanded_from。默认每单元最多12块/6500字符，同时服从查询 limit（包括补取成员，最大10）和总上下文10000字符。预算足够时可恢复完整H2流程；否则返回合法部分，列出缺失块、原因和中文不完整提示。不截断原文步骤以强行标记完整。
-
-flows.complete=true 仅表示当前拿齐标题约定范围，不能证明现实业务规则正确或任务已完成。缺原文、撤回、范围冲突、数量/字符预算不足会明确返回 missing_evidence_ids 和 reasons。极端预算下无法展示任何块，也会保留结构化缺口。每块 flow_status 和最终 context/diagnostics 保持一致。
+live问答记录搜索范围并继承到读取调用，完整读取也进入会话去重；
+程序对声明为操作流程的结构化答案检查完整读取证明。自然语言事实支持性仍待验证。
+complete=true仅表示声明范围原文覆盖，非业务正确性认证。
+规则、错误码、取舍和实际检查见[解耦说明](business-flow-read.md)。
+旧evidence.py自动补取器保留离线回归和对照，12块/6500字符不再属于在线搜索政策。
 
 ## 验证与限制
 
@@ -63,3 +69,12 @@ uv run helpdesk retrieve-debug E102 --os-name "Windows 11" --client-version "2.0
 真实stdio MCP以无product条件查询12题，limit=10时均返回至少一条标注的正确单元原文证据，
 系统/版本/有效性违规0。没有验证所有单元都完整，也没有验证缺失系统/版本时自动澄清。
 逐题结果见 retrieval-mixed-baseline.json，边界见 data/evaluation/README.md。
+
+
+## live问答中的跨次证据交付（2026-11-19）
+
+知识MCP返回后，应用层SessionEvidence对当前ask历史做去重，新正文只交付一次；
+重复块返回引用ID，不重复传送正文context/metadata.text。保留本次flows，并另算同索引、同范围的session_flows累计覆盖。
+索引变化或未知版本不复用旧快照；内容/来源/适用条件变化完整重发；最终引用仅接受当前索引集合。
+本层不影响底层检索与预算，不提供定向续取；历史裁剪时必须重置缓存。
+规则、局限与真实MCP交付量对照见[会话证据去重](session-evidence.md)。

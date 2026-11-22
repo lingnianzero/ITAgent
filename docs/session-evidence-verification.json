@@ -1,0 +1,272 @@
+{
+  "status": "passed",
+  "stats": {
+    "search_calls": 4,
+    "new_evidence": 14,
+    "repeated_evidence": 10,
+    "updated_evidence": 0,
+    "raw_result_chars": 103510,
+    "delivered_result_chars": 27582
+  },
+  "chars_reduction_percent": 73.35,
+  "queries": [
+    {
+      "query": {
+        "query": "软件申请通过了，启动却说没有可用授权席位。",
+        "filters": {
+          "product": "software"
+        },
+        "limit": 5
+      },
+      "raw_chars": 22429,
+      "delivered_chars": 8115,
+      "raw_evidence_count": 5,
+      "new_count": 5,
+      "reused_count": 0,
+      "updated_count": 0,
+      "index_changed": false,
+      "session_flows": [
+        {
+          "flow_id": "software-install:section",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:software-install"
+          ],
+          "covered_evidence_ids": [
+            "manual:software-install"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        },
+        {
+          "flow_id": "handbook-software:license",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:handbook-software:license:5e6910d400cf",
+            "manual:handbook-software:license:4f97c6d90f9b",
+            "manual:handbook-software:license:9409f65b30a9"
+          ],
+          "covered_evidence_ids": [
+            "manual:handbook-software:license:5e6910d400cf",
+            "manual:handbook-software:license:4f97c6d90f9b",
+            "manual:handbook-software:license:9409f65b30a9"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        },
+        {
+          "flow_id": "handbook-software:windows-install",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:handbook-software:windows-install:19abb40dee92"
+          ],
+          "covered_evidence_ids": [
+            "manual:handbook-software:windows-install:19abb40dee92"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        }
+      ]
+    },
+    {
+      "query": {
+        "query": "软件申请通过了，启动却说没有可用授权席位。",
+        "filters": {
+          "product": "software"
+        },
+        "limit": 5
+      },
+      "raw_chars": 22429,
+      "delivered_chars": 3406,
+      "raw_evidence_count": 5,
+      "new_count": 0,
+      "reused_count": 5,
+      "updated_count": 0,
+      "index_changed": false,
+      "session_flows": [
+        {
+          "flow_id": "software-install:section",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:software-install"
+          ],
+          "covered_evidence_ids": [
+            "manual:software-install"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        },
+        {
+          "flow_id": "handbook-software:license",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:handbook-software:license:5e6910d400cf",
+            "manual:handbook-software:license:4f97c6d90f9b",
+            "manual:handbook-software:license:9409f65b30a9"
+          ],
+          "covered_evidence_ids": [
+            "manual:handbook-software:license:5e6910d400cf",
+            "manual:handbook-software:license:4f97c6d90f9b",
+            "manual:handbook-software:license:9409f65b30a9"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        },
+        {
+          "flow_id": "handbook-software:windows-install",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:handbook-software:windows-install:19abb40dee92"
+          ],
+          "covered_evidence_ids": [
+            "manual:handbook-software:windows-install:19abb40dee92"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        }
+      ]
+    },
+    {
+      "query": {
+        "query": "VPN E102 Windows 11 客户端2.0",
+        "filters": {
+          "product": "vpn",
+          "os": "Windows 11",
+          "client_version": "2.0"
+        },
+        "limit": 5
+      },
+      "raw_chars": 20344,
+      "delivered_chars": 8278,
+      "raw_evidence_count": 5,
+      "new_count": 5,
+      "reused_count": 0,
+      "updated_count": 0,
+      "index_changed": false,
+      "session_flows": [
+        {
+          "flow_id": "vpn-e102-win2:section",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:vpn-e102-win2"
+          ],
+          "covered_evidence_ids": [
+            "manual:vpn-e102-win2"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        },
+        {
+          "flow_id": "handbook-vpn:win2-registration",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:handbook-vpn:win2-registration:10df81e3e65c",
+            "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "manual:handbook-vpn:win2-registration:237b79478e6d",
+            "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+            "manual:handbook-vpn:win2-registration:08862eace405",
+            "manual:handbook-vpn:win2-registration:cd0c80358c42"
+          ],
+          "covered_evidence_ids": [
+            "manual:handbook-vpn:win2-registration:10df81e3e65c",
+            "manual:handbook-vpn:win2-registration:237b79478e6d"
+          ],
+          "missing_evidence_ids": [
+            "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+            "manual:handbook-vpn:win2-registration:08862eace405",
+            "manual:handbook-vpn:win2-registration:cd0c80358c42"
+          ],
+          "complete": false,
+          "unavailable": {},
+          "reasons": [
+            "evidence_limit"
+          ],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        }
+      ]
+    },
+    {
+      "query": {
+        "query": "VPN E102 Windows 11 客户端2.0",
+        "filters": {
+          "product": "vpn",
+          "os": "Windows 11",
+          "client_version": "2.0"
+        },
+        "limit": 10
+      },
+      "raw_chars": 38308,
+      "delivered_chars": 7783,
+      "raw_evidence_count": 9,
+      "new_count": 4,
+      "reused_count": 5,
+      "updated_count": 0,
+      "index_changed": false,
+      "session_flows": [
+        {
+          "flow_id": "vpn-e102-win2:section",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:vpn-e102-win2"
+          ],
+          "covered_evidence_ids": [
+            "manual:vpn-e102-win2"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        },
+        {
+          "flow_id": "handbook-vpn:win2-registration",
+          "index_version": "793365e1072141dda6f30c6ff8041df3",
+          "expected_evidence_ids": [
+            "manual:handbook-vpn:win2-registration:10df81e3e65c",
+            "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "manual:handbook-vpn:win2-registration:237b79478e6d",
+            "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+            "manual:handbook-vpn:win2-registration:08862eace405",
+            "manual:handbook-vpn:win2-registration:cd0c80358c42"
+          ],
+          "covered_evidence_ids": [
+            "manual:handbook-vpn:win2-registration:10df81e3e65c",
+            "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "manual:handbook-vpn:win2-registration:237b79478e6d",
+            "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+            "manual:handbook-vpn:win2-registration:08862eace405",
+            "manual:handbook-vpn:win2-registration:cd0c80358c42"
+          ],
+          "missing_evidence_ids": [],
+          "complete": true,
+          "unavailable": {},
+          "reasons": [],
+          "coverage_basis": "full_evidence_retained_in_current_message_history"
+        }
+      ]
+    }
+  ],
+  "scope": "real_stdio_mcp_and_bge_cpu_with_deterministic_tool_sequence_no_live_llm_calls"
+}

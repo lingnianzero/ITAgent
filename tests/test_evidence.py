@@ -173,7 +173,7 @@ def test_invalid_flow_declarations_rejected(mutation):
         manual_records(doc, source_line=1)
 
 
-def test_real_search_expands_siblings_retains_unique_ids_and_diagnostics(settings):
+def test_real_search_returns_hits_then_explicit_read_keeps_order_and_diagnostics(settings):
     build_index(settings)
     knowledge = KnowledgeService(settings)
     seed = next(
@@ -181,16 +181,20 @@ def test_real_search_expands_siblings_retains_unique_ids_and_diagnostics(setting
         for r in knowledge.vector.index.records
         if r["metadata"].get("section_id") == "win2-registration" and "登记与连接" in r["metadata"]["section"]
     )
-    result = knowledge.search(seed["retrieval_text"], {"os": "Windows 11", "client_version": "2.0"}, limit=10)
-    flow = next(f for f in result["flows"] if f["flow_id"] == seed["metadata"]["flow_id"])
+    filters = {"os": "Windows 11", "client_version": "2.0"}
+    result = knowledge.search(seed["retrieval_text"], filters, limit=2)
+    assert len(result["evidence"]) <= 2
+    assert result["diagnostics"]["flow_read"]["automatic"] is False
+    assert not any(e["metadata"].get("retrieval_method") == "flow_expansion" for e in result["evidence"])
+    entry = next(e for e in result["flow_entries"] if e["flow_id"] == seed["metadata"]["flow_id"])
+    full = knowledge.get_business_flow(entry["flow_id"], entry["index_version"], filters)
+    flow = full["flows"][0]
     assert flow["complete"]
-    assert set(flow["expected_evidence_ids"]) <= {e["evidence_id"] for e in result["evidence"]}
-    assert len(result["context"]) <= knowledge.spec.retrieval.max_context_chars
+    assert [e["evidence_id"] for e in full["evidence"]] == flow["expected_evidence_ids"]
+    assert len(full["evidence"]) == 6
+    assert len(full["evidence"]) == len({e["evidence_id"] for e in full["evidence"]})
+    assert "已补齐声明范围" in full["context"]
     assert result["diagnostics"]["total"]["adopted_count"] == len(result["evidence"])
-    assert result["diagnostics"]["flow_expansion"]["expanded_chunks"] >= 5
-    partial = knowledge.search(seed["retrieval_text"], {"os": "Windows 11", "client_version": "2.0"}, limit=2)
-    assert any(not f["complete"] for f in partial["flows"])
-    assert "资料不完整" in partial["context"]
 
 
 def test_short_faq_is_single_complete_unit_and_graph_not_treated_as_flow():

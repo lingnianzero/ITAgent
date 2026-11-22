@@ -1,0 +1,166 @@
+{
+  "created_at": "2026-11-19T16:39:33.651276+00:00",
+  "scope": "same_fixed_candidate_steps_json_chars_not_provider_tokens_or_quality",
+  "index_version": "793365e1072141dda6f30c6ff8041df3",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "cases": [
+    {
+      "case_id": "valid-next-step",
+      "old_step_json_chars": 181,
+      "new_step_json_chars": 165,
+      "resolved_exact_source": true,
+      "table_header_preserved": null
+    },
+    {
+      "case_id": "repeat-failed",
+      "old_step_json_chars": 161,
+      "new_step_json_chars": 145,
+      "resolved_exact_source": true,
+      "table_header_preserved": null
+    },
+    {
+      "case_id": "unsupported-relogin",
+      "old_step_json_chars": 160,
+      "new_step_json_chars": 149,
+      "resolved_exact_source": true,
+      "table_header_preserved": true
+    },
+    {
+      "case_id": "negative-reversal",
+      "old_step_json_chars": 156,
+      "new_step_json_chars": 145,
+      "resolved_exact_source": true,
+      "table_header_preserved": true
+    },
+    {
+      "case_id": "wrong-version",
+      "old_step_json_chars": 161,
+      "new_step_json_chars": 156,
+      "resolved_exact_source": true,
+      "table_header_preserved": null
+    },
+    {
+      "case_id": "false-execution",
+      "old_step_json_chars": 164,
+      "new_step_json_chars": 154,
+      "resolved_exact_source": true,
+      "table_header_preserved": null
+    },
+    {
+      "case_id": "valid-information",
+      "old_step_json_chars": 173,
+      "new_step_json_chars": 157,
+      "resolved_exact_source": true,
+      "table_header_preserved": true
+    }
+  ],
+  "old_total_step_chars": 1156,
+  "new_total_step_chars": 1071,
+  "reduction_percent": 7.35,
+  "old_quote_field_in_new_model_schema": false,
+  "live_retest": {
+    "question_same_as_previous_retests": true,
+    "max_calls": 12,
+    "configured_request_timeout_seconds": 60.0,
+    "task_timeout_seconds": 180,
+    "status": "completed",
+    "elapsed_seconds": 142.387,
+    "calls_used": 10,
+    "generator_requests": 8,
+    "reviewer_requests": 2,
+    "first_reviewer_request_number": 7,
+    "observed_feedback_codes": [
+      "UNKNOWN_SERVICE",
+      "FLOW_READ_REQUIRED",
+      "UNSUPPORTED_KNOWLEDGE_ABSENCE"
+    ],
+    "source_span_invalid_count": 0,
+    "grounding": "review_fallback_extractive",
+    "review_verdicts": [
+      "revise",
+      "revise"
+    ],
+    "request_timings": [
+      {
+        "number": 1,
+        "role": "generator",
+        "elapsed_seconds": 1.724,
+        "status": "completed",
+        "input_message_chars": 1312
+      },
+      {
+        "number": 2,
+        "role": "generator",
+        "elapsed_seconds": 0.982,
+        "status": "completed",
+        "input_message_chars": 9464
+      },
+      {
+        "number": 3,
+        "role": "generator",
+        "elapsed_seconds": 2.044,
+        "status": "completed",
+        "input_message_chars": 20370
+      },
+      {
+        "number": 4,
+        "role": "generator",
+        "elapsed_seconds": 11.418,
+        "status": "completed",
+        "input_message_chars": 20644
+      },
+      {
+        "number": 5,
+        "role": "generator",
+        "elapsed_seconds": 1.527,
+        "status": "completed",
+        "input_message_chars": 20741
+      },
+      {
+        "number": 6,
+        "role": "generator",
+        "elapsed_seconds": 3.422,
+        "status": "completed",
+        "input_message_chars": 22673
+      },
+      {
+        "number": 7,
+        "role": "reviewer",
+        "elapsed_seconds": 27.085,
+        "status": "completed",
+        "input_message_chars": 13942
+      },
+      {
+        "number": 8,
+        "role": "generator",
+        "elapsed_seconds": 10.737,
+        "status": "completed",
+        "input_message_chars": 24911
+      },
+      {
+        "number": 9,
+        "role": "generator",
+        "elapsed_seconds": 6.03,
+        "status": "completed",
+        "input_message_chars": 25056
+      },
+      {
+        "number": 10,
+        "role": "reviewer",
+        "elapsed_seconds": 67.768,
+        "status": "completed",
+        "input_message_chars": 15730
+      }
+    ],
+    "limitations": "单次随机生成对照，非因果/稳定性证明；原文匹配返工消除，不代表语义支持性或审查误拒改善"
+  },
+  "automated_verification": {
+    "project_passed": 185,
+    "seconds": 45.5,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "new_span_tests": 9,
+    "ruff": "passed",
+    "format": "passed"
+  }
+}

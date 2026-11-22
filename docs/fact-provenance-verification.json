@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "elapsed_seconds": 66.217,
+  "error_code": "MODEL_BUDGET_EXHAUSTED",
+  "requests": 12,
+  "reviewer_requests": 1,
+  "completed_final_answer": false,
+  "notes": "Protocol/schema and fact-source corrections exhausted12-call budget; not quality acceptance.",
+  "automated_verification": {
+    "project_passed": 237,
+    "seconds": 71.14,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "new_fact_tests": 13
+  }
+}

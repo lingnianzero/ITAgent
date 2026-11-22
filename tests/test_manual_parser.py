@@ -168,8 +168,11 @@ def test_hierarchy_to_index_to_complete_context_end_to_end(settings, monkeypatch
     assert len(unit_map) == 2 and all(u["derived_by"] == "heading_hierarchy" for u in unit_map)
     seed = next(r for r in knowledge.vector.index.records if "操作步骤" in r["metadata"]["section"])
     result = knowledge.search(seed["retrieval_text"], {"os": "Windows 11", "client_version": "2.0"}, limit=10)
-    flow = next(f for f in result["flows"] if f["flow_id"] == seed["metadata"]["flow_id"])
-    assert flow["complete"]
+    entry = next(e for e in result["flow_entries"] if e["flow_id"] == seed["metadata"]["flow_id"])
+    result = knowledge.get_business_flow(
+        entry["flow_id"], entry["index_version"], {"os": "Windows 11", "client_version": "2.0"}
+    )
+    assert result["flows"][0]["complete"]
     assert "成功则验证业务" in result["context"]
     assert "记录钥匙串提示" not in result["context"]
     assert "不得关闭证书校验" in result["context"]

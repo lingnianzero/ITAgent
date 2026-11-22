@@ -1,0 +1,80 @@
+{
+  "status": "completed",
+  "elapsed_seconds": 39.421,
+  "max_calls": 12,
+  "model": "deepseek-flash",
+  "reviewer_mode": "none",
+  "reviewer_max_tokens": 4096,
+  "calls_used": 7,
+  "grounding": "reviewed_contextual_steps",
+  "request_timings": [
+    {
+      "number": 1,
+      "role": "generator",
+      "elapsed_seconds": 1.136,
+      "status": "completed"
+    },
+    {
+      "number": 2,
+      "role": "generator",
+      "elapsed_seconds": 1.201,
+      "status": "completed"
+    },
+    {
+      "number": 3,
+      "role": "generator",
+      "elapsed_seconds": 1.531,
+      "status": "completed"
+    },
+    {
+      "number": 4,
+      "role": "generator",
+      "elapsed_seconds": 10.492,
+      "status": "completed"
+    },
+    {
+      "number": 5,
+      "role": "reviewer",
+      "elapsed_seconds": 3.933,
+      "status": "completed"
+    },
+    {
+      "number": 6,
+      "role": "generator",
+      "elapsed_seconds": 7.193,
+      "status": "completed"
+    },
+    {
+      "number": 7,
+      "role": "reviewer",
+      "elapsed_seconds": 4.932,
+      "status": "completed"
+    }
+  ],
+  "review_summary": [
+    {
+      "attempt": 1,
+      "verdict": "clarify",
+      "issues": 1,
+      "assessments": {
+        "C0": "uncertain",
+        "C1": "supported",
+        "C2": "supported",
+        "C3": "supported"
+      }
+    },
+    {
+      "attempt": 2,
+      "verdict": "approve",
+      "issues": 0,
+      "assessments": {
+        "C0": "supported",
+        "C1": "supported",
+        "C2": "supported",
+        "C3": "supported",
+        "C4": "supported"
+      }
+    }
+  ],
+  "human_observation": "最终答复仍有“复核设备确为E102”的不准确表述（E102应为错误码），审查未指出；批准不等于事实支持性完全通过。"
+}

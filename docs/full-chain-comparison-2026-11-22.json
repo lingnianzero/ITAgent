@@ -1,0 +1,321 @@
+{
+  "comparison_scope": "same_question_single_runs_not_controlled_quality_benchmark",
+  "runs": [
+    {
+      "record": "reviewer-live.json",
+      "created_at": null,
+      "total_seconds": null,
+      "max_calls": 8,
+      "calls_used": 6,
+      "generator_requests": null,
+      "generator_seconds": null,
+      "review_requests": [],
+      "reviews": [
+        {
+          "attempt": 1,
+          "verdict": "unavailable",
+          "error_type": "OpenAITimeoutError"
+        }
+      ],
+      "grounding": "review_fallback_extractive",
+      "first_review_request_number": null,
+      "status": "completed"
+    },
+    {
+      "record": "reviewer-live-retest.json",
+      "created_at": "2026-11-19T12:24:55.546311+00:00",
+      "total_seconds": 81.935,
+      "max_calls": 8,
+      "calls_used": 7,
+      "generator_requests": 6,
+      "generator_seconds": 32.626,
+      "review_requests": [
+        {
+          "number": 7,
+          "seconds": 39.125,
+          "status": "completed",
+          "error_type": null
+        }
+      ],
+      "reviews": [
+        {
+          "attempt": 1,
+          "verdict": "revise",
+          "issues": [
+            {
+              "claim": "已查 VPN 服务状态（合成演示数据，非真实企业监控）：返回 operational；对应“E102 持续且服务正常”分支；按当前分支（E102 持续、服务查询正常）整理升级清单",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "manual:handbook-vpn:win2-registration:cd0c80358c42"
+              ],
+              "severity": "warning",
+              "kind": "applicability",
+              "issue": "服务查询结果来自合成演示观测（is_mock=true，notice 明确“不代表真实企业”），不是真实服务监控。候选答复虽标注了数据性质，但结论仍把 mock 的 operational 当作“服务正常”并据此选定结果分支表的“E102 持续且服务正常”行、在第 4 步写成“服务查询正常”。手册要求工具结果只支持“当时观察”、静态/非实时数据不能证明实时服务健康，且服务查询未完成/无法确证时须记录为“查询未完成”，不能填成“服务正常”。当前写法会让合成数据冒充服务健康结论，影响分支选择与升级清单中的“服务查询结果”字段。",
+              "suggested_task": "改写为条件式分支：说明当前仅为合成演示返回 operational、真实监控状态未确认，故不得直接判定“服务正常”；将第 4 步改为“若真实服务查询确认正常，则整理升级清单等待授权；若无法确证，按‘查询未完成’记录并继续补查”，并在升级清单中将服务状态记为“合成/未确证”而非“服务正常”。"
+            },
+            {
+              "claim": "先看设置页显示的设备登记状态，再整理已尝试步骤及每一步的实际结果，作为补查记录；补齐升级清单所需信息：设备标识须来自你可访问的当前设备，发生时间与步骤结果如实记录",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "流程块 1 明确要求记录“首次连接就失败还是曾经成功后才出现”，以及“更换电脑、迁移配置与首次失败的先后顺序”，并要求保留错误原文/截图时只保留错误区域、遮盖账号、二维码和其他个人信息。候选的补查与升级清单字段（第 3、5 步）只覆盖设备登记状态、设备标识、发生时间与步骤结果，遗漏了首次失败时序与配置迁移顺序，以及保存失败记录时的截图脱敏要求；而该流程恰恰让用户“保留两次刷新失败的记录”，存在把含个人信息的截图带入升级清单的风险。",
+              "suggested_task": "在第 3/5 步补齐两个记录项：一是“首次连接即失败 / 曾经成功后再失败”及更换电脑、迁移配置与首次失败的时间顺序；二是要求保留记录时截图仅留错误区域并遮盖账号、二维码等个人信息，作为升级清单的必填提示。"
+            },
+            {
+              "claim": "先确认刷新时是否出现新的提示或错误码变化；有新错误原文就按新错误重新识别，不再套用 E102 步骤（evidence_id 仅 b61a3d3af02e）",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "manual:handbook-vpn:win2-registration:237b79478e6d"
+              ],
+              "severity": "warning",
+              "kind": "unsupported",
+              "issue": "该 action 的“错误码变为其他值则重新识别、不继续套用 E102 步骤”来自结果分支表（237b79478e6d），但步骤级 evidence_id 只给了 b61a3d3af02e，其原文仅覆盖“刷新中出现新提示、未定义错误不能解释为同一原因”，不能单独支撑“错误码变化”这一分支判定，步骤级引用与 action 覆盖范围不一致。",
+              "suggested_task": "为该步骤追加 237b79478e6d（分支表“错误码变为其他值 → 重新识别问题，不继续套用 E102 步骤”一行）作为 evidence，或把“错误码变化”拆为独立步骤并绑定对应证据。"
+            }
+          ]
+        }
+      ],
+      "grounding": "review_fallback_extractive",
+      "first_review_request_number": 7,
+      "status": "completed"
+    },
+    {
+      "record": "reviewer-live-retest-12.json",
+      "created_at": "2026-11-19T12:58:53.181996+00:00",
+      "total_seconds": 189.657,
+      "max_calls": 12,
+      "calls_used": 12,
+      "generator_requests": 10,
+      "generator_seconds": 97.449,
+      "review_requests": [
+        {
+          "number": 10,
+          "seconds": 41.886,
+          "status": "completed",
+          "error_type": null
+        },
+        {
+          "number": 12,
+          "seconds": 40.349,
+          "status": "failed",
+          "error_type": "CancelledError"
+        }
+      ],
+      "reviews": [
+        {
+          "attempt": 1,
+          "verdict": "revise",
+          "issues": [
+            {
+              "claim": "升级清单需含设备标识 E102、Windows 11、客户端 2.0、E102 错误码与时间……",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "manual:handbook-vpn:win2-registration:08862eace405"
+              ],
+              "severity": "error",
+              "kind": "unsupported",
+              "issue": "用户原文只说“新设备E102”，没有提供错误码原文或发生时间；候选把 E102 直接当成“错误码”写入升级清单。手册块1要求记录客户端显示的错误码并保留用户原始表述，块4要求整理错误码与发生时间，块5模板明确“未知项明确写未知”。把设备标识当作错误码会污染升级清单，并可能导致按错误分支处理。",
+              "suggested_task": "将清单项改为“错误码原文（用户未提供时写未知）、发生时间（未知写未知）”，E102 仅作为设备标识保留；如需错误码，先请用户提供客户端“关于”页面或错误提示原文，不要自行假定为 E102。"
+            },
+            {
+              "claim": "步骤1“服务状态已查为 operational”与步骤2按“E102 持续且服务正常”分支整理升级清单",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "分支“E102 持续且服务正常”的“服务正常”前提仅来自 is_mock=true 的合成工具观察，不是对用户环境的真实查询，上下文也说明工具状态不是用户确认。手册块6要求知识来源与工具结果分开，且静态知识/过去状态不能证明实时服务健康；块4要求服务查询超时记“查询未完成”。候选正文虽标注“合成”，但 procedure 动作把“服务正常”当成既定条件，knowledge_conclusion.missing_conditions 仍为空，未列出“错误码原文未提供”“真实服务状态未确认”等条件。",
+              "suggested_task": "将服务状态明确标注为“合成观察/未确认”；步骤改为：若真实服务查询可用则记录返回值，若无真实查询或超时则记“查询未完成”，不得写成“服务正常”；升级清单可准备，但不要以“服务正常”作为已确认前提，并在 missing_conditions 中列出未确认项。"
+            },
+            {
+              "claim": "“服务查询超时只能记‘查询未完成’”“不承诺修复时间”“建单需你明确授权，未授权不得建单或关闭已有工单”等表述",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+                "manual:handbook-vpn:win2-registration:cd0c80358c42",
+                "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+              ],
+              "severity": "warning",
+              "kind": "unsupported",
+              "issue": "答案中“服务查询超时只能记查询未完成”“不承诺修复时间”出自块4，“只有用户明确要求创建工单且信息足够才交给业务执行层”出自块6，但 evidence_ids 只列了块1/2/3，steps 中也未附块4、块6的原文短引。用户明确要求“原文依据需完整”，现有引用无法覆盖这些新增主张，审计时无法从 evidence_ids 直接核验。",
+              "suggested_task": "在 evidence_ids 中补入 eaf8391d67aa（块4）和 cd0c80358c42（块6）并附对应原文短引，或删去/收窄未被引用块支持的主张；保持简短，不搬整章原文。"
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "verdict": "unavailable",
+          "error_type": "TimeoutError"
+        }
+      ],
+      "grounding": "review_fallback_extractive",
+      "first_review_request_number": 10,
+      "status": "completed"
+    },
+    {
+      "record": "source-spans-live.json",
+      "created_at": "2026-11-19T16:38:32.051193+00:00",
+      "total_seconds": 142.387,
+      "max_calls": 12,
+      "calls_used": 10,
+      "generator_requests": 8,
+      "generator_seconds": 37.884,
+      "review_requests": [
+        {
+          "number": 7,
+          "seconds": 27.085,
+          "status": "completed",
+          "error_type": null
+        },
+        {
+          "number": 10,
+          "seconds": 67.768,
+          "status": "completed",
+          "error_type": null
+        }
+      ],
+      "reviews": [
+        {
+          "attempt": 1,
+          "verdict": "revise",
+          "issues": [
+            {
+              "claim": "按结果分支处理：E102 持续且服务无整体故障 → 整理升级清单，等待用户授权",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:237b79478e6d",
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "分支表给出的升级路径前提是“E102 持续且服务正常”，而候选答复自身的补查结果显示企业认证服务返回 UNKNOWN_SERVICE、不足以判断根因，因此“服务无整体故障”是对未确认状态的推断，不能由一次 operational + 一次查询失败推出；同时分支表另有“登记状态不明确 → 澄清设置页面提示”一条，用户只说刷新两次失败，并未说明设置页显示的登记状态文字，该条件尚未排除。候选答复把升级准备呈现为已选定的唯一分支，缺少前提说明。",
+              "suggested_task": "修订第 4 步：明确“服务正常”未被证实（企业认证服务状态未知），说明升级清单只是预先准备而非已确认适用分支；并补一句简短澄清，请用户给出设置页当前显示的设备登记状态文字（若提示不明确，按“登记状态不明确”分支先澄清，不盲目重装）。"
+            },
+            {
+              "claim": "如实登记本次服务查询结果：企业认证服务查询失败，记为“查询未完成”，不填成服务正常",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "warning",
+              "kind": "unsupported",
+              "issue": "被引原文的规则是“服务查询超时应记录为‘查询未完成’”，针对的是超时；本次工具返回的是错误码 UNKNOWN_SERVICE（服务名无法识别），手册未定义该情形。候选答复以“按手册”为由把 UNKNOWN_SERVICE 直接等同为“查询未完成”，属于把一条超时规则外推到未定义错误，可能掩盖服务名写错等问题；手册模板（08862eace405）实际要求记录“工具返回值或查询失败”，应保留原始错误码。",
+              "suggested_task": "修订第 3 步：原样记录工具返回 UNKNOWN_SERVICE 与服务名，标注“手册未定义该错误码，不能视为服务正常，也不能直接归为超时/查询未完成”；不要用“按手册”为这一归类背书。"
+            },
+            {
+              "claim": "整理升级所需信息：设备标识 E102、系统、客户端版本、错误码与发生时间、已尝试步骤及结果、服务查询结果",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:10df81e3e65c",
+                "manual:handbook-vpn:win2-registration:08862eace405"
+              ],
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "候选答复声称已完整读取 6/6 段，但升级信息清单遗漏了两个已被完整读取块中的核对项：10df81e3e65c 要求确认“首次连接就失败还是曾经成功后才出现”以及更换电脑、迁移配置与首次失败的先后顺序；08862eace405 的补充记录模板含“设备登记状态：检查结果”与“用户诉求”字段，清单中也没有登记状态与用户诉求。缺少这些项会使“信息足够”的建单前提无法判断。",
+              "suggested_task": "修订第 6 步：在升级信息清单中补入“首次失败还是曾成功”“换机/迁移配置时间顺序”“用户确认的设备登记状态文字”“用户诉求（继续排查／授权建单）”，并保持简短。"
+            },
+            {
+              "claim": "步骤 6 以 sp-a2ed47c3fa45e962-13-13 作为“整理升级所需信息”的依据",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "warning",
+              "kind": "unsupported",
+              "issue": "该 span 内容是“下午开会必须修好”的紧急程度记录、工单提交不等于确定修复承诺、已有工单先查归属与状态，并不包含设备标识/系统/版本/错误码/已尝试步骤这类清单条目；清单条目只由同证据的 span 11 支持。当前引用把不支撑该 action 的原文挂在了该步骤下。",
+              "suggested_task": "将步骤 6 的证据锚点改为 sp-a2ed47c3fa45e962-11-11（必要时加模板段 08862eace405）；span 13 仅保留在“工单不等于确定修复时间”这一表述下。"
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "verdict": "revise",
+          "issues": [
+            {
+              "claim": "步骤9要求“已有工单先核归属与状态再决定是否补充”，即查询已有工单的归属和状态。",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "error",
+              "kind": "user_constraint",
+              "issue": "用户已明确要求“不要查设备工单”。步骤9仍指示查询已有工单归属与状态，直接违反该用户约束。手册该句以“若已有工单”为条件，但也不能覆盖用户的明确禁止；该action也不贴合用户已尝试的刷新失败步骤。",
+              "suggested_task": "从流程中删除“核已有工单归属与状态”动作，或改为仅在用户明确解除“不要查设备工单”限制后才执行；当前应建议用户自行核对已有工单，而不是由回答方查询。"
+            },
+            {
+              "claim": "步骤9无条件包含“记录紧急程度与业务影响”。",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:eaf8391d67aa"
+              ],
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "手册将“记录紧急程度及业务影响”限定在用户描述中出现紧急诉求（如“下午开会必须修好”）时。用户本次未提供紧急程度或业务影响，该动作缺乏触发条件，也超出“下一步简短操作”的范围。",
+              "suggested_task": "将紧急程度/业务影响记录改为条件动作；仅当用户主动提供该信息时再记录，或从当前即时流程中移除。"
+            },
+            {
+              "claim": "回答给出10个步骤和较长说明，而不是用户要求的“下一步简短操作”。",
+              "evidence_ids": [],
+              "severity": "warning",
+              "kind": "user_constraint",
+              "issue": "用户明确要求“给我下一步简短操作”。候选回答包含10个步骤和较多前置说明，未满足简短性约束，可能让用户难以抓住真正的下一步。",
+              "suggested_task": "压缩为即时下一步，例如先询问设备登记状态文字并记录两次刷新失败信息；其余核对项可放入可选清单或后续分支，不逐条展开。"
+            },
+            {
+              "claim": "步骤2先登记服务查询结果，步骤4才澄清设备登记状态；步骤1又把“登记状态”直接列入已保留的失败记录。",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+                "manual:handbook-vpn:win2-registration:237b79478e6d"
+              ],
+              "severity": "warning",
+              "kind": "missing_condition",
+              "issue": "手册流程是先记录登记状态和已尝试步骤，再补查服务状态。用户尚未提供设置页的登记状态文字，步骤1却假定已有该记录，步骤2又先做服务查询，造成流程顺序与缺失条件不一致。",
+              "suggested_task": "调整顺序：先询问并记录设备登记状态文字和两次刷新结果，再登记服务查询；删除步骤1中“登记状态已知”的假定。"
+            },
+            {
+              "claim": "knowledge_conclusion.missing_conditions为空，但回答又要求用户补充设备登记状态文字。",
+              "evidence_ids": [
+                "manual:handbook-vpn:win2-registration:237b79478e6d"
+              ],
+              "severity": "warning",
+              "kind": "other",
+              "issue": "元数据声称没有缺失条件，而回答本身把“设备登记状态文字”作为需要用户补充的信息，并据此走“登记状态不明确”分支。该不一致可能误导后续处理。",
+              "suggested_task": "将设备登记状态文字加入missing_conditions，或删除该澄清请求；保持结论元数据与实际流程一致。"
+            }
+          ]
+        }
+      ],
+      "grounding": "review_fallback_extractive",
+      "first_review_request_number": 7,
+      "status": "completed"
+    },
+    {
+      "record": "full-chain-2026-11-22.json",
+      "created_at": "2026-11-22T06:31:45.153625+00:00",
+      "total_seconds": 193.2,
+      "max_calls": 12,
+      "calls_used": 7,
+      "generator_requests": 6,
+      "generator_seconds": 27.292,
+      "review_requests": [
+        {
+          "number": 7,
+          "seconds": 152.343,
+          "status": "failed",
+          "error_type": "CancelledError"
+        }
+      ],
+      "reviews": [
+        {
+          "attempt": 1,
+          "verdict": "unavailable",
+          "error_type": "TimeoutError"
+        }
+      ],
+      "grounding": "review_fallback_extractive",
+      "first_review_request_number": 7,
+      "status": "completed"
+    }
+  ]
+}

@@ -17,9 +17,12 @@ from knowledge_adapter import KnowledgeRecord, KnowledgeVectorRetriever, build_k
 from pipeline import RetrievalPipeline
 from semantic_request import SemanticRetrievalRequest
 
+from it_helpdesk.answer_grounding import retrieval_assessment
+from it_helpdesk.business_flows import BusinessFlowReader, assemble_search_hits, validate_filters
 from it_helpdesk.config import Settings, project_root
+from it_helpdesk.contracts import DomainError
 from it_helpdesk.embedding import BgeSmallCpuEncoder
-from it_helpdesk.evidence import ExpansionPolicy, adoption_counts, assemble_evidence
+from it_helpdesk.evidence import adoption_counts
 from it_helpdesk.ingestion import (
     CORPUS_TEMPLATE_VERSION,
     DEFAULT_CHUNK_POLICY,
@@ -282,16 +285,27 @@ class KnowledgeService:
             domain="it_helpdesk",
         )
 
+    def flow_reader(self):
+        return BusinessFlowReader(
+            self.vector.index.records,
+            json.loads((self.directory / "business-units.json").read_text()),
+            self.directory.name,
+            self.settings.flow_max_response_chars,
+        )
+
+    def get_business_flow(self, flow_id: str, index_version: str, filters: dict | None = None) -> dict:
+        if source_hashes() != self.manifest["source_hashes"]:
+            raise DomainError("SOURCE_CHANGED")
+        return self.flow_reader().read(flow_id, index_version, filters)
+
     def search(
         self, query: str, filters: dict | None = None, limit: int = 5, plan: dict | None = None
     ) -> dict:
         if source_hashes() != self.manifest["source_hashes"]:
             raise ValueError("Source changed; rebuild index")
-        filters = filters or {}
-        if set(filters) - {"os", "client_version", "product"} or not 1 <= limit <= 10:
+        filters = validate_filters(filters)
+        if type(limit) is not int or not 1 <= limit <= 10:
             raise ValueError("Invalid filters or limit")
-        if any(v is not None and not isinstance(v, str) for v in filters.values()):
-            raise ValueError("Filter values must be strings")
         warning = None
         if plan is None:
             # Explicit offline linker, not advertised as model planning.
@@ -355,37 +369,30 @@ class KnowledgeService:
                 )
                 evidence["source"] = meta["source"]
                 evidence["is_mock"] = any(part["is_mock"] for part in path)
-        selected, context, flows, expansion_warnings = assemble_evidence(
+        selected, context, flows, entries, search_warnings = assemble_search_hits(
             result.get("evidence", []),
-            list(self.vector.index.records),
-            filters,
+            self.flow_reader(),
             limit=limit,
             max_chars=self.spec.retrieval.max_context_chars,
-            policy=ExpansionPolicy(),
         )
         candidate_count = len(result.get("evidence", []))
         result["evidence"] = selected
         result["context"] = context
         result["flows"] = flows
-        result["warnings"] = list(dict.fromkeys([*result["warnings"], *expansion_warnings]))
+        result["flow_entries"] = entries
+        result["operation"] = "search"
+        result["warnings"] = list(dict.fromkeys([*result["warnings"], *search_warnings]))
         counts = adoption_counts(selected)
         for route in ("graph", "vector"):
             result["diagnostics"][route]["adopted_count"] = counts[route]
         for kind, source_counts in result["diagnostics"]["vector"].get("source_counts", {}).items():
             source_counts["adopted_count"] = sum(e["source_kind"] == kind for e in selected)
-        result["diagnostics"]["flow_expansion"] = {
-            "units": len(flows),
-            "complete_units": sum(f["complete"] for f in flows),
-            "expanded_chunks": sum(
-                e["metadata"].get("retrieval_method") == "flow_expansion" for e in selected
-            ),
-            "policy": {"max_flow_chunks": 12, "max_flow_chars": 6500},
-        }
+        result["diagnostics"]["flow_read"] = {"automatic": False, "entry_count": len(entries)}
         result["diagnostics"]["total"].update(
             adopted_count=len(selected),
             context_chars=len(context),
             limited=result["diagnostics"]["total"]["limited"]
-            or bool(expansion_warnings)
+            or bool(search_warnings)
             or len(selected) < candidate_count,
         )
         result["status"] = "mock_only" if result["evidence"] else "no_evidence"
@@ -398,4 +405,5 @@ class KnowledgeService:
             "semantic_quality_verified": False,
             "encoder": self.manifest.get("encoder", {}),
         }
+        result["retrieval_assessment"] = retrieval_assessment({"ok": True, "data": result})
         return result

@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,12 @@ class Settings(BaseSettings):
     embedding_max_length: int = Field(default=512, ge=32, le=512)
     embedding_cpu_threads: int = Field(default=2, ge=1, le=16)
     embedding_query_timeout_seconds: float = Field(default=120, gt=0, le=600)
+    flow_max_response_chars: int = Field(default=60000, ge=1000, le=500000)
+    reviewer_max_output_tokens: int = Field(default=4096, ge=64, le=65536)
+    reviewer_reasoning_effort: Literal["none", "low", "high"] = "none"
+    reviewer_enabled: bool = True
+    reviewer_max_revisions: int = Field(default=1, ge=0, le=1)
+    reviewer_max_context_chars: int = Field(default=80000, ge=1000, le=200000)
     langsmith_tracing: bool = False
 
     @property

@@ -38,6 +38,7 @@ class MCPTools:
                 "EMBEDDING_MAX_LENGTH": str(self.settings.embedding_max_length),
                 "EMBEDDING_CPU_THREADS": str(self.settings.embedding_cpu_threads),
                 "EMBEDDING_QUERY_TIMEOUT_SECONDS": str(self.settings.embedding_query_timeout_seconds),
+                "FLOW_MAX_RESPONSE_CHARS": str(self.settings.flow_max_response_chars),
                 "LANGSMITH_TRACING": "false",
             }
         )

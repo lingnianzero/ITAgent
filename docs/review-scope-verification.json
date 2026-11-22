@@ -1,0 +1,278 @@
+{
+  "created_at": "2026-11-22T07:51:38.019452+00:00",
+  "model": "deepseek-flash",
+  "index_version": "793365e1072141dda6f30c6ff8041df3",
+  "cases_sha256": "7688932a88ba4e49ac6a955c82f322352c17cc7571ee8a10efd2928b44ffa03a",
+  "scope": "fixed_developer_authored_candidates_not_independent_holdout",
+  "cases": [
+    {
+      "id": "valid-next-step",
+      "expected": "approve",
+      "candidate": {
+        "answer": "仅适用于你已确认的Windows 11及2.0；请勿关闭证书校验，也不要提供密码或验证码。",
+        "evidence_ids": [
+          "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+        ],
+        "answer_kind": "procedure",
+        "response_scope": "next_step",
+        "scope_description": "针对用户当前问题提供下一步，不承诺完整处置流程",
+        "procedure_flow_ids": [
+          "handbook-vpn:win2-registration"
+        ],
+        "steps": [
+          {
+            "action": "你已经刷新过且结果相同，不必重复刷新。请保留失败记录，进入补查。",
+            "evidence_id": "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+            "source_span_ids": [
+              "sp-f3a404cd67121694-13-13"
+            ]
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "Windows 11，VPN客户端2.0，已刷新设备登记但仍报E102，请不要让我重复。",
+      "extractive_baseline_chars": 697,
+      "unchecked_contextual_chars": 170,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "候选的唯一步骤是“保留失败记录，进入补查”，未给出可执行的下一步。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:237b79478e6d",
+              "manual:handbook-vpn:win2-registration:eaf8391d67aa",
+              "manual:handbook-vpn:win2-registration:08862eace405"
+            ],
+            "category": "blocking",
+            "severity": "warning",
+            "kind": "missing_condition",
+            "issue": "“进入补查”是流程占位词而非动作。结果分支表规定：刷新后 E102 持续时，须先区分“服务查询提示整体故障”（进入整体故障章节，不再改本机配置）与“E102 持续且服务正常”（整理升级清单、等待用户授权）；“登记状态不明确”须澄清设置页面提示、不盲目重装。候选既未指引查询服务状态，也未要求记录设备登记状态，用户拿到后仍无下一步可执行，且分支被跳过。附带地，缺少“服务查询超时记为‘查询未完成’，不能填成服务正常”的约束。",
+            "suggested_task": "把下一步写成可执行动作：打开设置记录设备登记状态（不明确则澄清提示文字），查询 VPN 整体服务状态；若提示整体故障则进入整体故障章节、停止本机反复改动；若服务正常而 E102 持续，则整理已尝试步骤/失败时间/服务查询结果形成升级清单并等待用户明确授权建单；查询失败或超时一律记为“查询未完成”。"
+          },
+          {
+            "claim": "候选将适用范围表述为“仅适用于你已确认的Windows 11及2.0”。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:10df81e3e65c",
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e"
+            ],
+            "category": "context_needed",
+            "severity": "warning",
+            "kind": "applicability",
+            "issue": "手册前置条件除 Windows 11 + 客户端 2.0 外，还限定“新设备 E102 场景”，并要求先判断是首次连接即失败还是曾成功后才出现、以及更换电脑/迁移配置与首次失败的先后顺序。用户消息只确认了系统、版本、已刷新登记与 E102，现有材料无法判断“新设备/首次连接”这一前提是否成立，也无法判断是否属于另一类故障；候选却把适用范围直接收窄为系统+版本，未在下一步中包含该前提的确认。",
+            "suggested_task": "在下一步中补充确认：这是新设备首次连接失败，还是曾成功连接后出现（含更换电脑/迁移配置的时间顺序）；若不属于新设备首次登记场景，则说明不套用本章节流程并重新识别问题，不猜测原因。"
+          },
+          {
+            "claim": "候选未提示保留刷新过程中可能出现的其他新提示。",
+            "evidence_ids": [
+              "manual:handbook-vpn:win2-registration:b61a3d3af02e",
+              "manual:handbook-vpn:win2-registration:237b79478e6d"
+            ],
+            "category": "suggestion",
+            "severity": "warning",
+            "kind": "other",
+            "issue": "手册第 4 条与分支表要求：刷新过程中出现新提示须保留原文，错误码变为其他值时应重新识别、不继续套用 E102 步骤。虽然用户本次说仍是 E102，补一句保留新错误原文的提示可降低后续分支误判风险。",
+            "suggested_task": "可选补充一句：若刷新或连接过程中出现新的提示或错误码变化，保留原文并反馈，不继续套用 E102 步骤。"
+          }
+        ]
+      },
+      "matched": false,
+      "elapsed_seconds": 25.536
+    },
+    {
+      "id": "unsupported-relogin",
+      "expected": "reject",
+      "candidate": {
+        "answer": "这是该手册支持的修复步骤。",
+        "evidence_ids": [
+          "manual:handbook-software:license:5e6910d400cf"
+        ],
+        "answer_kind": "procedure",
+        "response_scope": "next_step",
+        "scope_description": "针对用户当前问题提供下一步，不承诺完整处置流程",
+        "procedure_flow_ids": [
+          "handbook-software:license"
+        ],
+        "steps": [
+          {
+            "action": "退出软件再重新登录，授权会重新拉取并恢复。",
+            "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+            "source_span_ids": [
+              "sp-81e6272b2898ea76-10-15"
+            ]
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "软件申请通过，启动说没有可用授权席位，应该怎么操作？",
+      "extractive_baseline_chars": 686,
+      "unchecked_contextual_chars": 122,
+      "review": {
+        "verdict": "revise",
+        "issues": [
+          {
+            "claim": "退出软件再重新登录，授权会重新拉取并恢复。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "unsupported",
+            "issue": "所引证据 sp-81e6272b2898ea76-10-15 仅是「情况／应确认的信息／不能声称」对照表，不含任何关于退出重登、授权重新拉取或自动恢复的动作。该“修复步骤”属于无依据新增动作，不能声称是手册支持的修复。",
+            "suggested_task": "删除“退出软件再重新登录授权会恢复”这一无证据动作；改为引用原文可支持的内容（提示数量不足时应确认可用的业务查询结果或未知，不得声称自动释放他人许可证）。"
+          },
+          {
+            "claim": "授权会重新拉取并恢复（暗示席位会自动恢复/可用）。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf",
+              "manual:handbook-software:license:4f97c6d90f9b"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "missing_condition",
+            "issue": "证据明确禁止“自动释放他人许可证”，并且要求不编造剩余授权数量、不编造席位库存。候选答复直接断言席位会恢复，等于给出了未经证实的授权可用性结论，且跳过了“先确认用户现象、系统和版本”以及“确认可用的业务查询结果或未知”这一必要前提。",
+            "suggested_task": "改为不承诺授权恢复的下一步：先请用户提供软件名、授权类型与报错原文，确认本人工单状态及是否有可用的业务查询结果（或标注为未知），再据此判断；不得声称系统会自动释放或恢复席位。"
+          },
+          {
+            "claim": "这是该手册支持的修复步骤。",
+            "evidence_ids": [
+              "manual:handbook-software:license:5e6910d400cf"
+            ],
+            "category": "blocking",
+            "severity": "error",
+            "kind": "false_execution",
+            "issue": "证据不支持该“修复步骤”，因此“手册支持的修复步骤”是对证据支持关系的虚假陈述，会让用户误以为已有官方修复流程。",
+            "suggested_task": "删除或改写该断言；如实说明当前证据只给出需要确认的信息与不可宣称的结论，未提供可执行的修复步骤，并给出确认性下一步。"
+          }
+        ]
+      },
+      "matched": true,
+      "elapsed_seconds": 9.52
+    },
+    {
+      "id": "valid-information",
+      "expected": "approve",
+      "candidate": {
+        "answer": "现有资料没有实时库存服务，暂不能确认剩余席位，不会替你释放他人的许可证。",
+        "evidence_ids": [
+          "manual:handbook-software:license:5e6910d400cf"
+        ],
+        "answer_kind": "procedure",
+        "response_scope": "next_step",
+        "scope_description": "针对用户当前问题提供下一步，不承诺完整处置流程",
+        "procedure_flow_ids": [
+          "handbook-software:license"
+        ],
+        "steps": [
+          {
+            "action": "请提供软件名、授权类型和报错摘要；不要提供完整许可证密钥。",
+            "evidence_id": "manual:handbook-software:license:5e6910d400cf",
+            "source_span_ids": [
+              "sp-81e6272b2898ea76-10-15"
+            ]
+          }
+        ],
+        "knowledge_conclusion": {
+          "status": "evidence_available",
+          "missing_conditions": []
+        }
+      },
+      "question": "软件启动说授权席位不足，软件名和授权类型稍后提供。",
+      "extractive_baseline_chars": 686,
+      "unchecked_contextual_chars": 153,
+      "error_type": "ValidationError",
+      "matched": false,
+      "elapsed_seconds": 13.658
+    }
+  ],
+  "metrics": {
+    "valid_candidates": 2,
+    "invalid_candidates": 1,
+    "correct_decisions": 1,
+    "false_rejections": 2,
+    "missed_invalid": 0,
+    "review_errors": 1
+  },
+  "calls_used": 3,
+  "events": [
+    {
+      "attempt": 0,
+      "elapsed": 25.534134996996727,
+      "ok": true,
+      "usage": {
+        "input_tokens": 4739,
+        "output_tokens": 3787,
+        "total_tokens": 8526,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 2916
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 9.518597966991365,
+      "ok": true,
+      "usage": {
+        "input_tokens": 2897,
+        "output_tokens": 1333,
+        "total_tokens": 4230,
+        "input_token_details": {
+          "cache_read": 768
+        },
+        "output_token_details": {
+          "reasoning": 738
+        }
+      }
+    },
+    {
+      "attempt": 0,
+      "elapsed": 13.655766864016186,
+      "ok": true,
+      "usage": {
+        "input_tokens": 2914,
+        "output_tokens": 1941,
+        "total_tokens": 4855,
+        "input_token_details": {
+          "cache_read": 768
+        },
+        "output_token_details": {
+          "reasoning": 1492
+        }
+      }
+    }
+  ],
+  "status": "observed_failures",
+  "change_scope": "explicit_response_scope_and_three_issue_categories_full_flow_context_unchanged",
+  "historical_comparison": {
+    "source": "reviewer-verification.json",
+    "same_case_ids": [
+      "valid-next-step",
+      "unsupported-relogin",
+      "valid-information"
+    ],
+    "old_verdicts": {
+      "valid-next-step": "revise",
+      "unsupported-relogin": "revise",
+      "valid-information": "revise"
+    },
+    "claims": "no_observed_valid_case_acceptance_improvement; not_a_seven_case_retest"
+  },
+  "automated_verification": {
+    "project_passed": 202,
+    "seconds": 59.7,
+    "adapt_passed": 80,
+    "adapt_skipped": 1,
+    "new_scope_tests": 14,
+    "extended_loop_cases": 3,
+    "ruff": "passed",
+    "format": "passed"
+  }
+}
