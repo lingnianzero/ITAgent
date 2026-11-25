@@ -6,16 +6,20 @@ import sys
 from pathlib import Path
 
 import typer
+from pydantic import ValidationError
 
+from it_helpdesk.accounts import validate_user
 from it_helpdesk.config import Settings
 from it_helpdesk.contracts import DomainError, TicketPayload
 from it_helpdesk.embedding import MODEL_REVISION, prepare_model
-from it_helpdesk.llm import ask, smoke
+from it_helpdesk.helpdesk import AskRequest, Helpdesk
+from it_helpdesk.llm import DEFAULT_MAX_CALLS, smoke
 from it_helpdesk.mcp_client import MCPTools
 from it_helpdesk.retrieval import KnowledgeService, build_index
 from it_helpdesk.retrieval_eval import evaluate
-from it_helpdesk.services import BusinessService, validate_user
+from it_helpdesk.services import BusinessService
 from it_helpdesk.storage import TaskStore, initialize_databases
+from it_helpdesk.task_memory import AttemptOutcome
 from it_helpdesk.workflow import Application
 
 app = typer.Typer(help="合成企业 IT 服务台：CLI、MCP 与可恢复工单。")
@@ -25,11 +29,12 @@ def output(value):
     typer.echo(json.dumps(value, ensure_ascii=False, indent=2))
 
 
-def run(coro):
+def run(coro, *, task_id=None):
+    context = {"task_id": task_id} if task_id else {}
     try:
         return asyncio.run(coro)
     except DomainError as exc:
-        output({"ok": False, "error_code": exc.code, "retryable": exc.retryable})
+        output({"ok": False, "error_code": exc.code, "retryable": exc.retryable, **context})
         raise typer.Exit(1) from exc
     except Exception as exc:
         # Never print provider exception bodies, keys, paths or SQL.
@@ -38,7 +43,12 @@ def run(coro):
                 "ok": False,
                 "error_type": type(exc).__name__,
                 "status": "failed_or_unknown",
-                "hint": "若写动作已派发，请保留 task_id 并 resume；不要另建动作。",
+                "hint": (
+                    "问答未完成，请使用同一 task_id 重试。"
+                    if task_id
+                    else "若写动作已派发，请保留 task_id 并 resume；不要另建动作。"
+                ),
+                **context,
             }
         )
         raise typer.Exit(1) from exc
@@ -91,7 +101,15 @@ def init_db():
             "ok": True,
             "is_mock": True,
             "databases": ["business.sqlite", "application.sqlite"],
-            "tables": ["tickets", "ledger", "ticket_events", "tasks", "actions"],
+            "tables": [
+                "tickets",
+                "ledger",
+                "ticket_events",
+                "tasks",
+                "actions",
+                "task_turns",
+                "ticket_drafts",
+            ],
             "records_inserted": 0,
         }
     )
@@ -228,14 +246,59 @@ def mcp_smoke(user: str = "alice"):
 
 @app.command("ask")
 def ask_command(
-    question: str, backend: str = "fake", user: str = "alice", max_calls: int = typer.Option(8, min=1, max=20)
+    question: str,
+    backend: str = "fake",
+    user: str = "alice",
+    max_calls: int = typer.Option(DEFAULT_MAX_CALLS, min=1, max=20),
+    task_id: str | None = typer.Option(None, help="继续已有排障任务。省略则创建新任务。"),
+    attempted_step: str | None = typer.Option(None, help="登记用户实际做过的一个步骤。"),
+    outcome: AttemptOutcome | None = typer.Option(None, help="已登记步骤的结果。"),
+    reset_context: bool = typer.Option(False, help="为同一任务开始新的设备上下文。"),
 ):
-    async def perform():
-        settings = Settings()
-        async with MCPTools(settings, user) as tools:
-            return await ask(settings, tools, question, backend=backend, max_calls=max_calls)
+    if backend not in {"fake", "live"}:
+        raise typer.BadParameter("backend 必须为 fake 或 live。")
+    try:
+        request = AskRequest(
+            question=question, attempted_step=attempted_step, outcome=outcome, reset_context=reset_context
+        )
+    except ValidationError as exc:
+        raise typer.BadParameter("问题须为 1–4000 字，操作须为 1–500 字，登记结果时须填写操作。") from exc
 
-    output(run(perform()))
+    try:
+        service = Helpdesk(Settings(), user)
+        task_id = task_id or service.new_task()["task_id"]
+    except DomainError as exc:
+        output({"ok": False, "error_code": exc.code, "retryable": exc.retryable})
+        raise typer.Exit(1) from exc
+    output(run(service.ask(task_id, request, backend=backend, max_calls=max_calls), task_id=task_id))
+
+
+@app.command("task-show")
+def task_show(task_id: str, user: str = "alice"):
+    """查看当前设备范围的事实、近期对话和用户报告过的操作。"""
+
+    async def inspect():
+        return Helpdesk(Settings(), user).task(task_id)
+
+    output(run(inspect()))
+
+
+@app.command("ticket-confirm")
+def ticket_confirm(
+    task_id: str,
+    draft_id: str,
+    user: str = "alice",
+    fault: str | None = typer.Option(None, hidden=True),
+):
+    """确认指定版本的草稿并提交工单。可用同一编号重试。"""
+
+    async def confirm():
+        return await Helpdesk(Settings(), user).write(task_id, draft_id=draft_id, fault=fault)
+
+    result = run(confirm())
+    output(result)
+    if not result["result"]["ok"]:
+        raise typer.Exit(1)
 
 
 @app.command("ticket-create")
@@ -248,9 +311,8 @@ def ticket_create(
     prepare_only: bool = False,
     fault: str | None = typer.Option(None, hidden=True),
 ):
-    validate_user(user)
-    application = Application(Settings(), user)
     try:
+        application = Application(Settings(), user)
         task = application.prepare_ticket(
             TicketPayload(title=title, description=description), authorize, task_id
         )
@@ -265,23 +327,42 @@ def ticket_create(
 
 @app.command()
 def resume(task_id: str, user: str = "alice", replay: bool = False):
-    output(run(Application(Settings(), validate_user(user)).run(task_id, replay=replay)))
+    async def recover():
+        return await Application(Settings(), user).run(task_id, replay=replay)
+
+    output(run(recover()))
 
 
 @app.command()
 def tasks(user: str = "alice"):
-    settings = Settings()
-    settings.initialize()
-    initialize_databases(settings.app_data_dir)
-    output(TaskStore(settings.app_data_dir).list_tasks(validate_user(user)))
+    async def list_owned():
+        settings = Settings()
+        settings.initialize()
+        initialize_databases(settings.app_data_dir)
+        return TaskStore(settings.app_data_dir).list_tasks(validate_user(user, settings.app_data_dir))
+
+    output(run(list_owned()))
 
 
 @app.command()
 def tickets(user: str = "alice"):
-    settings = Settings()
-    settings.initialize()
-    initialize_databases(settings.app_data_dir)
-    output(BusinessService(settings.app_data_dir, user).list_tickets())
+    async def list_owned():
+        settings = Settings()
+        settings.initialize()
+        initialize_databases(settings.app_data_dir)
+        return BusinessService(settings.app_data_dir, user).list_tickets()
+
+    output(run(list_owned()))
+
+
+@app.command()
+def web(port: int = typer.Option(8765, min=1, max=65535), demo_faults: bool = False):
+    """运行仅绑定本机的服务台演示页面。"""
+    import uvicorn
+
+    from it_helpdesk.web import create_app
+
+    uvicorn.run(create_app(Settings(), allow_faults=demo_faults), host="127.0.0.1", port=port)
 
 
 if __name__ == "__main__":

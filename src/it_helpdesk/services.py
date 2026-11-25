@@ -2,21 +2,14 @@ import json
 from pathlib import Path
 from typing import Literal
 
+from it_helpdesk.accounts import validate_user
 from it_helpdesk.contracts import DomainError, TicketPayload, canonical, digest
 from it_helpdesk.storage import connect, new_id, transaction
-
-DEMO_USERS = {"alice", "bob"}
-
-
-def validate_user(user: str) -> str:
-    if user not in DEMO_USERS:
-        raise DomainError("INVALID_DEMO_USER")
-    return user
 
 
 class BusinessService:
     def __init__(self, directory: Path, user: str):
-        self.user = validate_user(user)
+        self.user = validate_user(user, directory)
         self.path = directory / "business.sqlite"
 
     def devices(self) -> list[dict]:
@@ -24,12 +17,16 @@ class BusinessService:
             {"device_id": f"{self.user}-laptop", "os": "Windows 11", "vpn_version": "2.0", "is_mock": True}
         ]
 
-    def service_status(self, service_name: str) -> dict:
-        if service_name.lower() not in {"vpn", "account", "software"}:
+    def service_status(self, service_name: str, demo_vpn_status: str = "operational") -> dict:
+        service = service_name.lower()
+        if service not in {"vpn", "account", "software"}:
             raise DomainError("UNKNOWN_SERVICE")
+        status = demo_vpn_status if service == "vpn" else "operational"
+        if status == "unavailable":
+            raise DomainError("SERVICE_STATUS_UNAVAILABLE", retryable=True)
         return {
-            "service": service_name.lower(),
-            "status": "operational",
+            "service": service,
+            "status": status,
             "is_mock": True,
             "notice": "合成服务状态，不代表真实企业",
         }

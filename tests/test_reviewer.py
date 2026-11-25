@@ -89,7 +89,7 @@ def reject():
     }
 
 
-def wire_decision(decision):
+def wire_decision(decision, claims=("C0", "C1")):
     state = (
         "conflict"
         if decision["verdict"] == "revise"
@@ -107,7 +107,7 @@ def wire_decision(decision):
                 "impact": "不重复失败操作。",
                 "suggested_task": "保留失败信息。",
             }
-            for cid in ("C0", "C1")
+            for cid in claims
         ]
     }
 
@@ -148,6 +148,7 @@ def test_isolated_context_has_full_source_question_and_provenance_but_no_generat
         "revise",
         "twice_reject",
         "malformed",
+        "recover_malformed",
         "error",
         "budget",
         "disabled",
@@ -172,9 +173,11 @@ async def test_live_ask_review_routing_repair_fallback_and_shared_budget(setting
                     if is_review:
                         reviewer_inputs.append(messages)
                         reviews.append(1)
+                        claims = json.loads(messages[-1].content)["claim_catalog"]
+                        assert list(claims) == ["C1"]
                         if mode == "error":
                             raise RuntimeError("provider failed")
-                        if mode == "malformed":
+                        if mode == "malformed" or (mode == "recover_malformed" and len(reviews) == 1):
                             return AIMessage(content="approve")
                         negative = mode == "twice_reject" or (
                             mode in {"revise", "context"} and len(reviews) == 1
@@ -198,7 +201,7 @@ async def test_live_ask_review_routing_repair_fallback_and_shared_budget(setting
                                 {
                                     "id": "review",
                                     "name": "submit_review",
-                                    "args": wire_decision(decision),
+                                    "args": wire_decision(decision, claims),
                                 }
                             ],
                         )
@@ -244,18 +247,19 @@ async def test_live_ask_review_routing_repair_fallback_and_shared_budget(setting
         settings, Tools(), "我已刷新失败，Windows 11，2.0。", backend="live", max_calls=limit
     )
     assert result["calls_used"] <= limit
-    if mode in {"approve", "revise", "suggestion", "context", "missing_scope"}:
+    if mode in {"approve", "revise", "suggestion", "context", "missing_scope", "recover_malformed"}:
         assert result["grounding"] == "reviewed_contextual_steps"
-        assert "原文块：" not in result["answer"]
-        assert "请记录失败信息" in result["answer"]
+        assert result["answer"] == "请记录失败信息并补查VPN服务状态。"
         assert result["steps"][0]["action"]
     elif mode == "disabled":
         assert result["grounding"] == "extractive_steps" and not reviews
         assert result["steps"][0]["action"] is None
     else:
         assert result["grounding"] == "review_fallback_extractive"
-        assert "未通过独立审查" in result["answer"]
+        assert result["answer"] == "暂时无法确认适用的下一步。可展开证据核对手册。"
+        assert result["evidence"][0]["excerpt"] == full_result()["evidence"][0]["content"]
         assert result["steps"][0]["action"] is None
+        assert not result["feedback_steps"]
     if mode == "revise":
         assert len(reviews) == 2
         assert json.loads(generation[-1][-1].content)["error_code"] == "REVIEW_REVISION_REQUIRED"
@@ -264,12 +268,15 @@ async def test_live_ask_review_routing_repair_fallback_and_shared_budget(setting
         assert json.loads(generation[-1][-1].content)["error_code"] == "RESPONSE_SCOPE_REQUIRED"
     if mode == "suggestion":
         assert len(reviews) == 1 and len(generation) == 3
-        assert result["reviews"][0]["checks"][1]["assessment"] == "supported"
+        assert result["reviews"][0]["checks"][0]["assessment"] == "supported"
     if mode == "context":
         assert len(reviews) == 2
         assert json.loads(generation[-1][-1].content)["error_code"] == "REVIEW_CONTEXT_REQUIRED"
     if mode == "twice_reject":
         assert len(reviews) == 2
+    if mode == "recover_malformed":
+        assert result["calls_used"] == 5 and len(reviews) == 2
+        assert "REVIEW_OUTPUT_INVALID" in reviewer_inputs[1][0].content
     for messages in reviewer_inputs:
         assert len(messages) == 2
         assert "我已刷新失败" in messages[-1].content

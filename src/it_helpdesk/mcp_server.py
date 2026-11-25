@@ -6,21 +6,22 @@ import os
 
 from mcp.server.fastmcp import FastMCP
 
+from it_helpdesk.accounts import validate_user
 from it_helpdesk.config import Settings
 from it_helpdesk.contracts import DomainError, Envelope, TicketPayload, digest
 from it_helpdesk.retrieval import KnowledgeService
-from it_helpdesk.services import BusinessService, validate_user
+from it_helpdesk.services import BusinessService
 from it_helpdesk.storage import TaskStore, initialize_databases
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("kind", choices=["knowledge", "business"])
-    parser.add_argument("--user", required=True, choices=["alice", "bob"])
+    parser.add_argument("--user", required=True)
     parser.add_argument("--fault", choices=["after-commit"])
     args = parser.parse_args()
-    user = validate_user(args.user)
     settings = Settings(_env_file=None)
+    user = validate_user(args.user, settings.app_data_dir)
     settings.initialize()
     mcp = FastMCP(f"helpdesk-{args.kind}", log_level="WARNING")
 
@@ -45,7 +46,7 @@ def main():
         @mcp.tool()
         async def get_service_status(service_name: str) -> dict:
             """Read synthetic service health; this is not real enterprise monitoring."""
-            return await invoke(business.service_status, service_name)
+            return await invoke(business.service_status, service_name, settings.demo_vpn_status)
 
         @mcp.tool()
         async def get_my_devices() -> dict:

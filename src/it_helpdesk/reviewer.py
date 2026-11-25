@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from typing import Literal
 
 from langchain_core.messages import HumanMessage, SystemMessage
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from it_helpdesk.contracts import DomainError
 from it_helpdesk.facts import fact_catalog
@@ -63,7 +63,7 @@ class ReviewDecision(BaseModel):
         return self
 
 
-def review_messages(question, answer, session, observations, max_chars, *, aliases=False):
+def review_messages(question, answer, session, observations, max_chars, *, aliases=False, task_context=None):
     flows = set(answer.procedure_flow_ids)
     evidence = [r[1] for r in session.records.values() if r[1]["metadata"].get("flow_id") in flows]
     payload = {
@@ -95,6 +95,8 @@ def review_messages(question, answer, session, observations, max_chars, *, alias
         "latest_retrieval_assessment": session.latest_assessment,
         "business_tool_observations": observations,
     }
+    if task_context is not None:
+        payload["task_history_context"] = task_context
     if aliases:
         payload, _ = alias_payload(payload, session.index_version)
     serialized = json.dumps(payload, ensure_ascii=False)
@@ -112,10 +114,13 @@ def review_messages(question, answer, session, observations, max_chars, *, alias
                 "必须检查步骤选择与流程顺序，不能因原文编号有效就通过不相关的action。"
                 "需要升级但未获授权时只能建议，不要求自动建单；你也不能授权。"
                 "先根据用户原问题核对response_scope与scope_description，不盲信生成者自报范围。"
+                "有task_history_context时可用来理解追问；历史助手建议不是步骤执行或证据，当前用户输入优先。"
                 "judgment只需判断，next_step只需下一步，不因未复述后续整个流程而拒绝；"
                 "full_procedure须覆盖用户要求的完整范围。当前动作必要前提、安全警告和分支不得遗漏。"
+                "查看设置或记录状态等只读步骤无需附加针对其他操作的禁令，例如不要重装或关闭证书校验。"
                 "完整证据仍全部提供，但看到后续章节不等于必须要求答案复述全部章节。"
-                "本轮必须逐项检查claim_catalog中每个C编号（C0为背景说明、其余为动作），不得遗漏或重复。"
+                "本轮必须逐项检查claim_catalog中实际列出的C编号，C0仅在有说明正文时出现，其余为动作。"
+                "不得遗漏、重复或为目录中不存在的编号提交检查。"
                 "只提交checks，不输出issues/verdict/severity/evidence_refs。"
                 "assessment三态：supported=资料明确支持且符合用户当前范围与已确认事实；"
                 "conflict=资料或用户约束明确反对、虚构执行或凭空加入动作；"
@@ -145,7 +150,8 @@ def alias_payload(payload, index_version):
     import copy
 
     payload = copy.deepcopy(payload)
-    claims = {"C0": payload["candidate"]["answer"]}
+    preface = payload["candidate"]["answer"].strip()
+    claims = {"C0": preface} if preface else {}
     for i, step in enumerate(payload["candidate"]["steps"], 1):
         claims[f"C{i}"] = step.get("action") or ""
     evidence_map, span_map, id_to_alias = {}, {}, {}
@@ -186,8 +192,26 @@ def alias_payload(payload, index_version):
     return payload, (claims, evidence_map, span_map)
 
 
-async def review_procedure(model, budget, question, answer, session, observations, settings):
-    original = review_messages(question, answer, session, observations, settings.reviewer_max_context_chars)
+async def review_procedure(
+    model,
+    budget,
+    question,
+    answer,
+    session,
+    observations,
+    settings,
+    *,
+    task_context=None,
+    retry_invalid=False,
+):
+    original = review_messages(
+        question,
+        answer,
+        session,
+        observations,
+        settings.reviewer_max_context_chars,
+        task_context=task_context,
+    )
     payload, maps = alias_payload(json.loads(original[-1].content), session.index_version)
     serialized = json.dumps(payload, ensure_ascii=False)
     if len(serialized) > settings.reviewer_max_context_chars:
@@ -203,29 +227,37 @@ async def review_procedure(model, budget, question, answer, session, observation
     }
     # Native tool output avoids the provider's unverified native JSON Schema endpoint.
     bound = model.bind_tools([tool], **output_options(settings, reviewer=True))
-    reply = await budget.call(bound, messages, retries=0, tracing=settings.langsmith_tracing)
-    try:
-        if len(reply.tool_calls) != 1 or reply.tool_calls[0]["name"] != "submit_review":
-            raise DomainError("REVIEW_OUTPUT_INVALID")
-        resolved = resolve_checks(reply.tool_calls[0]["args"], *maps)
-        return ReviewDecision.model_validate(resolved)
-    except Exception as exc:
-        # Local diagnostic only: no provider key/URL, original user message or hidden reasoning.
-        # Model answer text may contain business information; never publish this raw log.
-        diagnostic = {
-            "created_at": datetime.now(UTC).isoformat(),
-            "error_type": type(exc).__name__,
-            "error_code": getattr(exc, "code", None),
-            "tool_calls": reply.tool_calls,
-            "invalid_tool_calls": reply.invalid_tool_calls,
-            "response_content": reply.content,
-            "finish_reason": reply.response_metadata.get("finish_reason"),
-        }
+    for attempt in range(2):
+        reply = await budget.call(bound, messages, retries=0, tracing=settings.langsmith_tracing)
+        try:
+            if len(reply.tool_calls) != 1 or reply.tool_calls[0]["name"] != "submit_review":
+                raise DomainError("REVIEW_OUTPUT_INVALID")
+            resolved = resolve_checks(reply.tool_calls[0]["args"], *maps)
+            return ReviewDecision.model_validate(resolved)
+        except (DomainError, ValidationError) as exc:
+            code = exc.code if isinstance(exc, DomainError) else "REVIEW_SCHEMA_INVALID"
+            await asyncio.to_thread(_save_invalid_review, settings, reply, code, type(exc).__name__)
+            if not retry_invalid or attempt or budget.used >= budget.limit:
+                raise
+            instruction = (
+                f"上次提交未通过程序校验（{code}）。只调用一次submit_review，"
+                "检查所有C编号、合法P编号和JSON结构。"
+            )
+            messages = [SystemMessage(content=f"{original[0].content}\n{instruction}"), messages[-1]]
+    raise AssertionError("unreachable")
 
-        def save():
-            settings.app_data_dir.mkdir(parents=True, exist_ok=True)
-            with (settings.app_data_dir / "reviewer-invalid-outputs.jsonl").open("a", encoding="utf-8") as f:
-                f.write(json.dumps(diagnostic, ensure_ascii=False) + "\n")
 
-        await asyncio.to_thread(save)
-        raise
+def _save_invalid_review(settings, reply, code, error_type):
+    # Local diagnostic only. Do not persist provider credentials or hidden reasoning.
+    diagnostic = {
+        "created_at": datetime.now(UTC).isoformat(),
+        "error_type": error_type,
+        "error_code": code,
+        "tool_calls": reply.tool_calls,
+        "invalid_tool_calls": reply.invalid_tool_calls,
+        "response_content": reply.content,
+        "finish_reason": reply.response_metadata.get("finish_reason"),
+    }
+    settings.app_data_dir.mkdir(parents=True, exist_ok=True)
+    with (settings.app_data_dir / "reviewer-invalid-outputs.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(diagnostic, ensure_ascii=False) + "\n")

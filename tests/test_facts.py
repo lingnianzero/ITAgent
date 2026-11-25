@@ -85,6 +85,7 @@ def test_known_prose_regression_blocked_even_if_model_omits_structured_facts(tex
 def test_correct_error_description_and_failed_observation_do_not_invent_values():
     ledger = FactLedger("新设备报错E102。")
     ledger.validate([], "新设备报错E102，设备标识未知。")
+    ledger.validate([], "打开设备登记页面（E102 排障）。")
     ledger.observe("get_my_devices", {"ok": False, "data": [{"device_id": "E102"}]})
     assert not ledger.observations
 

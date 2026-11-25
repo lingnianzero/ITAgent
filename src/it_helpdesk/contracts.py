@@ -10,6 +10,11 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+class TicketProposal(StrictModel):
+    title: str = Field(min_length=1, max_length=160)
+    category: Literal["vpn", "account", "software"]
+
+
 class TicketPayload(StrictModel):
     title: str = Field(min_length=1, max_length=160)
     category: Literal["vpn", "account", "software"] = "vpn"

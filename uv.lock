@@ -412,7 +412,9 @@ dependencies = [
     { name = "langgraph-checkpoint-sqlite" },
     { name = "mcp" },
     { name = "pydantic-settings" },
+    { name = "starlette" },
     { name = "typer" },
+    { name = "uvicorn" },
 ]
 
 [package.optional-dependencies]
@@ -441,9 +443,11 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.20,<2" },
     { name = "pydantic-settings", specifier = ">=2,<3" },
     { name = "safetensors", marker = "extra == 'embedding'", specifier = "==0.5.3" },
+    { name = "starlette", specifier = ">=1,<2" },
     { name = "torch", marker = "extra == 'embedding'", specifier = "==2.7.1+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "it-helpdesk-agent", extra = "embedding" } },
     { name = "transformers", marker = "extra == 'embedding'", specifier = "==4.51.3" },
     { name = "typer", specifier = ">=0.16,<1" },
+    { name = "uvicorn", specifier = ">=0.31,<1" },
 ]
 provides-extras = ["embedding"]
 

@@ -150,6 +150,13 @@ def test_missing_steps_citations_and_incomplete_read_are_rejected(grounded):
             }
         ],
     }
+    check_error(
+        "NEXT_STEP_REQUIRES_ONE_ACTION",
+        lambda: validate_and_render(
+            submission(eid, **{**args, "response_scope": "next_step", "steps": args["steps"] * 2}),
+            cache,
+        ),
+    )
     value = submission(eid, **args)
     value.evidence_ids = []
     check_error("STEP_CITATION_REQUIRED", lambda: validate_and_render(value, cache))

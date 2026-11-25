@@ -8,16 +8,16 @@ from datetime import timedelta
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from it_helpdesk.accounts import validate_user
 from it_helpdesk.config import Settings, project_root
 from it_helpdesk.contracts import Envelope
-from it_helpdesk.services import validate_user
 
 
 class MCPTools:
     """One event-loop-owned set of child processes per CLI run; deterministic cleanup."""
 
     def __init__(self, settings: Settings, user: str, *, knowledge: bool = True, fault: str | None = None):
-        self.settings, self.user = settings, validate_user(user)
+        self.settings, self.user = settings, validate_user(user, settings.app_data_dir)
         self.knowledge, self.fault = knowledge, fault
         self.stack = AsyncExitStack()
         self.sessions = {}
@@ -51,6 +51,8 @@ class MCPTools:
         try:
             for kind in ["business", "knowledge"] if self.knowledge else ["business"]:
                 env = self.child_environment()
+                if kind == "business":
+                    env["DEMO_VPN_STATUS"] = self.settings.demo_vpn_status
                 args = ["-m", "it_helpdesk.mcp_server", kind, "--user", self.user]
                 if kind == "business" and self.fault == "after-commit":
                     args += ["--fault", self.fault]

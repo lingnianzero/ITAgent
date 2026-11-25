@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     llm_max_concurrency: int = Field(default=2, ge=1, le=8)
     app_data_dir: Path = Path("var")
     app_demo_mode: bool = True
+    demo_admin_password: SecretStr = SecretStr("")
+    demo_alice_password: SecretStr = SecretStr("")
+    demo_bob_password: SecretStr = SecretStr("")
+    demo_vpn_status: Literal["operational", "outage", "unavailable"] = "operational"
     embedding_backend: str = "fake"
     embedding_model_path: Path | None = None
     embedding_max_length: int = Field(default=512, ge=32, le=512)

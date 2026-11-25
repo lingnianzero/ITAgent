@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT 服务台</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span><h1>IT 服务台</h1></div>
+    <div class="environment"><span class="dot"></span>合成演示环境<span class="divider"></span><span id="mode">正在连接</span><span id="account-name"></span><button id="logout" hidden>退出</button></div>
+  </header>
+  <main id="login-panel" hidden>
+    <form id="login-form">
+      <h2>登录 IT 服务台</h2>
+      <label>账号 <input id="login-user" autocomplete="username" minlength="2" maxlength="32" required></label>
+      <div class="password-field">
+        <label for="login-password">密码</label>
+        <div class="password-input">
+          <input id="login-password" type="password" autocomplete="current-password" maxlength="256" required>
+          <button type="button" data-password-toggle="login-password" aria-controls="login-password" aria-label="显示密码" title="显示密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path class="password-eye-slash" d="m3 3 18 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="primary" type="submit">登录</button>
+      <p id="login-status" role="status"></p>
+    </form>
+  </main>
+  <main id="admin-panel" hidden>
+    <h2>账号管理</h2>
+    <form id="account-form">
+      <label>新账号 <input id="new-account-user" pattern="[a-z][a-z0-9_\-]{1,31}" maxlength="32" required></label>
+      <div class="password-field">
+        <label for="new-account-password">初始密码</label>
+        <div class="password-input">
+          <input id="new-account-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+          <button type="button" data-password-toggle="new-account-password" aria-controls="new-account-password" aria-label="显示密码" title="显示密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path class="password-eye-slash" d="m3 3 18 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="primary" type="submit">新增账号</button>
+    </form>
+    <p id="admin-status" role="status"></p>
+    <ul id="account-list" aria-label="账号列表"></ul>
+    <dialog id="account-detail" aria-labelledby="account-detail-title">
+      <header class="account-detail-header">
+        <h2 id="account-detail-title">账号详情</h2>
+        <form method="dialog"><button type="submit">关闭</button></form>
+      </header>
+      <p id="account-detail-status" role="status"></p>
+      <section id="account-detail-content" hidden>
+        <p class="muted">密码仅以加盐哈希保存，无法查看原文。</p>
+        <h3>最近提问（最多 50 条）</h3>
+        <ul id="account-questions"></ul>
+      </section>
+    </dialog>
+  </main>
+  <div class="workspace" id="workspace" hidden>
+    <aside class="sidebar" aria-labelledby="task-heading">
+      <button class="primary new-task" id="new-task">＋ 新建任务</button>
+      <h2 id="task-heading">任务历史</h2>
+      <nav id="tasks" aria-label="任务历史"></nav>
+    </aside>
+    <main class="conversation">
+      <header class="conversation-header"><h2 id="task-title">IT 支持</h2><span id="task-id"></span></header>
+      <section class="messages" id="messages" aria-label="对话">
+        <div id="history"></div>
+        <div class="pending-turn" id="pending-turn" hidden>
+          <article class="bubble user" id="pending-user">
+            <p class="speaker">你</p>
+            <p id="pending-question"></p>
+            <p class="muted" id="pending-attempt"></p>
+          </article>
+          <article class="bubble thinking">
+            <p class="speaker">IT 助手</p>
+            <div class="thinking-line">
+              <span class="thinking-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span id="thinking-text">正在生成回复</span>
+              <span class="muted" id="wait-time" aria-hidden="true"></span>
+            </div>
+            <p class="muted" id="slow-hint" hidden>本轮比平时慢，请继续等待。</p>
+          </article>
+        </div>
+      </section>
+      <div class="composer">
+        <p id="status" role="status" aria-live="polite"></p>
+        <form id="ask-form">
+          <label class="visually-hidden" for="question">描述问题或继续排障</label>
+          <textarea id="question" placeholder="描述问题，或告诉我上一步的结果…" required maxlength="4000" rows="2"></textarea>
+          <div class="composer-actions"><button type="button" id="toggle-feedback" aria-controls="feedback" aria-expanded="false">登记操作结果</button><button class="primary" id="send" type="submit"><span id="send-label">发送</span> <span id="send-arrow" aria-hidden="true">↑</span></button></div>
+          <div id="feedback" class="feedback" hidden>
+            <label>实际尝试的操作<input id="attempted-step" placeholder="例如：刷新设备登记" maxlength="500"></label>
+            <div><button type="button" id="failed">已试，失败</button><button type="button" id="succeeded">已完成</button></div>
+          </div>
+        </form>
+      </div>
+    </main>
+    <aside class="details-panel" aria-label="任务详情">
+      <section><h2>设备与环境</h2><div id="facts"></div></section>
+      <section><h2>已尝试操作</h2><div id="attempts"></div></section>
+      <section>
+        <div class="ticket-panel-header"><h2>当前任务工单</h2><button id="open-tickets" type="button">我的工单</button></div>
+        <div id="ticket"></div>
+      </section>
+    </aside>
+  </div>
+  <dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title">
+    <header class="account-detail-header">
+      <h2 id="ticket-dialog-title">我的工单</h2>
+      <form method="dialog"><button type="submit">关闭</button></form>
+    </header>
+    <div id="ticket-dialog-content" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

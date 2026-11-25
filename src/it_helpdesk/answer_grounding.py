@@ -78,7 +78,7 @@ def validate_and_render(answer, session, *, contextual=False):
     # not a parser-derived assertion about the user's original text.
     notices = {
         "not_assessed": "",
-        "evidence_available": "已取得相关候选资料，适用性和结论仍须以原文及已确认条件为准。",
+        "evidence_available": "",
         "not_found": "本次查询未找到适用证据；不代表知识库不存在资料。",
         "conditions_needed": "请确认以下适用条件："
         + "、".join(conclusion.missing_conditions)
@@ -95,12 +95,16 @@ def validate_and_render(answer, session, *, contextual=False):
     )
     if absence_claim:
         raise DomainError("UNSUPPORTED_KNOWLEDGE_ABSENCE")
+    if not answer.answer.strip() and not answer.is_next_step:
+        raise DomainError("ANSWER_TEXT_REQUIRED")
     if answer.answer_kind != "procedure":
         if answer.steps:
             raise DomainError("STEPS_REQUIRE_PROCEDURE")
         return "\n\n".join(x for x in (notices[state], answer.answer) if x)
     if not answer.steps:
         raise DomainError("SUPPORTED_STEPS_REQUIRED")
+    if answer.is_next_step and len(answer.steps) != 1:
+        raise DomainError("NEXT_STEP_REQUIRES_ONE_ACTION")
     rendered, rendered_ids = [], set()
     for step in answer.steps:
         if step.evidence_id not in answer.evidence_ids:
@@ -115,22 +119,28 @@ def validate_and_render(answer, session, *, contextual=False):
         resolve_spans(item, session.index_version, step.source_span_ids)
         # Render the whole cited block, not a selectively quoted imperative. This preserves
         # neighbouring preconditions, negative instructions and table headers verbatim.
-        if step.evidence_id not in rendered_ids:
+        if not answer.is_next_step and step.evidence_id not in rendered_ids:
             rendered.append(f"原文块：\n{item['content']}\n引用：{step.evidence_id}")
             rendered_ids.add(step.evidence_id)
     if contextual:
-        if any(not step.action for step in answer.steps):
+        if any(not (step.action or "").strip() for step in answer.steps):
             raise DomainError("CONTEXTUAL_ACTION_REQUIRED")
         # Candidate output is returned only after a separate reviewer approves it.
+        if answer.is_next_step:
+            return answer.steps[0].action.strip()
         return "\n\n".join(
-            [
+            part
+            for part in (
                 notices[state],
                 answer.answer,
                 "\n".join(
                     f"{i}. {step.action} [依据：{step.evidence_id}]" for i, step in enumerate(answer.steps, 1)
                 ),
-            ]
+            )
+            if part
         )
+    if answer.is_next_step:
+        return "暂时无法确认适用的下一步。可展开证据核对手册。"
     # Free-form answer is deliberately excluded from the final procedure, so unsupported actions
     # cannot be smuggled into a preface/conclusion alongside valid structured steps.
     scopes = []
@@ -143,11 +153,13 @@ def validate_and_render(answer, session, *, contextual=False):
                 f"客户端版本 {meta.get('client_version') or '通用'}"
             )
     return "\n\n".join(
-        [
+        part
+        for part in (
             notices[state],
             "以下为已完整读取业务单元的原文摘录；保留原文条件、否定和表头。",
             "\n".join(scopes),
             *rendered,
             "完整原文覆盖不等于这些摘录涵盖全部操作；资料为合成演示资料。",
-        ]
+        )
+        if part
     )

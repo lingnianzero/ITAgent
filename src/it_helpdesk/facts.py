@@ -8,6 +8,16 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from it_helpdesk.contracts import DomainError
 
 FIELDS = ("device_id", "error_code", "os", "client_version", "product", "attempted_step")
+VERSION_LABEL = r"(?:VPN\s*)?客户端(?:版本|关于页面)?\s*"
+VERSION = r"(\d+(?:\.\d+)+)"
+VERSION_CHOICES = re.compile(
+    VERSION_LABEL
+    + r"(?:可能|不确定)?\s*(?:是|为|[:：=])?\s*"
+    + VERSION
+    + r"\s*(?:或(?:者)?|还是|/)[ \t]*"
+    + VERSION,
+    re.I,
+)
 
 
 class FactValue(BaseModel):
@@ -35,20 +45,26 @@ def user_facts(question):
     values = {field: set() for field in FIELDS}
     patterns = {
         "device_id": r'(?:设备(?:编号|标识|ID)|device_id)\s*(?:是|为|[:：=])\s*[`"“]?([A-Za-z0-9_-]+)',
-        "error_code": r'(?:报错|错误码|提示|报)\s*(?:是|为|[:：=])?\s*[`"“]?(E\d+)\b',
+        "error_code": r'(?:报错|错误码|提示|报)\s*(?:是|为|[:：=])?\s*[`"“]?([EA]\d+)\b',
         "os": r"\b(Windows\s+\d+|macOS|Linux)\b",
-        "client_version": r"(?:VPN\s*)?客户端(?:版本|关于页面)?\s*(?:是|为|[:：=])?\s*(\d+(?:\.\d+)+)",
+        "client_version": VERSION_LABEL + r"(?:是|为|[:：=])?\s*" + VERSION,
     }
     for field, pattern in patterns.items():
         values[field].update(re.findall(pattern, question, re.I))
+    for match in VERSION_CHOICES.finditer(question):
+        values["client_version"].update(match.groups())
     # New-device E102 is plausibly an error but is deliberately unconfirmed if unlabelled.
     return values
 
 
 class FactLedger:
-    def __init__(self, question):
+    def __init__(self, question, *, user_values: dict[str, list[str]] | None = None):
         self.question = question
-        self.user = user_facts(question)
+        self.user = (
+            user_facts(question)
+            if user_values is None
+            else {field: set(user_values.get(field, ())) for field in FIELDS}
+        )
         self.observations = {}
 
     def observe(self, name, result):
@@ -116,9 +132,12 @@ class FactLedger:
         # Only explicit user device assignment or actual device observations can establish device ID.
         device_values = self.user["device_id"] | self.observations.get("device_id", set())
         text = "\n".join([answer_text, *actions])
-        pattern = r"(?:设备(?:标识|编号|ID)?|故障机)[^\n。；;]{0,45}?(E\d+)(?![A-Za-z0-9])"
+        pattern = (
+            r"(?:设备(?:标识|编号|ID)|故障机)[^\n。；;]{0,45}?(E\d+)(?![A-Za-z0-9])"
+            r"|设备\s*(?:(?:确为|为|是|[:：])\s*)?(E\d+)(?![A-Za-z0-9])"
+        )
         for match in re.finditer(pattern, text, re.I):
-            value = match[1]
+            value = match[1] or match[2]
             # “新设备报错E102” does not assign E102 to device_id.
             phrase = match[0]
             if re.search(r"(?:报错|错误码|提示|报)\s*(?:为|是|[:：])?\s*" + re.escape(value), phrase, re.I):

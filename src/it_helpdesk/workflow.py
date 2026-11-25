@@ -1,20 +1,17 @@
 import asyncio
-import fcntl
 import json
 import os
-from contextlib import contextmanager
-from pathlib import Path
 from typing import TypedDict
 
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph import END, START, StateGraph
 
+from it_helpdesk.accounts import validate_user
 from it_helpdesk.config import Settings
 from it_helpdesk.contracts import DomainError, TicketPayload
 from it_helpdesk.mcp_client import MCPTools
 from it_helpdesk.observability import Trace
-from it_helpdesk.services import validate_user
-from it_helpdesk.storage import TaskStore, initialize_databases, new_id
+from it_helpdesk.storage import TaskStore, initialize_databases, new_id, task_lock
 
 
 class WriteState(TypedDict, total=False):
@@ -23,25 +20,9 @@ class WriteState(TypedDict, total=False):
     result: dict
 
 
-@contextmanager
-def task_lock(directory: Path, task_id: str):
-    """Cross-process local task ownership, released by the OS even after a process kill."""
-    locks = directory / "locks"
-    locks.mkdir(parents=True, exist_ok=True)
-    with (locks / f"{task_id}.lock").open("a") as handle:
-        try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as exc:
-            raise DomainError("TASK_BUSY", retryable=True) from exc
-        try:
-            yield
-        finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
-
-
 class Application:
     def __init__(self, settings: Settings, user: str):
-        self.settings, self.user = settings, validate_user(user)
+        self.settings, self.user = settings, validate_user(user, settings.app_data_dir)
         settings.initialize()
         initialize_databases(settings.app_data_dir)
         self.store = TaskStore(settings.app_data_dir)
@@ -53,14 +34,21 @@ class Application:
         action = self.store.prepare(task["task_id"], self.user, payload, authorized=authorized)
         return {**task, "operation_id": action["operation_id"]}
 
-    async def run(self, task_id: str, *, fault: str | None = None, replay: bool = False) -> dict:
+    async def run(
+        self, task_id: str, *, fault: str | None = None, replay: bool = False, draft_id: str | None = None
+    ) -> dict:
         task = await asyncio.to_thread(self.store.get_task, task_id, self.user)
-        action = await asyncio.to_thread(self.store.task_action, task_id, self.user)
-        trace = Trace(self.settings.app_data_dir, new_id("trace"))
-        await trace.emit(
-            "run_started", task_id=task_id, operation_id=action["operation_id"], thread_id=task["thread_id"]
-        )
         with task_lock(self.settings.app_data_dir, task_id):
+            if draft_id is not None:
+                await asyncio.to_thread(self.store.confirm_ticket_draft, task_id, self.user, draft_id)
+            action = await asyncio.to_thread(self.store.task_action, task_id, self.user)
+            trace = Trace(self.settings.app_data_dir, new_id("trace"))
+            await trace.emit(
+                "run_started",
+                task_id=task_id,
+                operation_id=action["operation_id"],
+                thread_id=task["thread_id"],
+            )
             if fault == "after-prepare":
                 os._exit(86)
             async with MCPTools(self.settings, self.user, knowledge=False, fault=fault) as tools:
